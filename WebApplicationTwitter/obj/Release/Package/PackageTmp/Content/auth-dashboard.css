@@ -1,0 +1,933 @@
+﻿/* ============================================================
+   auth-dashboard.css — استایل مشترک صفحات (داشبورد، لاگین، فید، جزئیات پست و...)
+   نسخه تم‌پذیر و سازگار با تمام مرورگرها
+   ============================================================ */
+
+/* ============================================================
+   1. پنل‌ها (Panels)
+   ============================================================ */
+.panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 20px;
+}
+
+.panel-default > .panel-heading {
+    background-color: var(--bg-soft);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 12px 15px;
+}
+
+.panel-primary {
+    border-color: var(--color-primary);
+}
+
+    .panel-primary > .panel-heading {
+        background-color: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #fff;
+        border-radius: var(--radius-md) var(--radius-md) 0 0;
+        padding: 12px 15px;
+    }
+
+.panel-info > .panel-heading {
+    background-color: var(--color-info);
+    border-color: var(--color-info);
+    color: #fff;
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+    padding: 12px 15px;
+}
+
+.panel-body {
+    padding: 20px;
+}
+
+.panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* ============================================================
+   2. فرم‌ها (Forms)
+   ============================================================ */
+.form-control {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    border-radius: var(--radius-sm);
+    height: 40px;
+    padding: 8px 12px;
+    font-size: 14px;
+    transition: border-color .15s, box-shadow .15s;
+}
+
+    .form-control:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(254, 91, 41, 0.15);
+        outline: none;
+    }
+
+textarea.form-control {
+    height: auto;
+}
+
+label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+/* ============================================================
+   3. دکمه‌ها (Buttons)
+   ============================================================ */
+.btn {
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px 16px;
+    transition: all .15s;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--text-on-primary);
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+        color: var(--text-on-primary);
+    }
+
+.btn-success {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.btn-danger {
+    background-color: var(--color-danger);
+    border-color: var(--color-danger);
+}
+
+.btn-block {
+    width: 100%;
+    padding: 10px;
+}
+
+/* ============================================================
+   4. چک‌باکس و رادیو (RTL)
+   ============================================================ */
+.checkbox label,
+.radio label {
+    padding-right: 20px;
+    font-weight: normal;
+}
+
+/* ============================================================
+   5. هشدارها (Alerts)
+   ============================================================ */
+.alert {
+    border-radius: var(--radius-sm);
+    padding: 12px 15px;
+    font-size: 14px;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+    color: #0f5132;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+    color: #842029;
+}
+
+/* ============================================================
+   6. هدر صفحه (در داشبورد و پروفایل)
+   ============================================================ */
+.page-header-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+    .page-header-panel h3,
+    .page-header-panel h4 {
+        margin-top: 0;
+        color: var(--text-primary);
+    }
+
+/* ============================================================
+   7. لینک‌ها
+   ============================================================ */
+a {
+    color: var(--color-primary);
+    transition: color .15s;
+}
+
+    a:hover {
+        color: var(--color-primary-hover);
+        text-decoration: none;
+    }
+
+/* ============================================================
+   8. حالت ریسپانسیو
+   ============================================================ */
+@media (max-width: 768px) {
+    .panel-body {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 0 10px;
+    }
+}
+
+/* ============================================================
+   9. استایل‌های صفحه فید (منتقل‌شده از feed.css)
+   ============================================================ */
+
+/* 🔴 اصلاحیه: عرض فید برای جا دادن سایدبار */
+.feed-wrapper {
+    max-width: 1200px !important;
+    margin: 20px auto !important;
+    padding: 0 15px !important;
+}
+
+.post-composer {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-sm);
+}
+
+.composer-title {
+    margin: 0 0 12px 0 !important;
+    color: var(--text-primary);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* 🔴 اصلاحیه: flex-wrap و gap برای جلوگیری از سرریز */
+.composer-footer {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-pack: justify;
+    -ms-flex-pack: justify;
+    justify-content: space-between;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.post-composer textarea {
+    resize: vertical;
+}
+
+.post-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+    margin-bottom: 15px;
+    transition: box-shadow .2s;
+}
+
+    .post-card:hover {
+        box-shadow: var(--shadow-md);
+    }
+
+.post-header {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.post-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--bg-avatar);
+    object-fit: cover;
+    margin-left: 10px;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: bold;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+
+.post-image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4px;
+    margin-top: 10px;
+}
+
+    .post-image-grid img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        border-radius: 6px;
+    }
+
+/* 🔴 اصلاحیه: flex-basis صریح 0% برای Chrome */
+.post-author-info {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.post-author {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.post-username {
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+/* 🔴 اصلاحیه: flex-shrink: 0 برای جلوگیری از فشردگی زمان */
+.post-time {
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-right: 5px;
+    white-space: nowrap;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+
+.post-title {
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 8px 0 4px 0;
+    font-size: 15px;
+}
+
+.post-content {
+    color: var(--text-primary);
+    line-height: 1.7;
+    margin: 6px 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-image {
+    width: 100%;
+    border-radius: 8px;
+    margin-top: 10px;
+    max-height: 500px;
+    object-fit: cover;
+}
+
+/* 🔴 اصلاحیه: flex-wrap برای جلوگیری از سرریز اکشن‌ها */
+.post-actions {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 20px;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+}
+
+.post-action {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    font-size: 14px;
+    border-radius: 6px;
+    transition: background .15s;
+}
+
+    .post-action:hover {
+        background: var(--bg-hover);
+    }
+
+    .post-action.liked {
+        color: var(--color-like);
+    }
+
+        .post-action.liked:hover {
+            background: var(--bg-like);
+        }
+
+.feed-loading, .feed-end {
+    text-align: center;
+    padding: 30px 0;
+    color: var(--text-muted);
+}
+
+.modal-post-preview {
+    background: var(--bg-soft);
+    border-radius: 8px;
+    padding: 12px;
+}
+
+    .modal-post-preview .post-header {
+        margin-bottom: 6px;
+    }
+
+    .modal-post-preview .post-content {
+        font-size: 14px;
+    }
+
+/* کامنت‌های مودال فید */
+.comment-item {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+    .comment-item:last-child {
+        border-bottom: none;
+    }
+
+.comment-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--bg-avatar);
+    object-fit: cover;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: bold;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+
+/* 🔴 اصلاحیه: flex-basis صریح 0% برای Chrome */
+.comment-body {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.comment-author {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.comment-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-right: 6px;
+}
+
+.comment-text {
+    font-size: 13px;
+    color: var(--text-primary);
+    margin-top: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 576px) {
+    .feed-wrapper {
+        margin: 10px auto !important;
+    }
+
+    .post-card {
+        padding: 12px;
+    }
+
+    .post-actions {
+        gap: 12px;
+    }
+}
+
+/* ============================================================
+   10. استایل‌های صفحه جزئیات پست (منتقل‌شده از post-detail.css)
+   ============================================================ */
+.post-detail-wrapper {
+    max-width: 720px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+.post-detail-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+}
+
+    .post-detail-card .post-header {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        margin-bottom: 14px;
+    }
+
+    .post-detail-card .post-avatar {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--bg-avatar);
+        object-fit: cover;
+        margin-left: 12px;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        -webkit-box-pack: center;
+        -ms-flex-pack: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-weight: bold;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+    }
+
+    /* 🔴 اصلاحیه: flex-basis صریح 0% */
+    .post-detail-card .post-author-info {
+        -webkit-box-flex: 1;
+        -ms-flex: 1 1 0%;
+        flex: 1 1 0%;
+        min-width: 0;
+    }
+
+    .post-detail-card .post-author {
+        font-weight: 600;
+        color: var(--text-primary);
+        font-size: 15px;
+    }
+
+    .post-detail-card .post-username {
+        color: var(--text-secondary);
+        font-size: 12px;
+    }
+
+    /* 🔴 اصلاحیه: flex-shrink: 0 */
+    .post-detail-card .post-time {
+        color: var(--text-muted);
+        font-size: 12px;
+        white-space: nowrap;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+    }
+
+    .post-detail-card .post-title {
+        font-weight: 700;
+        color: var(--text-primary);
+        margin: 10px 0 6px 0;
+        font-size: 18px;
+    }
+
+    .post-detail-card .post-content {
+        color: var(--text-primary);
+        line-height: 1.8;
+        margin: 8px 0;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 15px;
+    }
+
+    .post-detail-card .post-image-single {
+        width: 100%;
+        border-radius: 8px;
+        margin-top: 12px;
+        max-height: 600px;
+        object-fit: contain;
+        background: var(--bg-soft);
+    }
+
+    .post-detail-card .post-image-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+        margin-top: 12px;
+    }
+
+        .post-detail-card .post-image-grid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: zoom-in;
+        }
+
+            .post-detail-card .post-image-grid img:hover {
+                opacity: .92;
+            }
+
+    /* 🔴 اصلاحیه: flex-wrap */
+    .post-detail-card .post-actions {
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        gap: 20px;
+        -ms-flex-wrap: wrap;
+        flex-wrap: wrap;
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border-light);
+    }
+
+    .post-detail-card .post-action {
+        background: none;
+        border: none;
+        color: var(--text-secondary);
+        cursor: pointer;
+        display: -webkit-box;
+        display: -ms-flexbox;
+        display: flex;
+        -webkit-box-align: center;
+        -ms-flex-align: center;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        font-size: 14px;
+        border-radius: 6px;
+        transition: background .15s;
+    }
+
+        .post-detail-card .post-action:hover {
+            background: var(--bg-hover);
+        }
+
+        .post-detail-card .post-action.liked {
+            color: var(--color-like);
+        }
+
+            .post-detail-card .post-action.liked:hover {
+                background: var(--bg-like);
+            }
+
+.comment-form-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+}
+
+    .comment-form-card textarea {
+        resize: vertical;
+    }
+
+.post-detail-wrapper .comments-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 15px;
+}
+
+.post-detail-wrapper .comment-item {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+    .post-detail-wrapper .comment-item:last-child {
+        border-bottom: none;
+    }
+
+.post-detail-wrapper .comment-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--bg-avatar);
+    object-fit: cover;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -webkit-box-pack: center;
+    -ms-flex-pack: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-weight: bold;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+
+/* 🔴 اصلاحیه: flex-basis صریح 0% */
+.post-detail-wrapper .comment-body {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+}
+
+.post-detail-wrapper .comment-author {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--text-primary);
+}
+
+.post-detail-wrapper .comment-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-right: 6px;
+}
+
+.post-detail-wrapper .comment-text {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-top: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.post-detail-wrapper .comment-images {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+    .post-detail-wrapper .comment-images img {
+        width: 90px;
+        height: 90px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid var(--border-light);
+        cursor: zoom-in;
+    }
+
+@media (max-width: 576px) {
+    .post-detail-wrapper {
+        margin: 10px auto;
+    }
+
+    .post-detail-card .post-image-grid img {
+        height: 150px;
+    }
+}
+
+/* ============================================================
+   11. استایل‌های اختصاصی چیدمان فید (سایدبار + محتوا)
+   🔴 نسخه سازگار با همه مرورگرها (Chrome, Firefox, Edge, Safari)
+   ============================================================ */
+
+.feed-layout {
+    max-width: 80% !important;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: start;
+    -ms-flex-align: start;
+    align-items: flex-start;
+    direction: rtl;
+    gap: 20px;
+    -ms-flex-wrap: nowrap;
+    flex-wrap: nowrap;
+}
+
+/* 🔴 اصلاحیه: عرض و max-width صریح برای جلوگیری از فشردگی در Chrome */
+.feed-sidebar {
+    width: 260px !important;
+    max-width: 260px;
+    min-width: 0;
+    -webkit-box-flex: 0;
+    -ms-flex: 0 0 260px;
+    flex: 0 0 260px;
+    position: -webkit-sticky;
+    position: sticky;
+    top: 90px;
+}
+
+/* 🔴 اصلاحیه: flex-basis: 0% به‌جای auto — کلید رفع مشکل Chrome */
+.feed-main {
+    -webkit-box-flex: 1;
+    -ms-flex: 1 1 0%;
+    flex: 1 1 0%;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+}
+
+/* استایل‌های داخلی سوییچر فروشگاه */
+.store-switcher .card-header {
+    font-weight: 600;
+    background: #f8f9fa;
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 6px;
+}
+
+    /* 🔴 اصلاحیه: min-width: 0 برای فرزندان متنی */
+    .store-switcher .card-header > *,
+    .store-switcher .current-store-row > * {
+        min-width: 0;
+    }
+
+.store-switcher .current-store-row {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 8px;
+    background: #eef7ee;
+    border: 1px solid #cfe8cf;
+    border-radius: 6px;
+}
+
+    .store-switcher .current-store-row .fa-check-circle {
+        color: #28a745;
+        -ms-flex-negative: 0;
+        flex-shrink: 0;
+    }
+
+.store-switcher .store-primary-star {
+    color: #f5b301;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+
+.store-switcher .store-logo {
+    width: 26px;
+    height: 26px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    margin-left: 4px;
+    -ms-flex-negative: 0;
+    flex-shrink: 0;
+}
+
+/* حالت موبایل برای چیدمان فید */
+/* 🔴 اصلاحیه: flex: 0 0 auto + width: 100% در حالت ستونی */
+@media (max-width: 768px) {
+    .feed-layout {
+        max-width: 100% !important;
+        -webkit-box-orient: vertical;
+        -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+        flex-direction: column;
+    }
+
+    .feed-sidebar {
+        width: 100% !important;
+        max-width: 100%;
+        -ms-flex: 0 0 auto;
+        flex: 0 0 auto;
+        position: static;
+    }
+
+    .feed-main {
+        max-width: 80% !important;
+        -ms-flex: 0 0 auto;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .store-switcher {
+        margin-bottom: 12px;
+    }
+}
+/* مخفی کردن دراپ‌داون تقلبی nice-select در داشبورد */
+.nice-select {
+    display: none !important;
+}
+
+/* برگرداندن نمایش به تگ select اصلی */
+select.form-control {
+    display: block !important;
+}
+
+
+/* ============================================================
+   محدود کردن متن پست‌ها به ۵ خط در صفحه فید
+   ============================================================ */
+
+/* فقط روی صفحه فید (کارت‌های پست) اعمال می‌شود، نه صفحه جزئیات */
+.post-card .post-content {
+    display: -webkit-box !important;
+    -webkit-line-clamp: 5 !important; /* تعداد خطوط مجاز */
+    -webkit-box-orient: vertical !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    /* اطمینان از اعمال درست در همه مرورگرها */
+    line-height: 1.7 !important;
+    max-height: calc(1.7em * 5) !important; /* ۵ خط ضربدر ارتفاع هر خط */
+}

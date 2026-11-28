@@ -1,7 +1,25 @@
-﻿@{
-    Layout = "~/Views/Shared/_Layout.cshtml";
-    ViewBag.Title = "خط فرمان";
-}
+﻿@{ Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "خط فرمان"; }
+
+
+@if (ViewBag.IsLoggedIn != true)
+{
+<div class="d-flex justify-content-center align-items-center"
+     style="min-height: 70vh;">
+    <div class="text-center">
+        <i class="fa fa-lock fa-3x text-muted mb-3"></i>
+        <h5>برای مشاهده این صفحه ابتدا وارد حساب کاربری خود شوید.</h5>
+
+        <a href="@Url.Action("Index", "Login", new { returnUrl = Request.RawUrl })"
+           class="btn btn-primary mt-3">
+            <i class="fa fa-sign-in"></i>
+            ورود به حساب کاربری
+        </a>
+    </div>
+</div> }
+else
+{
+
 
 <!--
     توجه: استایل‌های چیدمان فید در auth-dashboard.css تعریف شده‌اند.
@@ -31,7 +49,7 @@
                 </div>
 
                 <div id="storeSwitcherBody" class="card-body" style="padding: 15px;">
-                    
+
                     <div id="storeLoading" class="text-center py-2" style="display: none;">
                         <div class="spinner-border spinner-border-sm text-primary"></div>
                     </div>
@@ -46,7 +64,7 @@
 
                     <!-- 🔴 باکس خطا: کاملاً مخفی شد تا باکس قرمز خالی نمایش داده نشود -->
                     <div id="storeError" class="text-danger small mt-2" style="display: none !important;"></div>
-                    
+
                 </div>
             </div>
         </aside>
@@ -164,7 +182,7 @@
 @section Scripts {
     <script>
         (function () {
-            var tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+            var tokenInput = document.querySelector('input[name="__RequestVerificationToken"]')
             var token = tokenInput ? tokenInput.value : '';
             if (!token) {
                 var temp = document.createElement('div');
@@ -176,10 +194,10 @@
             window.FeedConfig = {
                 baseUrl: '@Url.Content("~/")',
                 isLoggedIn: @(User.Identity.IsAuthenticated.ToString().ToLower()),
-                loginUrl: '@Url.Action("Index", "Login")',
+                loginUrl: '@Url.Action("Index", "Login")', 
                 antiForgeryToken: token
             };
         })();
     </script>
     <script src="~/Scripts/feed.js"></script>
-}
+}}

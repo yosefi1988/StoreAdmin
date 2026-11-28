@@ -50,7 +50,7 @@ namespace WebApplicationTwitter.Controllers
         // ============================================================
         // Helper: گرفتن UserId از cookie auth_token
         // ============================================================
-        private int? GetCurrentUserId()
+        public int? GetCurrentUserId()
         {
             if (HttpContext != null && HttpContext.Items != null
                 && HttpContext.Items["UserId"] != null)
@@ -149,6 +149,7 @@ namespace WebApplicationTwitter.Controllers
         // ============================================================
         public ActionResult Feed()
         {
+            ViewBag.IsLoggedIn = GetCurrentUserId().HasValue;
             return View();
         }
 

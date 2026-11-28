@@ -11,6 +11,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="bin/Antlr3.Runtime.dll">
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
+    <File Include="bin/Antlr3.Runtime.pdb">
+      <publishTime>11/22/2026 12:34:38</publishTime>
+    </File>
     <File Include="bin/EntityFramework.dll">
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
@@ -123,19 +126,22 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.dll">
-      <publishTime>11/23/2026 15:43:41</publishTime>
+      <publishTime>11/28/2026 14:35:20</publishTime>
+    </File>
+    <File Include="bin/WebApplicationTwitter.pdb">
+      <publishTime>11/28/2026 14:35:20</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Content/auth-dashboard.css">
-      <publishTime>11/23/2026 08:32:04</publishTime>
+      <publishTime>11/28/2026 09:08:21</publishTime>
     </File>
     <File Include="Content/images/logo.png">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Content/Site.css">
-      <publishTime>11/22/2026 12:34:39</publishTime>
+      <publishTime>11/25/2026 13:11:06</publishTime>
     </File>
     <File Include="Content/themes/theme-dark.css">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -222,7 +228,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Content/trator-1.0.0/css/style.css">
-      <publishTime>11/23/2026 13:35:12</publishTime>
+      <publishTime>11/28/2026 09:36:44</publishTime>
     </File>
     <File Include="Content/trator-1.0.0/imagesX/12.jpg">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -372,7 +378,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Scripts/feed.js">
-      <publishTime>11/22/2026 12:34:39</publishTime>
+      <publishTime>11/25/2026 13:45:18</publishTime>
     </File>
     <File Include="Scripts/forgot-password.js">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -408,7 +414,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Scripts/posts-scroll.js">
-      <publishTime>11/23/2026 13:28:07</publishTime>
+      <publishTime>11/28/2026 10:10:03</publishTime>
     </File>
     <File Include="Scripts/product-wizard.js">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -492,13 +498,13 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 15:54:10</publishTime>
     </File>
     <File Include="Views/Home/About.cshtml">
-      <publishTime>11/23/2026 13:35:38</publishTime>
+      <publishTime>11/28/2026 09:28:42</publishTime>
     </File>
     <File Include="Views/Home/Client.cshtml">
       <publishTime>11/22/2026 13:44:18</publishTime>
     </File>
     <File Include="Views/Home/Contact.cshtml">
-      <publishTime>11/22/2026 13:44:18</publishTime>
+      <publishTime>11/28/2026 09:32:20</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
       <publishTime>11/22/2026 13:44:18</publishTime>
@@ -531,7 +537,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/23/2026 08:25:43</publishTime>
     </File>
     <File Include="Views/Posts/Feed.cshtml">
-      <publishTime>11/23/2026 11:17:03</publishTime>
+      <publishTime>11/28/2026 14:35:18</publishTime>
     </File>
     <File Include="Views/Products/Details.cshtml">
       <publishTime>11/23/2026 09:00:01</publishTime>
@@ -570,7 +576,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>11/23/2026 15:43:41</publishTime>
+      <publishTime>11/28/2026 11:38:43</publishTime>
     </File>
   </ItemGroup>
 </Project>

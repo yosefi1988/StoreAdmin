@@ -1,0 +1,155 @@
+﻿/*--------------------------------------------------------------------- File Name: style.css (Optimized) ---------------------------------------------------------------------*/
+
+@import url(animate.min.css);
+@import url(normalize.css);
+@import url(icomoon.css);
+@import url(css/font-awesome.min.css);
+
+/* ==========================================
+   تنظیمات پایه (Base Settings)
+   ========================================== */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: #666666;
+    font-size: 14px;
+    font-family: 'Vazirmatn', 'Raleway', sans-serif; /* فونت اصلاح شد */
+    line-height: 1.8;
+    font-weight: normal;
+    overflow-x: hidden;
+}
+
+a {
+    color: #1f1f1f;
+    text-decoration: none !important;
+    outline: none !important;
+    transition: all .3s ease-in-out;
+}
+
+a:hover {
+    color: #fe5b29;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: normal;
+    line-height: normal;
+    color: #111111;
+    margin: 0;
+}
+
+/* 🔴 مشکل‌ساز بود، اصلاح شد: margin پیش‌فرض 20px حذف شد */
+p {
+    margin: 0 0 15px 0;
+    font-weight: 300;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+ul, li, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    outline: none;
+}
+
+button:focus {
+    outline: none;
+}
+
+/* 🔴 مشکل‌ساز بود، اصلاح شد: !important روی * حذف شد تا با فید تداخل نکند */
+*, *::after, *::before {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   Header & Navbar (منوی اصلی سایت)
+   ========================================== */
+.header_section {
+    width: 100%;
+    background-color: #0e0c06;
+    height: auto;
+    position: relative;
+    z-index: 1000;
+}
+
+.bg-light {
+    background-color: transparent !important;
+}
+
+.navbar-expand-lg .navbar-nav .nav-link {
+    padding: 0px 20px;
+    font-size: 17px;
+    color: #fefefd;
+    margin: 0px 5px;
+}
+
+.navbar-light .navbar-nav .nav-link:focus,
+.navbar-light .navbar-nav .nav-link:hover {
+    color: #fe5b29;
+}
+
+.navbar-brand {
+    margin: 0px;
+    float: right;
+}
+
+/* ==========================================
+   Footer (کپی‌رایت)
+   ========================================== */
+.copyright_section {
+    width: 100%;
+    background-color: #363636;
+    height: auto;
+    padding: 15px 0;
+    margin-top: 50px;
+}
+
+.copyright_text {
+    width: 100%;
+    font-size: 14px;
+    color: #fefefd;
+    text-align: center;
+    margin: 0;
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+.copyright_text a {
+    color: #fefefd;
+}
+
+.copyright_text a:hover {
+    color: #fe5b29;
+}
+
+/* ==========================================
+   Utilities (کلاس‌های کمکی)
+   ========================================== */
+.layout_padding {
+    padding-top: 100px;
+    padding-bottom: 0px;
+}
+
+.padding_0 {
+    padding: 0px !important;
+}
+
+.margin_top90 {
+    margin-top: 90px;
+}
+
+
+
