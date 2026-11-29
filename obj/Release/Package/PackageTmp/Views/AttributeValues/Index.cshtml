@@ -1,0 +1,117 @@
+﻿@model IEnumerable<WebApplicationStoreAdmin.Models.ViewModel.AttributeValueViewModel>
+
+@{
+    ViewBag.Title = "Index";
+
+    // گروه‌بندی بر اساس صفت
+    var grouped = Model
+        .GroupBy(x => new { x.FK_AttributeId, x.AttributeName })
+        .OrderBy(g => g.Key.AttributeName)
+        .ToList();
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<div class="row" style="margin-bottom:10px;">
+    <div class="col-md-4">
+        <input type="text" id="txtSearch" class="form-control" placeholder="جستجو (نام صفت، مقدار، کد)..." />
+    </div>
+</div>
+
+@foreach (var group in grouped)
+{
+    <div class="panel panel-default attribute-group">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <b>@group.Key.AttributeName</b>
+                <span class="badge">@group.Count() مقدار</span>
+                <span class="text-muted"> (شناسه صفت: @group.Key.FK_AttributeId)</span>
+            </h4>
+        </div>
+        <div class="panel-body">
+            <table class="table table-striped table-bordered" style="margin-bottom:0;">
+                <thead>
+                    <tr>
+                        <th>@Html.DisplayNameFor(model => model.AttributeValueId) (شناسه)</th>
+                        <th>@Html.DisplayNameFor(model => model.ValueFa) (مقدار فارسی)</th>
+                        <th>@Html.DisplayNameFor(model => model.ValueEn) (مقدار انگلیسی)</th>
+                        <th>@Html.DisplayNameFor(model => model.Code) (کد)</th>
+                        <th>@Html.DisplayNameFor(model => model.SortOrder) (ترتیب)</th>
+                        <th>@Html.DisplayNameFor(model => model.IsActive) (فعال)</th>
+                        <th>@Html.DisplayNameFor(model => model.CreatedAt) (تاریخ ایجاد)</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in group.OrderBy(x => x.SortOrder))
+                    {
+                        <tr class="@(item.IsActive ? "" : "warning")">
+                            <td>@Html.DisplayFor(modelItem => item.AttributeValueId)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ValueFa)</td>
+                            <td>@Html.DisplayFor(modelItem => item.ValueEn)</td>
+                            <td>@Html.DisplayFor(modelItem => item.Code)</td>
+                            <td>@Html.DisplayFor(modelItem => item.SortOrder)</td>
+                            <td>
+                                @if (item.IsActive)
+                                {
+                                    <span class="label label-success">فعال</span>
+                                }
+                                else
+                                {
+                                    <span class="label label-default">غیرفعال</span>
+                                }
+                            </td>
+                            <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                            <td>
+                                @Html.ActionLink("Edit", "Edit", new { id = item.AttributeValueId }) |
+                                @Html.ActionLink("Details", "Details", new { id = item.AttributeValueId }) |
+                                @Html.ActionLink("Delete", "Delete", new { id = item.AttributeValueId })
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            $('#txtSearch').on('keyup', function () {
+                var value = $(this).val().toLowerCase().trim();
+
+                $('.attribute-group').each(function () {
+                    var $group = $(this);
+                    var groupText = $group.find('.panel-heading').text().toLowerCase();
+                    var anyRowVisible = false;
+
+                    // اگه هدر گروه مطابقت داشت، کل گروه رو نشون بده
+                    if (groupText.indexOf(value) > -1) {
+                        $group.show();
+                        $group.find('tbody tr').show();
+                        return;
+                    }
+
+                    // وگرنه ردیف‌ها رو چک کن
+                    $group.find('tbody tr').each(function () {
+                        var rowText = $(this).text().toLowerCase();
+                        if (rowText.indexOf(value) > -1) {
+                            $(this).show();
+                            anyRowVisible = true;
+                        } else {
+                            $(this).hide();
+                        }
+                    });
+
+                    $group.toggle(anyRowVisible);
+                });
+            });
+        });
+    </script>
+}

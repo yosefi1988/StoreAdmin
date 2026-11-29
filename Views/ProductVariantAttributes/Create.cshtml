@@ -1,0 +1,129 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ProductVariantAttributeViewModel
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2>Create</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>تخصیص صفت به Variant</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="form-group">
+            @Html.Label("ProductVariantId", "محصول (Variant)", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("ProductVariantId",
+                    (IEnumerable<SelectListItem>)ViewBag.ProductVariantId,
+                    "انتخاب Variant...",
+                    new { @class = "form-control select2-variant", @id = "ddlVariant" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.Label("صفت‌ها", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <table class="table" id="tblAttributes">
+                    <thead>
+                        <tr>
+                            <th>صفت</th>
+                            <th>مقدار</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>
+                                @Html.DropDownList("FK_AttributeId", (SelectList)ViewBag.FK_AttributeId, "انتخاب صفت...", new { @class = "form-control ddl-attr" })
+                            </td>
+                            <td>
+                                <select name="FK_AttributeValueId" class="form-control ddl-val">
+                                    <option value="">ابتدا صفت را انتخاب کنید</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-danger btn-remove">حذف</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button type="button" id="btnAddRow" class="btn btn-success">افزودن صفت</button>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+        </div>
+    </div>
+}
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    <!-- Select2 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/css/select2.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.13/js/select2.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+
+            // Select2 روی Dropdown انتخاب Variant
+            $('#ddlVariant').select2({
+                placeholder: "جستجوی محصول یا SKU...",
+                allowClear: true,
+                width: '100%',
+                dir: 'rtl',
+                language: {
+                    noResults: function () { return "محصولی یافت نشد"; },
+                    searching: function () { return "در حال جستجو..."; }
+                }
+            });
+
+            // تغییر Attribute → بارگذاری مقادیر
+            $(document).on('change', '.ddl-attr', function () {
+                var attrId = $(this).val();
+                var $valDdl = $(this).closest('tr').find('.ddl-val');
+                $valDdl.empty().append('<option value="">در حال بارگذاری...</option>');
+
+                if (attrId) {
+                    $.get('@Url.Action("GetAttributeValues", "ProductVariantAttributes")', { attributeId: attrId }, function (data) {
+                        $valDdl.empty().append('<option value="">انتخاب مقدار...</option>');
+                        $.each(data, function (i, item) {
+                            $valDdl.append('<option value="' + item.Id + '">' + item.Name + '</option>');
+                        });
+                    });
+                } else {
+                    $valDdl.empty().append('<option value="">ابتدا صفت را انتخاب کنید</option>');
+                }
+            });
+
+            // افزودن ردیف جدید
+            $('#btnAddRow').click(function () {
+                var newRow = $('#tblAttributes tbody tr:first').clone();
+                newRow.find('.ddl-attr').val('');
+                newRow.find('.ddl-val').empty().append('<option value="">ابتدا صفت را انتخاب کنید</option>');
+                $('#tblAttributes tbody').append(newRow);
+            });
+
+            // حذف ردیف
+            $(document).on('click', '.btn-remove', function () {
+                if ($('#tblAttributes tbody tr').length > 1) {
+                    $(this).closest('tr').remove();
+                } else {
+                    alert('حداقل یک ردیف لازم است.');
+                }
+            });
+        });
+    </script>
+}

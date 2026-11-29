@@ -1,0 +1,64 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ProductVariantAttributeViewModel
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Product Variant Attributes</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.ProductVariantId) (شناسه)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductVariantId)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ProductName) (نام محصول)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.SKU) (SKU)</dt>
+        <dd>@Html.DisplayFor(model => model.SKU)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Price) (قیمت)</dt>
+        <dd>@Html.DisplayFor(model => model.Price)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.StockQuantity) (موجودی)</dt>
+        <dd>@Html.DisplayFor(model => model.StockQuantity)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.VariantIsActive) (فعال)</dt>
+        <dd>@Html.DisplayFor(model => model.VariantIsActive)</dd>
+
+        <dt>صفت‌ها</dt>
+        <dd>
+            @if (Model.Attributes != null && Model.Attributes.Any())
+            {
+                <table class="table table-bordered">
+                    <thead>
+                        <tr>
+                            <th>صفت</th>
+                            <th>مقدار</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var attr in Model.Attributes)
+                        {
+                            <tr>
+                                <td>@attr.AttributeName</td>
+                                <td>@attr.AttributeValueName</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <span class="text-muted">بدون صفت</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ProductVariantId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

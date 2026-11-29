@@ -1,0 +1,67 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ProductVariantDiscountViewModel
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Product Variant Discount</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.ProductVariantId) (شناسه Variant)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductVariantId)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ProductName) (نام محصول)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ProductCode) (کد محصول)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductCode)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.SKU) (SKU)</dt>
+        <dd>@Html.DisplayFor(model => model.SKU)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Price) (قیمت)</dt>
+        <dd>@Html.DisplayFor(model => model.Price)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.StockQuantity) (موجودی)</dt>
+        <dd>@Html.DisplayFor(model => model.StockQuantity)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.VariantIsActive) (وضعیت Variant)</dt>
+        <dd>@Html.DisplayFor(model => model.VariantIsActive)</dd>
+
+        <hr />
+        <dt>@Html.DisplayNameFor(model => model.DiscountType) (نوع تخفیف)</dt>
+        <dd>
+            @if (!string.IsNullOrEmpty(Model.DiscountType))
+            {
+                @Html.DisplayFor(model => model.DiscountType)
+            }
+            else
+            {
+                <span class="text-muted">— تخفیفی ثبت نشده —</span>
+            }
+        </dd>
+
+        <dt>@Html.DisplayNameFor(model => model.DiscountValue) (مقدار تخفیف)</dt>
+        <dd>@Html.DisplayFor(model => model.DiscountValue)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.StartDate) (شروع)</dt>
+        <dd>@Html.DisplayFor(model => model.StartDate)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.EndDate) (پایان)</dt>
+        <dd>@Html.DisplayFor(model => model.EndDate)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.DiscountIsActive) (وضعیت تخفیف)</dt>
+        <dd>@Html.DisplayFor(model => model.DiscountIsActive)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.DiscountCreatedAt) (تاریخ ایجاد تخفیف)</dt>
+        <dd>@Html.DisplayFor(model => model.DiscountCreatedAt)</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ProductVariantId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

@@ -1,0 +1,128 @@
+﻿@model IEnumerable<WebApplicationStoreAdmin.Models.ViewModel.ProductVariantAttributeViewModel>
+
+@{
+    ViewBag.Title = "Index";
+
+    // گروه‌بندی بر اساس محصول
+    var grouped = Model
+        .GroupBy(x => new { x.ProductName, x.ProductCode })
+        .OrderBy(g => g.Key.ProductName)
+        .ToList();
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<div class="row" style="margin-bottom:10px;">
+    <div class="col-md-4">
+        <input type="text" id="txtSearch" class="form-control" placeholder="جستجو (نام محصول، کد محصول، SKU، صفت)..." />
+    </div>
+</div>
+
+@foreach (var group in grouped)
+{
+    <div class="panel panel-default product-group">
+        <div class="panel-heading">
+            <h4 class="panel-title">
+                <b>@group.Key.ProductName</b>
+                @if (!string.IsNullOrEmpty(group.Key.ProductCode))
+                {
+                    <span class="text-muted"> — کد محصول: @group.Key.ProductCode</span>
+                }
+                <span class="badge">@group.Count() Variant</span>
+            </h4>
+        </div>
+        <div class="panel-body">
+            @foreach (var item in group.OrderBy(x => x.SKU))
+            {
+                <div class="panel panel-info" style="margin-bottom:10px;">
+                    <div class="panel-heading" style="padding:6px 12px;">
+                        <b>SKU:</b> @item.SKU
+                        <span class="text-muted"> | قیمت: @item.Price | موجودی: @item.StockQuantity</span>
+                        @if (item.VariantIsActive)
+                        {
+                            <span class="label label-success">فعال</span>
+                        }
+                        else
+                        {
+                            <span class="label label-default">غیرفعال</span>
+                        }
+                        <span class="pull-left">
+                            @Html.ActionLink("Edit", "Edit", new { id = item.ProductVariantId }, new { @class = "btn btn-xs btn-warning" })
+                            @Html.ActionLink("Details", "Details", new { id = item.ProductVariantId }, new { @class = "btn btn-xs btn-info" })
+                            @Html.ActionLink("Delete", "Delete", new { id = item.ProductVariantId }, new { @class = "btn btn-xs btn-danger" })
+                        </span>
+                    </div>
+                    <div class="panel-body" style="padding:8px;">
+                        @if (item.Attributes != null && item.Attributes.Any())
+                        {
+                            <table class="table table-condensed table-bordered" style="margin-bottom:0;">
+                                <thead>
+                                    <tr>
+                                        <th>صفت</th>
+                                        <th>مقدار</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var attr in item.Attributes)
+                                    {
+                                        <tr>
+                                            <td><b>@attr.AttributeName</b></td>
+                                            <td>@attr.AttributeValueName</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                        else
+                        {
+                            <span class="text-muted">بدون صفت</span>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            $('#txtSearch').on('keyup', function () {
+                var value = $(this).val().toLowerCase().trim();
+
+                $('.product-group').each(function () {
+                    var $group = $(this);
+                    var groupText = $group.find('.panel-heading').first().text().toLowerCase();
+                    var anyVariantVisible = false;
+
+                    // اگه هدر گروه مطابقت داشت، کل گروه رو نشون بده
+                    if (groupText.indexOf(value) > -1) {
+                        $group.show();
+                        $group.find('.panel-info').show();
+                        return;
+                    }
+
+                    // وگرنه هر Variant رو جدا چک کن
+                    $group.find('.panel-info').each(function () {
+                        var $variant = $(this);
+                        var variantText = $variant.text().toLowerCase();
+
+                        if (variantText.indexOf(value) > -1) {
+                            $variant.show();
+                            anyVariantVisible = true;
+                        } else {
+                            $variant.hide();
+                        }
+                    });
+
+                    $group.toggle(anyVariantVisible);
+                });
+            });
+        });
+    </script>
+}

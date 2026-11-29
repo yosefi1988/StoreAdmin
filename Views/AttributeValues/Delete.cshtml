@@ -1,0 +1,48 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.AttributeValueViewModel
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>آیا از حذف این مورد مطمئن هستید؟</h3>
+<div>
+    <h4>Attribute Value</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.AttributeValueId) (شناسه)</dt>
+        <dd>@Html.DisplayFor(model => model.AttributeValueId)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.AttributeName) (نام صفت)</dt>
+        <dd>@Html.DisplayFor(model => model.AttributeName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ValueFa) (مقدار فارسی)</dt>
+        <dd>@Html.DisplayFor(model => model.ValueFa)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ValueEn) (مقدار انگلیسی)</dt>
+        <dd>@Html.DisplayFor(model => model.ValueEn)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Code) (کد)</dt>
+        <dd>@Html.DisplayFor(model => model.Code)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.SortOrder) (ترتیب)</dt>
+        <dd>@Html.DisplayFor(model => model.SortOrder)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.IsActive) (فعال)</dt>
+        <dd>@Html.DisplayFor(model => model.IsActive)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.CreatedAt) (تاریخ ایجاد)</dt>
+        <dd>@Html.DisplayFor(model => model.CreatedAt)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-danger" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

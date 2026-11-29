@@ -1,0 +1,51 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.CategoryViewModel
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Category</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.CategoryId) (شناسه)</dt>
+        <dd>@Html.DisplayFor(model => model.CategoryId)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.NameFa) (نام فارسی)</dt>
+        <dd>@Html.DisplayFor(model => model.NameFa)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.NameEn) (نام انگلیسی)</dt>
+        <dd>@Html.DisplayFor(model => model.NameEn)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ImageUrl) (تصویر)</dt>
+        <dd>@Html.DisplayFor(model => model.ImageUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ParentNameFa) (دسته والد)</dt>
+        <dd>
+            @if (!string.IsNullOrEmpty(Model.ParentNameFa))
+            {
+                @Model.ParentNameFa
+            }
+            else
+            {
+                <span class="text-muted">— (ریشه)</span>
+            }
+        </dd>
+
+        <dt>@Html.DisplayNameFor(model => model.CategoryType) (نوع)</dt>
+        <dd>@Html.DisplayFor(model => model.CategoryType)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.IsActive) (فعال)</dt>
+        <dd>@Html.DisplayFor(model => model.IsActive)</dd>
+
+        <dt>تعداد زیردسته</dt>
+        <dd>@Model.ChildCount</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.CategoryId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

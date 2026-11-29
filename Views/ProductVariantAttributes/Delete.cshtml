@@ -1,0 +1,50 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ProductVariantAttributeViewModel
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>آیا از حذف همه صفت‌های این Variant مطمئن هستید؟</h3>
+<div>
+    <h4>Product Variant Attributes</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.ProductVariantId) (شناسه)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductVariantId)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.ProductName) (نام محصول)</dt>
+        <dd>@Html.DisplayFor(model => model.ProductName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.SKU) (SKU)</dt>
+        <dd>@Html.DisplayFor(model => model.SKU)</dd>
+
+        <dt>صفت‌های فعلی</dt>
+        <dd>
+            @if (Model.Attributes != null && Model.Attributes.Any())
+            {
+                <ul>
+                    @foreach (var attr in Model.Attributes)
+                    {
+                        <li><b>@attr.AttributeName:</b> @attr.AttributeValueName</li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">بدون صفت</span>
+            }
+        </dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete All" class="btn btn-danger" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

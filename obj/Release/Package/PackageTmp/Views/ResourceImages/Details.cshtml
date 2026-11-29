@@ -1,0 +1,133 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ResourceImageViewModel
+
+@{
+    ViewBag.Title = "Details";
+    var otherImages = ViewBag.OtherImages as List<WebApplicationStoreAdmin.Models.ViewModel.ResourceImageViewModel>;
+}
+
+<h2>Details</h2>
+
+<div class="row">
+    <!-- ستون چپ: تصویر بزرگ -->
+    <div class="col-md-5">
+        <div class="panel panel-default">
+            <div class="panel-heading">
+                <b>تصویر اصلی</b>
+                @if (Model.IsMain)
+                {
+                    <span class="label label-success">اصلی</span>
+                }
+            </div>
+            <div class="panel-body text-center">
+                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                {
+                    <a href="@Model.ImageUrl" target="_blank">
+                        <img src="@Model.ImageUrl" alt="@Model.Title" class="img-responsive img-thumbnail" style="max-height:400px;" />
+                    </a>
+                }
+                else
+                {
+                    <p class="text-muted">تصویری ثبت نشده</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- ستون راست: اطلاعات -->
+    <div class="col-md-7">
+        <div class="panel panel-default">
+            <div class="panel-heading"><b>اطلاعات تصویر</b></div>
+            <div class="panel-body">
+                <dl class="dl-horizontal">
+                    <dt>@Html.DisplayNameFor(model => model.ResourceImageId) (شناسه تصویر)</dt>
+                    <dd>@Html.DisplayFor(model => model.ResourceImageId)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.ResourceNameFa) (نام محصول)</dt>
+                    <dd>@Html.DisplayFor(model => model.ResourceNameFa)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.ProductCode) (کد محصول)</dt>
+                    <dd>
+                        @if (!string.IsNullOrEmpty(Model.ProductCode))
+                        {
+                            @Model.ProductCode
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.FK_ResourceId) (شناسه منبع)</dt>
+                    <dd>@Html.DisplayFor(model => model.FK_ResourceId)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.Title) (عنوان)</dt>
+                    <dd>@Html.DisplayFor(model => model.Title)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.ImageUrl) (آدرس تصویر)</dt>
+                    <dd>
+                        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                        {
+                            <a href="@Model.ImageUrl" target="_blank">@Model.ImageUrl</a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.SortOrder) (ترتیب)</dt>
+                    <dd>@Html.DisplayFor(model => model.SortOrder)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.IsMain) (اصلی)</dt>
+                    <dd>@Html.DisplayFor(model => model.IsMain)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.IsActive) (فعال)</dt>
+                    <dd>@Html.DisplayFor(model => model.IsActive)</dd>
+
+                    <dt>@Html.DisplayNameFor(model => model.CreatedAt) (تاریخ ایجاد)</dt>
+                    <dd>@Html.DisplayFor(model => model.CreatedAt)</dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- سایر تصاویر همین محصول -->
+@if (otherImages != null && otherImages.Any())
+{
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <b>سایر تصاویر این محصول</b>
+            <span class="badge">@otherImages.Count</span>
+        </div>
+        <div class="panel-body">
+            <div class="row">
+                @foreach (var img in otherImages)
+                {
+                    <div class="col-md-2 col-sm-3 col-xs-4" style="margin-bottom:15px;">
+                        <a href="@Url.Action("Details", "ResourceImages", new { id = img.ResourceImageId })" title="@img.Title">
+                            <img src="@img.ImageUrl" alt="@img.Title" class="img-responsive img-thumbnail"
+                                 style="height:100px; object-fit:cover;" />
+                        </a>
+                        <div class="text-center" style="font-size:11px; margin-top:3px;">
+                            @if (img.IsMain)
+                            {
+                                <span class="label label-success">اصلی</span>
+                            }
+                            <span class="text-muted">ترتیب: @img.SortOrder</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+else
+{
+    <p class="text-muted">تصویر دیگری برای این محصول ثبت نشده.</p>
+}
+
+<p style="margin-top:15px;">
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ResourceImageId }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-default" })
+</p>

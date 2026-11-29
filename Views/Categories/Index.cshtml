@@ -1,0 +1,76 @@
+﻿@model IEnumerable<WebApplicationStoreAdmin.Models.ViewModel.CategoryViewModel>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Index</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+
+<div class="row" style="margin-bottom:10px;">
+    <div class="col-md-4">
+        <input type="text" id="txtSearch" class="form-control" placeholder="جستجوی دسته‌بندی..." />
+    </div>
+</div>
+
+<table class="table table-striped table-bordered" id="tblCategories">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.CategoryId) (شناسه)</th>
+            <th>@Html.DisplayNameFor(model => model.NameFa) (نام فارسی)</th>
+            <th>@Html.DisplayNameFor(model => model.NameEn) (نام انگلیسی)</th>
+            <th>@Html.DisplayNameFor(model => model.ImageUrl) (تصویر)</th>
+            <th>@Html.DisplayNameFor(model => model.ParentNameFa) (دسته والد)</th>
+            <th>@Html.DisplayNameFor(model => model.CategoryType) (نوع)</th>
+            <th>@Html.DisplayNameFor(model => model.IsActive) (فعال)</th>
+            <th>تعداد زیردسته</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.CategoryId)</td>
+                <td>@Html.DisplayFor(modelItem => item.NameFa)</td>
+                <td>@Html.DisplayFor(modelItem => item.NameEn)</td>
+                <td>@Html.DisplayFor(modelItem => item.ImageUrl)</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(item.ParentNameFa))
+                    {
+                        @item.ParentNameFa
+                    }
+                    else
+                    {
+                        <span class="text-muted">— (ریشه)</span>
+                    }
+                </td>
+                <td>@Html.DisplayFor(modelItem => item.CategoryType)</td>
+                <td>@Html.DisplayFor(modelItem => item.IsActive)</td>
+                <td>@item.ChildCount</td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = item.CategoryId }) |
+                    @Html.ActionLink("Details", "Details", new { id = item.CategoryId }) |
+                    @Html.ActionLink("Delete", "Delete", new { id = item.CategoryId })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            $('#txtSearch').on('keyup', function () {
+                var value = $(this).val().toLowerCase().trim();
+                $('#tblCategories tbody tr').filter(function () {
+                    $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+                });
+            });
+        });
+    </script>
+}
