@@ -4797,6 +4797,7 @@
     <Content Include="Views\ResourceCategories\Delete.cshtml" />
     <Content Include="Views\ResourceCategories\Details.cshtml" />
     <Content Include="Views\ResourceCategories\Edit.cshtml" />
+    <Content Include="Views\Home\IndexOld.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

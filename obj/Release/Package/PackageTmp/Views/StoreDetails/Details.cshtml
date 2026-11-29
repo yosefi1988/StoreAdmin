@@ -1,0 +1,114 @@
+﻿@model WebApplicationStoreAdmin.Models.X_StoreSetting
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Store Setting</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.StoreNameFa) (نام فروشگاه فارسی)</dt>
+        <dd>@Html.DisplayFor(model => model.StoreNameFa)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.StoreNameEn) (نام فروشگاه انگلیسی)</dt>
+        <dd>@Html.DisplayFor(model => model.StoreNameEn)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.LegalName) (نام حقوقی)</dt>
+        <dd>@Html.DisplayFor(model => model.LegalName)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.RegistrationNumber) (شماره ثبت)</dt>
+        <dd>@Html.DisplayFor(model => model.RegistrationNumber)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.NationalId) (شناسه ملی)</dt>
+        <dd>@Html.DisplayFor(model => model.NationalId)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.EconomicCode) (کد اقتصادی)</dt>
+        <dd>@Html.DisplayFor(model => model.EconomicCode)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.PhoneNumber) (تلفن ثابت)</dt>
+        <dd>@Html.DisplayFor(model => model.PhoneNumber)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.MobileNumber) (موبایل)</dt>
+        <dd>@Html.DisplayFor(model => model.MobileNumber)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.FaxNumber) (فکس)</dt>
+        <dd>@Html.DisplayFor(model => model.FaxNumber)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Email) (ایمیل)</dt>
+        <dd>@Html.DisplayFor(model => model.Email)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Website) (وب‌سایت)</dt>
+        <dd>@Html.DisplayFor(model => model.Website)</dd>
+
+        <!-- کشور -->
+        <dt>@Html.DisplayNameFor(model => model.FK_CountryId) (کشور)</dt>
+        <dd>@(Model.X_Country != null ? Model.X_Country.NameFa : "-")</dd>
+
+        <!-- استان -->
+        <dt>@Html.DisplayNameFor(model => model.FK_ProvinceId) (استان)</dt>
+        <dd>@(Model.X_Province != null ? Model.X_Province.NameFa : "-")</dd>
+
+        <!-- شهر -->
+        <dt>@Html.DisplayNameFor(model => model.FK_CityId) (شهر)</dt>
+        <dd>@(Model.X_City != null ? Model.X_City.NameFa : "-")</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Address) (آدرس)</dt>
+        <dd>@Html.DisplayFor(model => model.Address)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.PostalCode) (کد پستی)</dt>
+        <dd>@Html.DisplayFor(model => model.PostalCode)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Latitude) (عرض جغرافیایی)</dt>
+        <dd>@Html.DisplayFor(model => model.Latitude)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Longitude) (طول جغرافیایی)</dt>
+        <dd>@Html.DisplayFor(model => model.Longitude)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.LogoUrl) (آدرس لوگو)</dt>
+        <dd>@Html.DisplayFor(model => model.LogoUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.FaviconUrl) (آدرس فاوآیکون)</dt>
+        <dd>@Html.DisplayFor(model => model.FaviconUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Description) (توضیحات)</dt>
+        <dd>@Html.DisplayFor(model => model.Description)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.InstagramUrl) (اینستاگرام)</dt>
+        <dd>@Html.DisplayFor(model => model.InstagramUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.TelegramUrl) (تلگرام)</dt>
+        <dd>@Html.DisplayFor(model => model.TelegramUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.WhatsAppNumber) (واتساپ)</dt>
+        <dd>@Html.DisplayFor(model => model.WhatsAppNumber)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.LinkedInUrl) (لینکدین)</dt>
+        <dd>@Html.DisplayFor(model => model.LinkedInUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.WorkingHours) (ساعات کاری)</dt>
+        <dd>@Html.DisplayFor(model => model.WorkingHours)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.SupportPhone) (تلفن پشتیبانی)</dt>
+        <dd>@Html.DisplayFor(model => model.SupportPhone)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.SupportEmail) (ایمیل پشتیبانی)</dt>
+        <dd>@Html.DisplayFor(model => model.SupportEmail)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.IsActive) (فعال)</dt>
+        <dd>@Html.DisplayFor(model => model.IsActive)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.CreatedAt) (تاریخ ایجاد)</dt>
+        <dd>@Html.DisplayFor(model => model.CreatedAt)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.UpdatedAt) (تاریخ ویرایش)</dt>
+        <dd>@Html.DisplayFor(model => model.UpdatedAt)</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.StoreSettingId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

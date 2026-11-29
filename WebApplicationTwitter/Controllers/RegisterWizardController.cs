@@ -135,7 +135,7 @@ namespace WebApplicationTwitter.Controllers
 
                 model.StoreSettingId = 1;
                 if (model.StoreSettingId <= 0)
-                    return Json(new { success = false, message = "فروشگاه انتخاب نشده است" });
+                    return Json(new { success = false, message = "سازمان یا صنف انتخاب نشده است" });
 
                 using (var db = new DataClassesDatabaseDataContextDataContext())
                 {
@@ -143,10 +143,10 @@ namespace WebApplicationTwitter.Controllers
                     if (db.X_Users.Any(u => u.MobileNumber == model.MobileNumber && u.IsActive))
                         return Json(new { success = false, message = "قبلاً ثبت‌نام کرده" });
 
-                    // ---------- بررسی وجود فروشگاه ----------
+                    // ---------- بررسی وجود سازمان یا صنف ----------
                     var storeExists = db.X_StoreSettings.Any(s => s.StoreSettingId == model.StoreSettingId);
                     if (!storeExists)
-                        return Json(new { success = false, message = "فروشگاه معتبر نیست" });
+                        return Json(new { success = false, message = "سازمان یا صنف معتبر نیست" });
 
                     // ---------- تراکنش ----------
                     using (var scope = new TransactionScope())
@@ -170,7 +170,7 @@ namespace WebApplicationTwitter.Controllers
                             FK_RoleId = 2
                         });
 
-                        // 3) عضویت در فروشگاه
+                        // 3) عضویت در سازمان یا صنف
                         db.X_UserStoreSettings.InsertOnSubmit(new X_UserStoreSetting
                         {
                             X_User = user,

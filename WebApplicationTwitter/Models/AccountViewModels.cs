@@ -81,7 +81,7 @@ namespace WebApplicationTwitter.Models
         [Display(Name = "مرا به خاطر بسپار")]
         public bool RememberMe { get; set; }
 
-        public string StoreCode { get; set; }   // ← جدید: کد یا نام فروشگاه
+        public string StoreCode { get; set; }   // ← جدید: کد یا نام سازمان یا صنف
 
     }
 

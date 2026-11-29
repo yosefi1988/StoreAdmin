@@ -31,7 +31,7 @@ namespace WebApplicationTwitter.Controllers
                     var currentUser = _tokenService.ValidateToken(token);
                     if (currentUser != null)
                     {
-                        // اگر کاربر لاگین است ولی فروشگاه فعال در Session نیست، از DB بازیابی کن
+                        // اگر کاربر لاگین است ولی سازمان یا صنف فعال در Session نیست، از DB بازیابی کن
                         if (Session["ActiveStoreSettingId"] == null)
                         {
                             using (var db = new DataClassesDatabaseDataContextDataContext())
@@ -65,7 +65,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // POST: ورود (سه فیلدی: موبایل + رمز + کد فروشگاه)
+        // POST: ورود (سه فیلدی: موبایل + رمز + کد سازمان یا صنف)
         // ============================================================
         [HttpPost]
         public JsonResult Login(LoginViewModel model, string returnUrl)
@@ -93,23 +93,23 @@ namespace WebApplicationTwitter.Controllers
                         || !PasswordHasher.Verify(model.Password, user.PasswordHash))
                         return Json(new { success = false, message = "رمز عبور اشتباه است." });
 
-                    // ===== 2) پیدا کردن فروشگاه با Code یا NameFa =====
+                    // ===== 2) پیدا کردن سازمان یا صنف با Code یا NameFa =====
                     var storeCode = model.StoreCode.Trim();
                     var store = db.X_StoreSettings.FirstOrDefault(s =>
                         (s.Code == storeCode || s.StoreNameFa == storeCode)
                         && s.IsActive);
 
                     if (store == null)
-                        return Json(new { success = false, message = "فروشگاهی با این کد یافت نشد." });
+                        return Json(new { success = false, message = "سازمان یا صنفی با این کد یافت نشد." });
 
-                    // ===== 3) چک عضویت کاربر در فروشگاه =====
+                    // ===== 3) چک عضویت کاربر در سازمان یا صنف =====
                     var membership = db.X_UserStoreSettings.FirstOrDefault(us =>
                         us.FK_UserId == user.UserId
                         && us.FK_StoreSettingId == store.StoreSettingId
                         && us.IsActive);
 
                     if (membership == null)
-                        return Json(new { success = false, message = "شما عضو این فروشگاه نیستید." });
+                        return Json(new { success = false, message = "شما عضو این سازمان یا صنف نیستید." });
 
                     // ===== 4) صدور توکن =====
                     var lifetime = model.RememberMe
@@ -120,7 +120,7 @@ namespace WebApplicationTwitter.Controllers
 
                     // ===== 5) ذخیره در دیتابیس =====
                     user.LastLoginAt = DateTime.Now;
-                    user.FK_ActiveStoreSettingId = store.StoreSettingId;  // ← فروشگاه فعال
+                    user.FK_ActiveStoreSettingId = store.StoreSettingId;  // ← سازمان یا صنف فعال
                     db.SubmitChanges();
 
                     // ===== 6) Session =====
@@ -163,7 +163,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // POST: تغییر فروشگاه فعال (اختیاری — از داشبورد)
+        // POST: تغییر سازمان یا صنف فعال (اختیاری — از داشبورد)
         // ============================================================
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -181,13 +181,13 @@ namespace WebApplicationTwitter.Controllers
                                             && us.IsActive);
 
                     if (membership == null)
-                        return Json(new { success = false, message = "شما عضو این فروشگاه نیستید." });
+                        return Json(new { success = false, message = "شما عضو این سازمان یا صنف نیستید." });
 
                     var store = db.X_StoreSettings
                         .FirstOrDefault(s => s.StoreSettingId == storeSettingId && s.IsActive);
 
                     if (store == null)
-                        return Json(new { success = false, message = "فروشگاه یافت نشد." });
+                        return Json(new { success = false, message = "سازمان یا صنف یافت نشد." });
 
                     // ذخیره در DB
                     var user = db.X_Users.FirstOrDefault(u => u.UserId == userId);
@@ -205,7 +205,7 @@ namespace WebApplicationTwitter.Controllers
                     return Json(new
                     {
                         success = true,
-                        message = "فروشگاه فعال تغییر کرد.",
+                        message = "سازمان یا صنف فعال تغییر کرد.",
                         storeName = store.StoreNameFa
                     });
                 }

@@ -74,8 +74,8 @@ C:\Users\S.yousefi\Source\Repos\StoreAdmin\bin\System.Web.Razor.xml
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\bin\System.Web.WebPages.xml
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\bin\System.Web.WebPages.Deployment.xml
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\bin\System.Web.WebPages.Razor.xml
-C:\Users\S.yousefi\Source\Repos\StoreAdmin\obj\Debug\WebApplicationStoreAdmin.csprojAssemblyReference.cache
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\obj\Debug\WebApplicationStoreAdmin.csproj.CoreCompileInputs.cache
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\obj\Debug\WebApplicationStoreAdmin.csproj.CopyComplete
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\obj\Debug\WebApplicationStoreAdmin.dll
 C:\Users\S.yousefi\Source\Repos\StoreAdmin\obj\Debug\WebApplicationStoreAdmin.pdb
+C:\Users\S.yousefi\Source\Repos\StoreAdmin\obj\Debug\WebApplicationStoreAdmin.csprojAssemblyReference.cache

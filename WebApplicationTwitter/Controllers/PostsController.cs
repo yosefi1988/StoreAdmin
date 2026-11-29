@@ -79,10 +79,10 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // Helper: گرفتن فروشگاه فعال
+        // Helper: گرفتن سازمان یا صنف فعال
         // ============================================================
         // ============================================================
-        // Helper: گرفتن فروشگاه فعال (با اعتبارسنجی عضویت)
+        // Helper: گرفتن سازمان یا صنف فعال (با اعتبارسنجی عضویت)
         // ============================================================
         private int? GetCurrentStoreId()
         {
@@ -114,7 +114,7 @@ namespace WebApplicationTwitter.Controllers
 
             if (!candidate.HasValue) return null;
 
-            // 3) اعتبارسنجی عضویت: کاربر باید در این فروشگاه عضو فعال باشد
+            // 3) اعتبارسنجی عضویت: کاربر باید در این سازمان یا صنف عضو فعال باشد
             var userId = GetCurrentUserId();
             if (userId.HasValue)
             {
@@ -154,7 +154,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // AJAX: فید پیوسته (فیلتر بر اساس فروشگاه فعال)
+        // AJAX: فید پیوسته (فیلتر بر اساس سازمان یا صنف فعال)
         // ============================================================
         [HttpGet]
         public JsonResult GetFeed(int skip = 0, int take = DefaultPageSize, string search = null, string sort = null)
@@ -299,7 +299,7 @@ namespace WebApplicationTwitter.Controllers
             }
         }
         // ============================================================
-        // AJAX: جزئیات یک پست (فقط از همان فروشگاه)
+        // AJAX: جزئیات یک پست (فقط از همان سازمان یا صنف)
         // ============================================================
         [HttpGet]
         public JsonResult GetPost(int resourceId)
@@ -359,7 +359,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // POST: ایجاد پست جدید (با فروشگاه فعال)
+        // POST: ایجاد پست جدید (با سازمان یا صنف فعال)
         // ============================================================
         [HttpPost]
         public JsonResult Create(string title, string content, string imageUrls = null)
@@ -370,7 +370,7 @@ namespace WebApplicationTwitter.Controllers
 
             var storeId = GetCurrentStoreId();
             if (!storeId.HasValue)
-                return Json(new { success = false, message = "فروشگاه فعال تعیین نشده. لطفاً دوباره لاگین کنید." });
+                return Json(new { success = false, message = "سازمان یا صنف فعال تعیین نشده. لطفاً دوباره لاگین کنید." });
 
             //if (string.IsNullOrWhiteSpace(title))
             //    return Json(new { success = false, message = "عنوان الزامی است." });
@@ -407,7 +407,7 @@ namespace WebApplicationTwitter.Controllers
                         NameFa = title,
                         Description = content,
                         FK_UserId = userId.Value,
-                        FK_StoreSettingId = storeId.Value,   // ← فروشگاه فعال
+                        FK_StoreSettingId = storeId.Value,   // ← سازمان یا صنف فعال
                         IsActive = true,
                         CreatedAt = DateTime.Now
                     };
@@ -472,7 +472,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // POST: حذف پست (با چک فروشگاه)
+        // POST: حذف پست (با چک سازمان یا صنف)
         // ============================================================
         [HttpPost]
         public JsonResult Delete(int resourceId)
@@ -493,10 +493,10 @@ namespace WebApplicationTwitter.Controllers
                     if (resource.FK_UserId != userId.Value)
                         return Json(new { success = false, message = "دسترسی ندارید." });
 
-                    // چک فروشگاه فعال (اختیاری ولی توصیه‌شده)
+                    // چک سازمان یا صنف فعال (اختیاری ولی توصیه‌شده)
                     var storeId = GetCurrentStoreId();
                     if (storeId.HasValue && resource.FK_StoreSettingId != storeId.Value)
-                        return Json(new { success = false, message = "این پست متعلق به فروشگاه دیگری است." });
+                        return Json(new { success = false, message = "این پست متعلق به سازمان یا صنف دیگری است." });
 
                     resource.IsActive = false;
                     db.SubmitChanges();
@@ -895,7 +895,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // GET: صفحه جزئیات پست (با چک فروشگاه)
+        // GET: صفحه جزئیات پست (با چک سازمان یا صنف)
         // ============================================================
         [HttpGet]
         public ActionResult Detail(int id)
@@ -1052,7 +1052,7 @@ namespace WebApplicationTwitter.Controllers
         }
 
         // ============================================================
-        // GET: لیست فروشگاه‌های کاربر جاری
+        // GET: لیست سازمان یا صنف‌های کاربر جاری
         // ============================================================
         [HttpGet]
         public JsonResult GetMyStores()
@@ -1098,14 +1098,14 @@ namespace WebApplicationTwitter.Controllers
                 return Json(new
                 {
                     success = false,
-                    message = "خطا در بارگذاری فروشگاه‌ها: " + ex.Message,
+                    message = "خطا در بارگذاری سازمان یا صنف‌ها: " + ex.Message,
                     detail = ex.ToString()
                 }, JsonRequestBehavior.AllowGet);
             }
         }
 
         // ============================================================
-        // POST: تغییر فروشگاه فعال
+        // POST: تغییر سازمان یا صنف فعال
         // ============================================================
         [HttpPost]
         public JsonResult SwitchStore(int storeSettingId)
@@ -1125,7 +1125,7 @@ namespace WebApplicationTwitter.Controllers
                                 && us.LeftAt == null);
 
                     if (!isMember)
-                        return Json(new { success = false, message = "شما عضو این فروشگاه نیستید." });
+                        return Json(new { success = false, message = "شما عضو این سازمان یا صنف نیستید." });
 
                     var user = db.X_Users.FirstOrDefault(u => u.UserId == userId.Value);
                     if (user == null)
@@ -1137,7 +1137,7 @@ namespace WebApplicationTwitter.Controllers
                     if (Session != null)
                         Session["ActiveStoreSettingId"] = storeSettingId;
 
-                    return Json(new { success = true, message = "فروشگاه فعال تغییر کرد." });
+                    return Json(new { success = true, message = "سازمان یا صنف فعال تغییر کرد." });
                 }
             }
             catch (Exception ex)
@@ -1145,7 +1145,7 @@ namespace WebApplicationTwitter.Controllers
                 return Json(new
                 {
                     success = false,
-                    message = "خطا در تغییر فروشگاه: " + ex.Message,
+                    message = "خطا در تغییر سازمان یا صنف: " + ex.Message,
                     detail = ex.ToString()
                 });
             }

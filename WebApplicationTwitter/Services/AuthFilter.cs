@@ -40,7 +40,7 @@ namespace WebApplicationTwitter.Services
             httpContext.Items["UserId"] = payload.UserId;
             httpContext.Items["Mobile"] = payload.Mobile;
 
-            // ====== 2) چک فروشگاه فعال ======
+            // ====== 2) چک سازمان یا صنف فعال ======
             var sessionStoreId = httpContext.Session["ActiveStoreSettingId"] as int?;
             if (sessionStoreId.HasValue)
             {
@@ -71,7 +71,7 @@ namespace WebApplicationTwitter.Services
                     return;
                 }
 
-                // آیا فروشگاه فعال در DB ذخیره شده؟
+                // آیا سازمان یا صنف فعال در DB ذخیره شده؟
                 if (user.FK_ActiveStoreSettingId.HasValue)
                 {
                     var store = db.X_StoreSettings
@@ -84,7 +84,7 @@ namespace WebApplicationTwitter.Services
                         httpContext.Session["ActiveStoreSettingId"] = store.StoreSettingId;
                         httpContext.Session["ActiveStoreName"] = store.StoreNameFa;
 
-                        // نقش کاربر در فروشگاه
+                        // نقش کاربر در سازمان یا صنف
                         var membership = db.X_UserStoreSettings
                             .FirstOrDefault(us => us.FK_UserId == user.UserId
                                                 && us.FK_StoreSettingId == store.StoreSettingId
@@ -98,7 +98,7 @@ namespace WebApplicationTwitter.Services
                     }
                 }
 
-                // فروشگاه فعال ندارد → دنبال فروشگاه اصلی بگرد
+                // سازمان یا صنف فعال ندارد → دنبال سازمان یا صنف اصلی بگرد
                 var primary = db.X_UserStoreSettings
                     .Where(us => us.FK_UserId == user.UserId && us.IsActive)
                     .OrderByDescending(us => us.IsPrimary)
@@ -125,7 +125,7 @@ namespace WebApplicationTwitter.Services
                     }
                 }
 
-                // هیچ فروشگاهی ندارد → برگرد به لاگین
+                // هیچ سازمان یا صنفی ندارد → برگرد به لاگین
                 if (httpContext.Request.IsAjaxRequest())
                 {
                     filterContext.Result = new JsonResult
@@ -133,7 +133,7 @@ namespace WebApplicationTwitter.Services
                         Data = new
                         {
                             success = false,
-                            message = "شما به هیچ فروشگاهی متصل نیستید. با مدیر تماس بگیرید.",
+                            message = "شما به هیچ سازمان یا صنفی متصل نیستید. با مدیر تماس بگیرید.",
                             requireLogin = true
                         },
                         JsonRequestBehavior = JsonRequestBehavior.AllowGet

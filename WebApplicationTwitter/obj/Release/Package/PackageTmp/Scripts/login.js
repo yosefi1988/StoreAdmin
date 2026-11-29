@@ -1,5 +1,5 @@
 ﻿/* ============================================================
-   login.js  —  نسخه‌ی نهایی (با پشتیبانی از فروشگاه)
+   login.js  —  نسخه‌ی نهایی (با پشتیبانی از سازمان یا صنف)
    منطبق با:
      - Login/Index.cshtml  (window.ApiClient, window.ReturnUrl)
      - LoginController.Login  (Mobile + Password + StoreCode)
@@ -88,9 +88,9 @@
             $('#Password').focus();
             return false;
         }
-        // ==== فیلد فروشگاه ====
+        // ==== فیلد سازمان یا صنف ====
         if (!storeCode) {
-            showMessage('کد فروشگاه را وارد کنید.', 'warning');
+            showMessage('کد سازمان یا صنف را وارد کنید.', 'warning');
             $('#StoreCode').focus();
             return false;
         }
@@ -141,7 +141,7 @@
             // ⚠️ auth_token در کوکی HttpOnly از سمت سرور ست می‌شود
             showMessage(res.message || 'ورود موفق! در حال انتقال...', 'success');
 
-            // ذخیره نام فروشگاه برای نمایش در Header (اختیاری)
+            // ذخیره نام سازمان یا صنف برای نمایش در Header (اختیاری)
             try {
                 if (res.storeName) {
                     localStorage.setItem('active_store_name', res.storeName);
@@ -212,7 +212,7 @@
             this.value = this.value.replace(/[^\d]/g, '').slice(0, 11);
         });
 
-        // فروشگاه: حذف فاصله‌های اضافی و تبدیل به uppercase (اختیاری)
+        // سازمان یا صنف: حذف فاصله‌های اضافی و تبدیل به uppercase (اختیاری)
         $storeCode.on('blur', function () {
             this.value = (this.value || '').trim();
         });

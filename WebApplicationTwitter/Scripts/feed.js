@@ -27,7 +27,7 @@
     // State تصاویر پست (چند فایل)
     var postImageUrls = [];
 
-    // State فروشگاه‌ها
+    // State سازمان یا صنف‌ها
     var storeState = {
         activeId: null,
         stores: [],
@@ -216,7 +216,7 @@
                 if (handleRequireLogin(res)) return;
 
                 if (!res || !res.success) {
-                    $('#storeError').text((res && res.message) || 'خطا در بارگذاری فروشگاه‌ها').show();
+                    $('#storeError').text((res && res.message) || 'خطا در بارگذاری سازمان یا صنف‌ها').show();
                     return;
                 }
 
@@ -236,7 +236,7 @@
         var $select = $('#storeSelect').empty();
 
         if (!storeState.stores.length) {
-            $current.html('<div class="text-muted small">هیچ فروشگاهی یافت نشد.</div>');
+            $current.html('<div class="text-muted small">هیچ سازمان یا صنفی یافت نشد.</div>');
             $select.hide();
             return;
         }
@@ -251,10 +251,10 @@
             : '';
 
         var star = active.IsPrimary
-            ? '<i class="fa fa-star store-primary-star" title="فروشگاه اصلی"></i>'
+            ? '<i class="fa fa-star store-primary-star" title="سازمان یا صنف اصلی"></i>'
             : '';
 
-        // ۱. نمایش فروشگاه فعال در باکس سبز
+        // ۱. نمایش سازمان یا صنف فعال در باکس سبز
         $current.html(
             '<div class="current-store-row">' +
             '<i class="fa fa-check-circle"></i>' +
@@ -279,21 +279,21 @@
             );
         });
 
-        // ۳. نمایش منو فقط در صورتی که بیش از یک فروشگاه وجود داشته باشد
+        // ۳. نمایش منو فقط در صورتی که بیش از یک سازمان یا صنف وجود داشته باشد
         if (storeState.stores.length > 1) {
             // 🔴 یک فاصله (margin) به منو می‌دهیم تا زیر باکس سبز قرار بگیرد
             $select.css('margin-top', '10px').show();
         } else {
-            // اگر فقط یک فروشگاه بود، منو را کاملاً مخفی کن
+            // اگر فقط یک سازمان یا صنف بود، منو را کاملاً مخفی کن
             $select.hide();
         }
     }
 
     // ============================================================
-    // تغییر فروشگاه به صورت خودکار با انتخاب از منوی کشویی
+    // تغییر سازمان یا صنف به صورت خودکار با انتخاب از منوی کشویی
     // ============================================================
     // ============================================================
-    // تغییر فروشگاه به صورت خودکار با انتخاب از منوی کشویی
+    // تغییر سازمان یا صنف به صورت خودکار با انتخاب از منوی کشویی
     // ============================================================
     $(document).on('change', '#storeSelect', function (e) {
         e.preventDefault();
