@@ -54,6 +54,9 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_City(X_City instance);
     partial void UpdateX_City(X_City instance);
     partial void DeleteX_City(X_City instance);
+    partial void InsertX_ContactMessage(X_ContactMessage instance);
+    partial void UpdateX_ContactMessage(X_ContactMessage instance);
+    partial void DeleteX_ContactMessage(X_ContactMessage instance);
     partial void InsertX_Country(X_Country instance);
     partial void UpdateX_Country(X_Country instance);
     partial void DeleteX_Country(X_Country instance);
@@ -69,6 +72,9 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_InventoryTransaction(X_InventoryTransaction instance);
     partial void UpdateX_InventoryTransaction(X_InventoryTransaction instance);
     partial void DeleteX_InventoryTransaction(X_InventoryTransaction instance);
+    partial void InsertX_NewsletterSubscription(X_NewsletterSubscription instance);
+    partial void UpdateX_NewsletterSubscription(X_NewsletterSubscription instance);
+    partial void DeleteX_NewsletterSubscription(X_NewsletterSubscription instance);
     partial void InsertX_OrderCost(X_OrderCost instance);
     partial void UpdateX_OrderCost(X_OrderCost instance);
     partial void DeleteX_OrderCost(X_OrderCost instance);
@@ -99,6 +105,9 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_ProductVariantDiscount(X_ProductVariantDiscount instance);
     partial void UpdateX_ProductVariantDiscount(X_ProductVariantDiscount instance);
     partial void DeleteX_ProductVariantDiscount(X_ProductVariantDiscount instance);
+    partial void InsertX_ProductVariantOtherSeller(X_ProductVariantOtherSeller instance);
+    partial void UpdateX_ProductVariantOtherSeller(X_ProductVariantOtherSeller instance);
+    partial void DeleteX_ProductVariantOtherSeller(X_ProductVariantOtherSeller instance);
     partial void InsertX_ProductVariant(X_ProductVariant instance);
     partial void UpdateX_ProductVariant(X_ProductVariant instance);
     partial void DeleteX_ProductVariant(X_ProductVariant instance);
@@ -126,9 +135,15 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_ResourceImage(X_ResourceImage instance);
     partial void UpdateX_ResourceImage(X_ResourceImage instance);
     partial void DeleteX_ResourceImage(X_ResourceImage instance);
+    partial void InsertX_ResourceLike(X_ResourceLike instance);
+    partial void UpdateX_ResourceLike(X_ResourceLike instance);
+    partial void DeleteX_ResourceLike(X_ResourceLike instance);
     partial void InsertX_Resource(X_Resource instance);
     partial void UpdateX_Resource(X_Resource instance);
     partial void DeleteX_Resource(X_Resource instance);
+    partial void InsertX_ReviewImage(X_ReviewImage instance);
+    partial void UpdateX_ReviewImage(X_ReviewImage instance);
+    partial void DeleteX_ReviewImage(X_ReviewImage instance);
     partial void InsertX_Review(X_Review instance);
     partial void UpdateX_Review(X_Review instance);
     partial void DeleteX_Review(X_Review instance);
@@ -156,6 +171,9 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_SubscriptionPlan(X_SubscriptionPlan instance);
     partial void UpdateX_SubscriptionPlan(X_SubscriptionPlan instance);
     partial void DeleteX_SubscriptionPlan(X_SubscriptionPlan instance);
+    partial void Insertx_tag(x_tag instance);
+    partial void Updatex_tag(x_tag instance);
+    partial void Deletex_tag(x_tag instance);
     partial void InsertX_UserAddress(X_UserAddress instance);
     partial void UpdateX_UserAddress(X_UserAddress instance);
     partial void DeleteX_UserAddress(X_UserAddress instance);
@@ -165,39 +183,15 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_User(X_User instance);
     partial void UpdateX_User(X_User instance);
     partial void DeleteX_User(X_User instance);
+    partial void InsertX_UserStoreSetting(X_UserStoreSetting instance);
+    partial void UpdateX_UserStoreSetting(X_UserStoreSetting instance);
+    partial void DeleteX_UserStoreSetting(X_UserStoreSetting instance);
     partial void InsertX_UserSubscription(X_UserSubscription instance);
     partial void UpdateX_UserSubscription(X_UserSubscription instance);
     partial void DeleteX_UserSubscription(X_UserSubscription instance);
     partial void InsertX_Wallet(X_Wallet instance);
     partial void UpdateX_Wallet(X_Wallet instance);
     partial void DeleteX_Wallet(X_Wallet instance);
-    partial void InsertMessage(Message instance);
-    partial void UpdateMessage(Message instance);
-    partial void DeleteMessage(Message instance);
-    partial void InsertAdmin(Admin instance);
-    partial void UpdateAdmin(Admin instance);
-    partial void DeleteAdmin(Admin instance);
-    partial void InsertAlbum(Album instance);
-    partial void UpdateAlbum(Album instance);
-    partial void DeleteAlbum(Album instance);
-    partial void InsertContent(Content instance);
-    partial void UpdateContent(Content instance);
-    partial void DeleteContent(Content instance);
-    partial void InsertContent_Type(Content_Type instance);
-    partial void UpdateContent_Type(Content_Type instance);
-    partial void DeleteContent_Type(Content_Type instance);
-    partial void InsertImage_Album(Image_Album instance);
-    partial void UpdateImage_Album(Image_Album instance);
-    partial void DeleteImage_Album(Image_Album instance);
-    partial void InsertImage_Content(Image_Content instance);
-    partial void UpdateImage_Content(Image_Content instance);
-    partial void DeleteImage_Content(Image_Content instance);
-    partial void InsertMedia(Media instance);
-    partial void UpdateMedia(Media instance);
-    partial void DeleteMedia(Media instance);
-    partial void InsertMedia_Type(Media_Type instance);
-    partial void UpdateMedia_Type(Media_Type instance);
-    partial void DeleteMedia_Type(Media_Type instance);
     #endregion
 		
 		public DataClassesDatabaseDataContext() : 
@@ -294,6 +288,14 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<X_ContactMessage> X_ContactMessages
+		{
+			get
+			{
+				return this.GetTable<X_ContactMessage>();
+			}
+		}
+		
 		public System.Data.Linq.Table<X_Country> X_Countries
 		{
 			get
@@ -339,6 +341,14 @@ namespace WebApplicationStoreAdmin.Models
 			get
 			{
 				return this.GetTable<X_InventoryTransaction>();
+			}
+		}
+		
+		public System.Data.Linq.Table<X_NewsletterSubscription> X_NewsletterSubscriptions
+		{
+			get
+			{
+				return this.GetTable<X_NewsletterSubscription>();
 			}
 		}
 		
@@ -422,6 +432,14 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<X_ProductVariantOtherSeller> X_ProductVariantOtherSellers
+		{
+			get
+			{
+				return this.GetTable<X_ProductVariantOtherSeller>();
+			}
+		}
+		
 		public System.Data.Linq.Table<X_ProductVariant> X_ProductVariants
 		{
 			get
@@ -494,11 +512,27 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<X_ResourceLike> X_ResourceLikes
+		{
+			get
+			{
+				return this.GetTable<X_ResourceLike>();
+			}
+		}
+		
 		public System.Data.Linq.Table<X_Resource> X_Resources
 		{
 			get
 			{
 				return this.GetTable<X_Resource>();
+			}
+		}
+		
+		public System.Data.Linq.Table<X_ReviewImage> X_ReviewImages
+		{
+			get
+			{
+				return this.GetTable<X_ReviewImage>();
 			}
 		}
 		
@@ -574,6 +608,14 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<x_tag> x_tags
+		{
+			get
+			{
+				return this.GetTable<x_tag>();
+			}
+		}
+		
 		public System.Data.Linq.Table<X_UserAddress> X_UserAddresses
 		{
 			get
@@ -598,6 +640,14 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<X_UserStoreSetting> X_UserStoreSettings
+		{
+			get
+			{
+				return this.GetTable<X_UserStoreSetting>();
+			}
+		}
+		
 		public System.Data.Linq.Table<X_UserSubscription> X_UserSubscriptions
 		{
 			get
@@ -611,78 +661,6 @@ namespace WebApplicationStoreAdmin.Models
 			get
 			{
 				return this.GetTable<X_Wallet>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Message> Messages
-		{
-			get
-			{
-				return this.GetTable<Message>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Admin> Admins
-		{
-			get
-			{
-				return this.GetTable<Admin>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Album> Albums
-		{
-			get
-			{
-				return this.GetTable<Album>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Content> Contents
-		{
-			get
-			{
-				return this.GetTable<Content>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Content_Type> Content_Types
-		{
-			get
-			{
-				return this.GetTable<Content_Type>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Image_Album> Image_Albums
-		{
-			get
-			{
-				return this.GetTable<Image_Album>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Image_Content> Image_Contents
-		{
-			get
-			{
-				return this.GetTable<Image_Content>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Media> Medias
-		{
-			get
-			{
-				return this.GetTable<Media>();
-			}
-		}
-		
-		public System.Data.Linq.Table<Media_Type> Media_Types
-		{
-			get
-			{
-				return this.GetTable<Media_Type>();
 			}
 		}
 	}
@@ -3677,6 +3655,332 @@ namespace WebApplicationStoreAdmin.Models
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_ContactMessages")]
+	public partial class X_ContactMessage : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _ContactMessageId;
+		
+		private string _FullName;
+		
+		private string _Email;
+		
+		private string _PhoneNumber;
+		
+		private string _Message;
+		
+		private bool _IsRead;
+		
+		private bool _IsActive;
+		
+		private System.DateTime _CreatedAt;
+		
+		private string _MessageType;
+		
+		private string _Subject;
+		
+		private string _ImageUrl1;
+		
+		private string _ImageUrl2;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnContactMessageIdChanging(int value);
+    partial void OnContactMessageIdChanged();
+    partial void OnFullNameChanging(string value);
+    partial void OnFullNameChanged();
+    partial void OnEmailChanging(string value);
+    partial void OnEmailChanged();
+    partial void OnPhoneNumberChanging(string value);
+    partial void OnPhoneNumberChanged();
+    partial void OnMessageChanging(string value);
+    partial void OnMessageChanged();
+    partial void OnIsReadChanging(bool value);
+    partial void OnIsReadChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    partial void OnMessageTypeChanging(string value);
+    partial void OnMessageTypeChanged();
+    partial void OnSubjectChanging(string value);
+    partial void OnSubjectChanged();
+    partial void OnImageUrl1Changing(string value);
+    partial void OnImageUrl1Changed();
+    partial void OnImageUrl2Changing(string value);
+    partial void OnImageUrl2Changed();
+    #endregion
+		
+		public X_ContactMessage()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ContactMessageId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int ContactMessageId
+		{
+			get
+			{
+				return this._ContactMessageId;
+			}
+			set
+			{
+				if ((this._ContactMessageId != value))
+				{
+					this.OnContactMessageIdChanging(value);
+					this.SendPropertyChanging();
+					this._ContactMessageId = value;
+					this.SendPropertyChanged("ContactMessageId");
+					this.OnContactMessageIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FullName", DbType="NVarChar(300) NOT NULL", CanBeNull=false)]
+		public string FullName
+		{
+			get
+			{
+				return this._FullName;
+			}
+			set
+			{
+				if ((this._FullName != value))
+				{
+					this.OnFullNameChanging(value);
+					this.SendPropertyChanging();
+					this._FullName = value;
+					this.SendPropertyChanged("FullName");
+					this.OnFullNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(150)")]
+		public string Email
+		{
+			get
+			{
+				return this._Email;
+			}
+			set
+			{
+				if ((this._Email != value))
+				{
+					this.OnEmailChanging(value);
+					this.SendPropertyChanging();
+					this._Email = value;
+					this.SendPropertyChanged("Email");
+					this.OnEmailChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PhoneNumber", DbType="VarChar(20)")]
+		public string PhoneNumber
+		{
+			get
+			{
+				return this._PhoneNumber;
+			}
+			set
+			{
+				if ((this._PhoneNumber != value))
+				{
+					this.OnPhoneNumberChanging(value);
+					this.SendPropertyChanging();
+					this._PhoneNumber = value;
+					this.SendPropertyChanged("PhoneNumber");
+					this.OnPhoneNumberChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Message", DbType="NVarChar(4000)")]
+		public string Message
+		{
+			get
+			{
+				return this._Message;
+			}
+			set
+			{
+				if ((this._Message != value))
+				{
+					this.OnMessageChanging(value);
+					this.SendPropertyChanging();
+					this._Message = value;
+					this.SendPropertyChanged("Message");
+					this.OnMessageChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRead", DbType="Bit NOT NULL")]
+		public bool IsRead
+		{
+			get
+			{
+				return this._IsRead;
+			}
+			set
+			{
+				if ((this._IsRead != value))
+				{
+					this.OnIsReadChanging(value);
+					this.SendPropertyChanging();
+					this._IsRead = value;
+					this.SendPropertyChanged("IsRead");
+					this.OnIsReadChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+		public bool IsActive
+		{
+			get
+			{
+				return this._IsActive;
+			}
+			set
+			{
+				if ((this._IsActive != value))
+				{
+					this.OnIsActiveChanging(value);
+					this.SendPropertyChanging();
+					this._IsActive = value;
+					this.SendPropertyChanged("IsActive");
+					this.OnIsActiveChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MessageType", DbType="VarChar(30) NOT NULL", CanBeNull=false)]
+		public string MessageType
+		{
+			get
+			{
+				return this._MessageType;
+			}
+			set
+			{
+				if ((this._MessageType != value))
+				{
+					this.OnMessageTypeChanging(value);
+					this.SendPropertyChanging();
+					this._MessageType = value;
+					this.SendPropertyChanged("MessageType");
+					this.OnMessageTypeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Subject", DbType="NVarChar(400)")]
+		public string Subject
+		{
+			get
+			{
+				return this._Subject;
+			}
+			set
+			{
+				if ((this._Subject != value))
+				{
+					this.OnSubjectChanging(value);
+					this.SendPropertyChanging();
+					this._Subject = value;
+					this.SendPropertyChanged("Subject");
+					this.OnSubjectChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImageUrl1", DbType="NVarChar(1000)")]
+		public string ImageUrl1
+		{
+			get
+			{
+				return this._ImageUrl1;
+			}
+			set
+			{
+				if ((this._ImageUrl1 != value))
+				{
+					this.OnImageUrl1Changing(value);
+					this.SendPropertyChanging();
+					this._ImageUrl1 = value;
+					this.SendPropertyChanged("ImageUrl1");
+					this.OnImageUrl1Changed();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImageUrl2", DbType="NVarChar(1000)")]
+		public string ImageUrl2
+		{
+			get
+			{
+				return this._ImageUrl2;
+			}
+			set
+			{
+				if ((this._ImageUrl2 != value))
+				{
+					this.OnImageUrl2Changing(value);
+					this.SendPropertyChanging();
+					this._ImageUrl2 = value;
+					this.SendPropertyChanged("ImageUrl2");
+					this.OnImageUrl2Changed();
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_Countries")]
 	public partial class X_Country : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -5695,6 +5999,212 @@ namespace WebApplicationStoreAdmin.Models
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_NewsletterSubscriptions")]
+	public partial class X_NewsletterSubscription : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _NewsletterSubscriptionId;
+		
+		private string _Email;
+		
+		private bool _IsConfirmed;
+		
+		private System.Nullable<System.DateTime> _ConfirmedAt;
+		
+		private string _Token;
+		
+		private bool _IsActive;
+		
+		private System.DateTime _CreatedAt;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnNewsletterSubscriptionIdChanging(int value);
+    partial void OnNewsletterSubscriptionIdChanged();
+    partial void OnEmailChanging(string value);
+    partial void OnEmailChanged();
+    partial void OnIsConfirmedChanging(bool value);
+    partial void OnIsConfirmedChanged();
+    partial void OnConfirmedAtChanging(System.Nullable<System.DateTime> value);
+    partial void OnConfirmedAtChanged();
+    partial void OnTokenChanging(string value);
+    partial void OnTokenChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    #endregion
+		
+		public X_NewsletterSubscription()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_NewsletterSubscriptionId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int NewsletterSubscriptionId
+		{
+			get
+			{
+				return this._NewsletterSubscriptionId;
+			}
+			set
+			{
+				if ((this._NewsletterSubscriptionId != value))
+				{
+					this.OnNewsletterSubscriptionIdChanging(value);
+					this.SendPropertyChanging();
+					this._NewsletterSubscriptionId = value;
+					this.SendPropertyChanged("NewsletterSubscriptionId");
+					this.OnNewsletterSubscriptionIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="VarChar(150) NOT NULL", CanBeNull=false)]
+		public string Email
+		{
+			get
+			{
+				return this._Email;
+			}
+			set
+			{
+				if ((this._Email != value))
+				{
+					this.OnEmailChanging(value);
+					this.SendPropertyChanging();
+					this._Email = value;
+					this.SendPropertyChanged("Email");
+					this.OnEmailChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsConfirmed", DbType="Bit NOT NULL")]
+		public bool IsConfirmed
+		{
+			get
+			{
+				return this._IsConfirmed;
+			}
+			set
+			{
+				if ((this._IsConfirmed != value))
+				{
+					this.OnIsConfirmedChanging(value);
+					this.SendPropertyChanging();
+					this._IsConfirmed = value;
+					this.SendPropertyChanged("IsConfirmed");
+					this.OnIsConfirmedChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConfirmedAt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> ConfirmedAt
+		{
+			get
+			{
+				return this._ConfirmedAt;
+			}
+			set
+			{
+				if ((this._ConfirmedAt != value))
+				{
+					this.OnConfirmedAtChanging(value);
+					this.SendPropertyChanging();
+					this._ConfirmedAt = value;
+					this.SendPropertyChanged("ConfirmedAt");
+					this.OnConfirmedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Token", DbType="VarChar(100)")]
+		public string Token
+		{
+			get
+			{
+				return this._Token;
+			}
+			set
+			{
+				if ((this._Token != value))
+				{
+					this.OnTokenChanging(value);
+					this.SendPropertyChanging();
+					this._Token = value;
+					this.SendPropertyChanged("Token");
+					this.OnTokenChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+		public bool IsActive
+		{
+			get
+			{
+				return this._IsActive;
+			}
+			set
+			{
+				if ((this._IsActive != value))
+				{
+					this.OnIsActiveChanging(value);
+					this.SendPropertyChanging();
+					this._IsActive = value;
+					this.SendPropertyChanged("IsActive");
+					this.OnIsActiveChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_OrderCosts")]
 	public partial class X_OrderCost : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -6899,6 +7409,8 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private System.Nullable<System.DateTime> _UpdatedAt;
 		
+		private System.Nullable<int> _FK_StoreSettingId;
+		
 		private EntitySet<X_WalletTransaction> _X_WalletTransactions;
 		
 		private EntitySet<X_InventoryTransaction> _X_InventoryTransactions;
@@ -6921,6 +7433,8 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private EntityRef<X_AttributeValue> _X_AttributeValue;
 		
+		private EntityRef<X_StoreSetting> _X_StoreSetting;
+		
 		private EntityRef<X_User> _X_User;
 		
     #region Extensibility Method Definitions
@@ -6941,6 +7455,8 @@ namespace WebApplicationStoreAdmin.Models
     partial void OnCreatedAtChanged();
     partial void OnUpdatedAtChanging(System.Nullable<System.DateTime> value);
     partial void OnUpdatedAtChanged();
+    partial void OnFK_StoreSettingIdChanging(System.Nullable<int> value);
+    partial void OnFK_StoreSettingIdChanged();
     #endregion
 		
 		public X_Order()
@@ -6956,6 +7472,7 @@ namespace WebApplicationStoreAdmin.Models
 			this._X_UserSubscriptions = new EntitySet<X_UserSubscription>(new Action<X_UserSubscription>(this.attach_X_UserSubscriptions), new Action<X_UserSubscription>(this.detach_X_UserSubscriptions));
 			this._X_Cart = default(EntityRef<X_Cart>);
 			this._X_AttributeValue = default(EntityRef<X_AttributeValue>);
+			this._X_StoreSetting = default(EntityRef<X_StoreSetting>);
 			this._X_User = default(EntityRef<X_User>);
 			OnCreated();
 		}
@@ -7108,6 +7625,30 @@ namespace WebApplicationStoreAdmin.Models
 					this._UpdatedAt = value;
 					this.SendPropertyChanged("UpdatedAt");
 					this.OnUpdatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_StoreSettingId", DbType="Int")]
+		public System.Nullable<int> FK_StoreSettingId
+		{
+			get
+			{
+				return this._FK_StoreSettingId;
+			}
+			set
+			{
+				if ((this._FK_StoreSettingId != value))
+				{
+					if (this._X_StoreSetting.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_StoreSettingIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_StoreSettingId = value;
+					this.SendPropertyChanged("FK_StoreSettingId");
+					this.OnFK_StoreSettingIdChanged();
 				}
 			}
 		}
@@ -7293,6 +7834,40 @@ namespace WebApplicationStoreAdmin.Models
 						this._FK_StatusValueId = default(int);
 					}
 					this.SendPropertyChanged("X_AttributeValue");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_Order", Storage="_X_StoreSetting", ThisKey="FK_StoreSettingId", OtherKey="StoreSettingId", IsForeignKey=true)]
+		public X_StoreSetting X_StoreSetting
+		{
+			get
+			{
+				return this._X_StoreSetting.Entity;
+			}
+			set
+			{
+				X_StoreSetting previousValue = this._X_StoreSetting.Entity;
+				if (((previousValue != value) 
+							|| (this._X_StoreSetting.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_StoreSetting.Entity = null;
+						previousValue.X_Orders.Remove(this);
+					}
+					this._X_StoreSetting.Entity = value;
+					if ((value != null))
+					{
+						value.X_Orders.Add(this);
+						this._FK_StoreSettingId = value.StoreSettingId;
+					}
+					else
+					{
+						this._FK_StoreSettingId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("X_StoreSetting");
 				}
 			}
 		}
@@ -8726,7 +9301,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_Product", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_Product", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Resource X_Resource
 		{
 			get
@@ -8939,7 +9514,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Attribute_X_ProductVariantAttribute", Storage="_X_Attribute", ThisKey="FK_AttributeId", OtherKey="AttributeId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Attribute_X_ProductVariantAttribute", Storage="_X_Attribute", ThisKey="FK_AttributeId", OtherKey="AttributeId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Attribute X_Attribute
 		{
 			get
@@ -8973,7 +9548,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_AttributeValue_X_ProductVariantAttribute", Storage="_X_AttributeValue", ThisKey="FK_AttributeValueId", OtherKey="AttributeValueId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_AttributeValue_X_ProductVariantAttribute", Storage="_X_AttributeValue", ThisKey="FK_AttributeValueId", OtherKey="AttributeValueId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_AttributeValue X_AttributeValue
 		{
 			get
@@ -9007,7 +9582,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_ProductVariant_X_ProductVariantAttribute", Storage="_X_ProductVariant", ThisKey="FK_ProductVariantId", OtherKey="ProductVariantId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_ProductVariant_X_ProductVariantAttribute", Storage="_X_ProductVariant", ThisKey="FK_ProductVariantId", OtherKey="ProductVariantId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_ProductVariant X_ProductVariant
 		{
 			get
@@ -9361,6 +9936,318 @@ namespace WebApplicationStoreAdmin.Models
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_ProductVariantOtherSellers")]
+	public partial class X_ProductVariantOtherSeller : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _ProductVariantSellerId;
+		
+		private int _FK_ProductVariantId;
+		
+		private int _FK_StoreSettingId;
+		
+		private System.Nullable<decimal> _Price;
+		
+		private int _StockQuantity;
+		
+		private bool _IsActive;
+		
+		private System.DateTime _CreatedAt;
+		
+		private System.Nullable<System.DateTime> _UpdatedAt;
+		
+		private EntityRef<X_ProductVariant> _X_ProductVariant;
+		
+		private EntityRef<X_StoreSetting> _X_StoreSetting;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnProductVariantSellerIdChanging(int value);
+    partial void OnProductVariantSellerIdChanged();
+    partial void OnFK_ProductVariantIdChanging(int value);
+    partial void OnFK_ProductVariantIdChanged();
+    partial void OnFK_StoreSettingIdChanging(int value);
+    partial void OnFK_StoreSettingIdChanged();
+    partial void OnPriceChanging(System.Nullable<decimal> value);
+    partial void OnPriceChanged();
+    partial void OnStockQuantityChanging(int value);
+    partial void OnStockQuantityChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    partial void OnUpdatedAtChanging(System.Nullable<System.DateTime> value);
+    partial void OnUpdatedAtChanged();
+    #endregion
+		
+		public X_ProductVariantOtherSeller()
+		{
+			this._X_ProductVariant = default(EntityRef<X_ProductVariant>);
+			this._X_StoreSetting = default(EntityRef<X_StoreSetting>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ProductVariantSellerId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int ProductVariantSellerId
+		{
+			get
+			{
+				return this._ProductVariantSellerId;
+			}
+			set
+			{
+				if ((this._ProductVariantSellerId != value))
+				{
+					this.OnProductVariantSellerIdChanging(value);
+					this.SendPropertyChanging();
+					this._ProductVariantSellerId = value;
+					this.SendPropertyChanged("ProductVariantSellerId");
+					this.OnProductVariantSellerIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_ProductVariantId", DbType="Int NOT NULL")]
+		public int FK_ProductVariantId
+		{
+			get
+			{
+				return this._FK_ProductVariantId;
+			}
+			set
+			{
+				if ((this._FK_ProductVariantId != value))
+				{
+					if (this._X_ProductVariant.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_ProductVariantIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_ProductVariantId = value;
+					this.SendPropertyChanged("FK_ProductVariantId");
+					this.OnFK_ProductVariantIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_StoreSettingId", DbType="Int NOT NULL")]
+		public int FK_StoreSettingId
+		{
+			get
+			{
+				return this._FK_StoreSettingId;
+			}
+			set
+			{
+				if ((this._FK_StoreSettingId != value))
+				{
+					if (this._X_StoreSetting.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_StoreSettingIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_StoreSettingId = value;
+					this.SendPropertyChanged("FK_StoreSettingId");
+					this.OnFK_StoreSettingIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Price", DbType="Decimal(29,2)")]
+		public System.Nullable<decimal> Price
+		{
+			get
+			{
+				return this._Price;
+			}
+			set
+			{
+				if ((this._Price != value))
+				{
+					this.OnPriceChanging(value);
+					this.SendPropertyChanging();
+					this._Price = value;
+					this.SendPropertyChanged("Price");
+					this.OnPriceChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_StockQuantity", DbType="Int NOT NULL")]
+		public int StockQuantity
+		{
+			get
+			{
+				return this._StockQuantity;
+			}
+			set
+			{
+				if ((this._StockQuantity != value))
+				{
+					this.OnStockQuantityChanging(value);
+					this.SendPropertyChanging();
+					this._StockQuantity = value;
+					this.SendPropertyChanged("StockQuantity");
+					this.OnStockQuantityChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+		public bool IsActive
+		{
+			get
+			{
+				return this._IsActive;
+			}
+			set
+			{
+				if ((this._IsActive != value))
+				{
+					this.OnIsActiveChanging(value);
+					this.SendPropertyChanging();
+					this._IsActive = value;
+					this.SendPropertyChanged("IsActive");
+					this.OnIsActiveChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UpdatedAt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> UpdatedAt
+		{
+			get
+			{
+				return this._UpdatedAt;
+			}
+			set
+			{
+				if ((this._UpdatedAt != value))
+				{
+					this.OnUpdatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._UpdatedAt = value;
+					this.SendPropertyChanged("UpdatedAt");
+					this.OnUpdatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_ProductVariant_X_ProductVariantOtherSeller", Storage="_X_ProductVariant", ThisKey="FK_ProductVariantId", OtherKey="ProductVariantId", IsForeignKey=true)]
+		public X_ProductVariant X_ProductVariant
+		{
+			get
+			{
+				return this._X_ProductVariant.Entity;
+			}
+			set
+			{
+				X_ProductVariant previousValue = this._X_ProductVariant.Entity;
+				if (((previousValue != value) 
+							|| (this._X_ProductVariant.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_ProductVariant.Entity = null;
+						previousValue.X_ProductVariantOtherSellers.Remove(this);
+					}
+					this._X_ProductVariant.Entity = value;
+					if ((value != null))
+					{
+						value.X_ProductVariantOtherSellers.Add(this);
+						this._FK_ProductVariantId = value.ProductVariantId;
+					}
+					else
+					{
+						this._FK_ProductVariantId = default(int);
+					}
+					this.SendPropertyChanged("X_ProductVariant");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_ProductVariantOtherSeller", Storage="_X_StoreSetting", ThisKey="FK_StoreSettingId", OtherKey="StoreSettingId", IsForeignKey=true)]
+		public X_StoreSetting X_StoreSetting
+		{
+			get
+			{
+				return this._X_StoreSetting.Entity;
+			}
+			set
+			{
+				X_StoreSetting previousValue = this._X_StoreSetting.Entity;
+				if (((previousValue != value) 
+							|| (this._X_StoreSetting.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_StoreSetting.Entity = null;
+						previousValue.X_ProductVariantOtherSellers.Remove(this);
+					}
+					this._X_StoreSetting.Entity = value;
+					if ((value != null))
+					{
+						value.X_ProductVariantOtherSellers.Add(this);
+						this._FK_StoreSettingId = value.StoreSettingId;
+					}
+					else
+					{
+						this._FK_StoreSettingId = default(int);
+					}
+					this.SendPropertyChanged("X_StoreSetting");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_ProductVariants")]
 	public partial class X_ProductVariant : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -9390,6 +10277,8 @@ namespace WebApplicationStoreAdmin.Models
 		private EntitySet<X_ProductVariantAttribute> _X_ProductVariantAttributes;
 		
 		private EntitySet<X_ProductVariantDiscount> _X_ProductVariantDiscounts;
+		
+		private EntitySet<X_ProductVariantOtherSeller> _X_ProductVariantOtherSellers;
 		
 		private EntitySet<X_PurchaseItem> _X_PurchaseItems;
 		
@@ -9421,6 +10310,7 @@ namespace WebApplicationStoreAdmin.Models
 			this._X_OrderItems = new EntitySet<X_OrderItem>(new Action<X_OrderItem>(this.attach_X_OrderItems), new Action<X_OrderItem>(this.detach_X_OrderItems));
 			this._X_ProductVariantAttributes = new EntitySet<X_ProductVariantAttribute>(new Action<X_ProductVariantAttribute>(this.attach_X_ProductVariantAttributes), new Action<X_ProductVariantAttribute>(this.detach_X_ProductVariantAttributes));
 			this._X_ProductVariantDiscounts = new EntitySet<X_ProductVariantDiscount>(new Action<X_ProductVariantDiscount>(this.attach_X_ProductVariantDiscounts), new Action<X_ProductVariantDiscount>(this.detach_X_ProductVariantDiscounts));
+			this._X_ProductVariantOtherSellers = new EntitySet<X_ProductVariantOtherSeller>(new Action<X_ProductVariantOtherSeller>(this.attach_X_ProductVariantOtherSellers), new Action<X_ProductVariantOtherSeller>(this.detach_X_ProductVariantOtherSellers));
 			this._X_PurchaseItems = new EntitySet<X_PurchaseItem>(new Action<X_PurchaseItem>(this.attach_X_PurchaseItems), new Action<X_PurchaseItem>(this.detach_X_PurchaseItems));
 			this._X_Product = default(EntityRef<X_Product>);
 			OnCreated();
@@ -9628,6 +10518,19 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_ProductVariant_X_ProductVariantOtherSeller", Storage="_X_ProductVariantOtherSellers", ThisKey="ProductVariantId", OtherKey="FK_ProductVariantId")]
+		public EntitySet<X_ProductVariantOtherSeller> X_ProductVariantOtherSellers
+		{
+			get
+			{
+				return this._X_ProductVariantOtherSellers;
+			}
+			set
+			{
+				this._X_ProductVariantOtherSellers.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_ProductVariant_X_PurchaseItem", Storage="_X_PurchaseItems", ThisKey="ProductVariantId", OtherKey="FK_ProductVariantId")]
 		public EntitySet<X_PurchaseItem> X_PurchaseItems
 		{
@@ -9641,7 +10544,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Product_X_ProductVariant", Storage="_X_Product", ThisKey="FK_ProductId", OtherKey="ProductId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Product_X_ProductVariant", Storage="_X_Product", ThisKey="FK_ProductId", OtherKey="ProductId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Product X_Product
 		{
 			get
@@ -9762,6 +10665,18 @@ namespace WebApplicationStoreAdmin.Models
 		}
 		
 		private void detach_X_ProductVariantDiscounts(X_ProductVariantDiscount entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_ProductVariant = null;
+		}
+		
+		private void attach_X_ProductVariantOtherSellers(X_ProductVariantOtherSeller entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_ProductVariant = this;
+		}
+		
+		private void detach_X_ProductVariantOtherSellers(X_ProductVariantOtherSeller entity)
 		{
 			this.SendPropertyChanging();
 			entity.X_ProductVariant = null;
@@ -10197,7 +11112,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Product_X_Property", Storage="_X_Product", ThisKey="FK_ProductId", OtherKey="ProductId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Product_X_Property", Storage="_X_Product", ThisKey="FK_ProductId", OtherKey="ProductId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Product X_Product
 		{
 			get
@@ -11836,7 +12751,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Attribute_X_ResourceAttribute", Storage="_X_Attribute", ThisKey="FK_AttributeId", OtherKey="AttributeId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Attribute_X_ResourceAttribute", Storage="_X_Attribute", ThisKey="FK_AttributeId", OtherKey="AttributeId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Attribute X_Attribute
 		{
 			get
@@ -11870,7 +12785,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_AttributeValue_X_ResourceAttribute", Storage="_X_AttributeValue", ThisKey="FK_AttributeValueId", OtherKey="AttributeValueId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_AttributeValue_X_ResourceAttribute", Storage="_X_AttributeValue", ThisKey="FK_AttributeValueId", OtherKey="AttributeValueId", IsForeignKey=true, DeleteRule="CASCADE")]
 		public X_AttributeValue X_AttributeValue
 		{
 			get
@@ -11904,7 +12819,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceAttribute", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceAttribute", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Resource X_Resource
 		{
 			get
@@ -12062,7 +12977,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Category_X_ResourceCategory", Storage="_X_Category", ThisKey="FK_CategoryId", OtherKey="CategoryId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Category_X_ResourceCategory", Storage="_X_Category", ThisKey="FK_CategoryId", OtherKey="CategoryId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Category X_Category
 		{
 			get
@@ -12096,7 +13011,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceCategory", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceCategory", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Resource X_Resource
 		{
 			get
@@ -12367,7 +13282,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceImage", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceImage", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Resource X_Resource
 		{
 			get
@@ -12422,6 +13337,222 @@ namespace WebApplicationStoreAdmin.Models
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_ResourceLikes")]
+	public partial class X_ResourceLike : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _ResourceLikeId;
+		
+		private int _FK_ResourceId;
+		
+		private int _FK_UserId;
+		
+		private System.DateTime _CreatedAt;
+		
+		private EntityRef<X_Resource> _X_Resource;
+		
+		private EntityRef<X_User> _X_User;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnResourceLikeIdChanging(int value);
+    partial void OnResourceLikeIdChanged();
+    partial void OnFK_ResourceIdChanging(int value);
+    partial void OnFK_ResourceIdChanged();
+    partial void OnFK_UserIdChanging(int value);
+    partial void OnFK_UserIdChanged();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    #endregion
+		
+		public X_ResourceLike()
+		{
+			this._X_Resource = default(EntityRef<X_Resource>);
+			this._X_User = default(EntityRef<X_User>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ResourceLikeId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int ResourceLikeId
+		{
+			get
+			{
+				return this._ResourceLikeId;
+			}
+			set
+			{
+				if ((this._ResourceLikeId != value))
+				{
+					this.OnResourceLikeIdChanging(value);
+					this.SendPropertyChanging();
+					this._ResourceLikeId = value;
+					this.SendPropertyChanged("ResourceLikeId");
+					this.OnResourceLikeIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_ResourceId", DbType="Int NOT NULL")]
+		public int FK_ResourceId
+		{
+			get
+			{
+				return this._FK_ResourceId;
+			}
+			set
+			{
+				if ((this._FK_ResourceId != value))
+				{
+					if (this._X_Resource.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_ResourceIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_ResourceId = value;
+					this.SendPropertyChanged("FK_ResourceId");
+					this.OnFK_ResourceIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_UserId", DbType="Int NOT NULL")]
+		public int FK_UserId
+		{
+			get
+			{
+				return this._FK_UserId;
+			}
+			set
+			{
+				if ((this._FK_UserId != value))
+				{
+					if (this._X_User.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_UserIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_UserId = value;
+					this.SendPropertyChanged("FK_UserId");
+					this.OnFK_UserIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceLike", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public X_Resource X_Resource
+		{
+			get
+			{
+				return this._X_Resource.Entity;
+			}
+			set
+			{
+				X_Resource previousValue = this._X_Resource.Entity;
+				if (((previousValue != value) 
+							|| (this._X_Resource.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_Resource.Entity = null;
+						previousValue.X_ResourceLikes.Remove(this);
+					}
+					this._X_Resource.Entity = value;
+					if ((value != null))
+					{
+						value.X_ResourceLikes.Add(this);
+						this._FK_ResourceId = value.ResourceId;
+					}
+					else
+					{
+						this._FK_ResourceId = default(int);
+					}
+					this.SendPropertyChanged("X_Resource");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_ResourceLike", Storage="_X_User", ThisKey="FK_UserId", OtherKey="UserId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public X_User X_User
+		{
+			get
+			{
+				return this._X_User.Entity;
+			}
+			set
+			{
+				X_User previousValue = this._X_User.Entity;
+				if (((previousValue != value) 
+							|| (this._X_User.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_User.Entity = null;
+						previousValue.X_ResourceLikes.Remove(this);
+					}
+					this._X_User.Entity = value;
+					if ((value != null))
+					{
+						value.X_ResourceLikes.Add(this);
+						this._FK_UserId = value.UserId;
+					}
+					else
+					{
+						this._FK_UserId = default(int);
+					}
+					this.SendPropertyChanged("X_User");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_Resources")]
 	public partial class X_Resource : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -12442,6 +13573,10 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private System.DateTime _CreatedAt;
 		
+		private System.Nullable<int> _FK_UserId;
+		
+		private System.Nullable<int> _FK_StoreSettingId;
+		
 		private EntitySet<X_DigitalFile> _X_DigitalFiles;
 		
 		private EntitySet<X_OrderItem> _X_OrderItems;
@@ -12454,9 +13589,15 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private EntitySet<X_ResourceImage> _X_ResourceImages;
 		
+		private EntitySet<X_ResourceLike> _X_ResourceLikes;
+		
 		private EntitySet<X_Review> _X_Reviews;
 		
 		private EntitySet<X_Service> _X_Services;
+		
+		private EntityRef<X_StoreSetting> _X_StoreSetting;
+		
+		private EntityRef<X_User> _X_User;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -12476,6 +13617,10 @@ namespace WebApplicationStoreAdmin.Models
     partial void OnIsActiveChanged();
     partial void OnCreatedAtChanging(System.DateTime value);
     partial void OnCreatedAtChanged();
+    partial void OnFK_UserIdChanging(System.Nullable<int> value);
+    partial void OnFK_UserIdChanged();
+    partial void OnFK_StoreSettingIdChanging(System.Nullable<int> value);
+    partial void OnFK_StoreSettingIdChanged();
     #endregion
 		
 		public X_Resource()
@@ -12486,8 +13631,11 @@ namespace WebApplicationStoreAdmin.Models
 			this._X_ResourceAttributes = new EntitySet<X_ResourceAttribute>(new Action<X_ResourceAttribute>(this.attach_X_ResourceAttributes), new Action<X_ResourceAttribute>(this.detach_X_ResourceAttributes));
 			this._X_ResourceCategories = new EntitySet<X_ResourceCategory>(new Action<X_ResourceCategory>(this.attach_X_ResourceCategories), new Action<X_ResourceCategory>(this.detach_X_ResourceCategories));
 			this._X_ResourceImages = new EntitySet<X_ResourceImage>(new Action<X_ResourceImage>(this.attach_X_ResourceImages), new Action<X_ResourceImage>(this.detach_X_ResourceImages));
+			this._X_ResourceLikes = new EntitySet<X_ResourceLike>(new Action<X_ResourceLike>(this.attach_X_ResourceLikes), new Action<X_ResourceLike>(this.detach_X_ResourceLikes));
 			this._X_Reviews = new EntitySet<X_Review>(new Action<X_Review>(this.attach_X_Reviews), new Action<X_Review>(this.detach_X_Reviews));
 			this._X_Services = new EntitySet<X_Service>(new Action<X_Service>(this.attach_X_Services), new Action<X_Service>(this.detach_X_Services));
+			this._X_StoreSetting = default(EntityRef<X_StoreSetting>);
+			this._X_User = default(EntityRef<X_User>);
 			OnCreated();
 		}
 		
@@ -12631,6 +13779,54 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_UserId", DbType="Int")]
+		public System.Nullable<int> FK_UserId
+		{
+			get
+			{
+				return this._FK_UserId;
+			}
+			set
+			{
+				if ((this._FK_UserId != value))
+				{
+					if (this._X_User.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_UserIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_UserId = value;
+					this.SendPropertyChanged("FK_UserId");
+					this.OnFK_UserIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_StoreSettingId", DbType="Int")]
+		public System.Nullable<int> FK_StoreSettingId
+		{
+			get
+			{
+				return this._FK_StoreSettingId;
+			}
+			set
+			{
+				if ((this._FK_StoreSettingId != value))
+				{
+					if (this._X_StoreSetting.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_StoreSettingIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_StoreSettingId = value;
+					this.SendPropertyChanged("FK_StoreSettingId");
+					this.OnFK_StoreSettingIdChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_DigitalFile", Storage="_X_DigitalFiles", ThisKey="ResourceId", OtherKey="FK_ResourceId")]
 		public EntitySet<X_DigitalFile> X_DigitalFiles
 		{
@@ -12709,6 +13905,19 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_ResourceLike", Storage="_X_ResourceLikes", ThisKey="ResourceId", OtherKey="FK_ResourceId")]
+		public EntitySet<X_ResourceLike> X_ResourceLikes
+		{
+			get
+			{
+				return this._X_ResourceLikes;
+			}
+			set
+			{
+				this._X_ResourceLikes.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_Review", Storage="_X_Reviews", ThisKey="ResourceId", OtherKey="FK_ResourceId")]
 		public EntitySet<X_Review> X_Reviews
 		{
@@ -12732,6 +13941,74 @@ namespace WebApplicationStoreAdmin.Models
 			set
 			{
 				this._X_Services.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_Resource", Storage="_X_StoreSetting", ThisKey="FK_StoreSettingId", OtherKey="StoreSettingId", IsForeignKey=true)]
+		public X_StoreSetting X_StoreSetting
+		{
+			get
+			{
+				return this._X_StoreSetting.Entity;
+			}
+			set
+			{
+				X_StoreSetting previousValue = this._X_StoreSetting.Entity;
+				if (((previousValue != value) 
+							|| (this._X_StoreSetting.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_StoreSetting.Entity = null;
+						previousValue.X_Resources.Remove(this);
+					}
+					this._X_StoreSetting.Entity = value;
+					if ((value != null))
+					{
+						value.X_Resources.Add(this);
+						this._FK_StoreSettingId = value.StoreSettingId;
+					}
+					else
+					{
+						this._FK_StoreSettingId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("X_StoreSetting");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Resource", Storage="_X_User", ThisKey="FK_UserId", OtherKey="UserId", IsForeignKey=true)]
+		public X_User X_User
+		{
+			get
+			{
+				return this._X_User.Entity;
+			}
+			set
+			{
+				X_User previousValue = this._X_User.Entity;
+				if (((previousValue != value) 
+							|| (this._X_User.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_User.Entity = null;
+						previousValue.X_Resources.Remove(this);
+					}
+					this._X_User.Entity = value;
+					if ((value != null))
+					{
+						value.X_Resources.Add(this);
+						this._FK_UserId = value.UserId;
+					}
+					else
+					{
+						this._FK_UserId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("X_User");
+				}
 			}
 		}
 		
@@ -12827,6 +14104,18 @@ namespace WebApplicationStoreAdmin.Models
 			entity.X_Resource = null;
 		}
 		
+		private void attach_X_ResourceLikes(X_ResourceLike entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Resource = this;
+		}
+		
+		private void detach_X_ResourceLikes(X_ResourceLike entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Resource = null;
+		}
+		
 		private void attach_X_Reviews(X_Review entity)
 		{
 			this.SendPropertyChanging();
@@ -12849,6 +14138,229 @@ namespace WebApplicationStoreAdmin.Models
 		{
 			this.SendPropertyChanging();
 			entity.X_Resource = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_ReviewImages")]
+	public partial class X_ReviewImage : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _ReviewImageId;
+		
+		private int _FK_ReviewId;
+		
+		private string _ImageUrl;
+		
+		private int _SortOrder;
+		
+		private bool _IsActive;
+		
+		private System.DateTime _CreatedAt;
+		
+		private EntityRef<X_Review> _X_Review;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnReviewImageIdChanging(int value);
+    partial void OnReviewImageIdChanged();
+    partial void OnFK_ReviewIdChanging(int value);
+    partial void OnFK_ReviewIdChanged();
+    partial void OnImageUrlChanging(string value);
+    partial void OnImageUrlChanged();
+    partial void OnSortOrderChanging(int value);
+    partial void OnSortOrderChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    #endregion
+		
+		public X_ReviewImage()
+		{
+			this._X_Review = default(EntityRef<X_Review>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ReviewImageId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int ReviewImageId
+		{
+			get
+			{
+				return this._ReviewImageId;
+			}
+			set
+			{
+				if ((this._ReviewImageId != value))
+				{
+					this.OnReviewImageIdChanging(value);
+					this.SendPropertyChanging();
+					this._ReviewImageId = value;
+					this.SendPropertyChanged("ReviewImageId");
+					this.OnReviewImageIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_ReviewId", DbType="Int NOT NULL")]
+		public int FK_ReviewId
+		{
+			get
+			{
+				return this._FK_ReviewId;
+			}
+			set
+			{
+				if ((this._FK_ReviewId != value))
+				{
+					if (this._X_Review.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_ReviewIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_ReviewId = value;
+					this.SendPropertyChanged("FK_ReviewId");
+					this.OnFK_ReviewIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ImageUrl", DbType="NVarChar(1000) NOT NULL", CanBeNull=false)]
+		public string ImageUrl
+		{
+			get
+			{
+				return this._ImageUrl;
+			}
+			set
+			{
+				if ((this._ImageUrl != value))
+				{
+					this.OnImageUrlChanging(value);
+					this.SendPropertyChanging();
+					this._ImageUrl = value;
+					this.SendPropertyChanged("ImageUrl");
+					this.OnImageUrlChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SortOrder", DbType="Int NOT NULL")]
+		public int SortOrder
+		{
+			get
+			{
+				return this._SortOrder;
+			}
+			set
+			{
+				if ((this._SortOrder != value))
+				{
+					this.OnSortOrderChanging(value);
+					this.SendPropertyChanging();
+					this._SortOrder = value;
+					this.SendPropertyChanged("SortOrder");
+					this.OnSortOrderChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+		public bool IsActive
+		{
+			get
+			{
+				return this._IsActive;
+			}
+			set
+			{
+				if ((this._IsActive != value))
+				{
+					this.OnIsActiveChanging(value);
+					this.SendPropertyChanging();
+					this._IsActive = value;
+					this.SendPropertyChanged("IsActive");
+					this.OnIsActiveChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Review_X_ReviewImage", Storage="_X_Review", ThisKey="FK_ReviewId", OtherKey="ReviewId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
+		public X_Review X_Review
+		{
+			get
+			{
+				return this._X_Review.Entity;
+			}
+			set
+			{
+				X_Review previousValue = this._X_Review.Entity;
+				if (((previousValue != value) 
+							|| (this._X_Review.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_Review.Entity = null;
+						previousValue.X_ReviewImages.Remove(this);
+					}
+					this._X_Review.Entity = value;
+					if ((value != null))
+					{
+						value.X_ReviewImages.Add(this);
+						this._FK_ReviewId = value.ReviewId;
+					}
+					else
+					{
+						this._FK_ReviewId = default(int);
+					}
+					this.SendPropertyChanged("X_Review");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
 		}
 	}
 	
@@ -12877,6 +14389,8 @@ namespace WebApplicationStoreAdmin.Models
 		private System.DateTime _CreatedAt;
 		
 		private System.Nullable<System.DateTime> _UpdatedAt;
+		
+		private EntitySet<X_ReviewImage> _X_ReviewImages;
 		
 		private EntityRef<X_Resource> _X_Resource;
 		
@@ -12910,6 +14424,7 @@ namespace WebApplicationStoreAdmin.Models
 		
 		public X_Review()
 		{
+			this._X_ReviewImages = new EntitySet<X_ReviewImage>(new Action<X_ReviewImage>(this.attach_X_ReviewImages), new Action<X_ReviewImage>(this.detach_X_ReviewImages));
 			this._X_Resource = default(EntityRef<X_Resource>);
 			this._X_User = default(EntityRef<X_User>);
 			OnCreated();
@@ -13123,7 +14638,20 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_Review", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Review_X_ReviewImage", Storage="_X_ReviewImages", ThisKey="ReviewId", OtherKey="FK_ReviewId")]
+		public EntitySet<X_ReviewImage> X_ReviewImages
+		{
+			get
+			{
+				return this._X_ReviewImages;
+			}
+			set
+			{
+				this._X_ReviewImages.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Resource_X_Review", Storage="_X_Resource", ThisKey="FK_ResourceId", OtherKey="ResourceId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_Resource X_Resource
 		{
 			get
@@ -13157,7 +14685,7 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Review", Storage="_X_User", ThisKey="FK_UserId", OtherKey="UserId", IsForeignKey=true)]
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Review", Storage="_X_User", ThisKey="FK_UserId", OtherKey="UserId", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
 		public X_User X_User
 		{
 			get
@@ -13210,6 +14738,18 @@ namespace WebApplicationStoreAdmin.Models
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
 		}
+		
+		private void attach_X_ReviewImages(X_ReviewImage entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Review = this;
+		}
+		
+		private void detach_X_ReviewImages(X_ReviewImage entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Review = null;
+		}
 	}
 	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_Roles")]
@@ -13228,6 +14768,8 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private EntitySet<X_UserRole> _X_UserRoles;
 		
+		private EntitySet<X_User> _X_Users;
+		
     #region Extensibility Method Definitions
     partial void OnLoaded();
     partial void OnValidate(System.Data.Linq.ChangeAction action);
@@ -13245,6 +14787,7 @@ namespace WebApplicationStoreAdmin.Models
 		public X_Role()
 		{
 			this._X_UserRoles = new EntitySet<X_UserRole>(new Action<X_UserRole>(this.attach_X_UserRoles), new Action<X_UserRole>(this.detach_X_UserRoles));
+			this._X_Users = new EntitySet<X_User>(new Action<X_User>(this.attach_X_Users), new Action<X_User>(this.detach_X_Users));
 			OnCreated();
 		}
 		
@@ -13341,6 +14884,19 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Role_X_User", Storage="_X_Users", ThisKey="RoleId", OtherKey="FK_ActiveRoleId")]
+		public EntitySet<X_User> X_Users
+		{
+			get
+			{
+				return this._X_Users;
+			}
+			set
+			{
+				this._X_Users.Assign(value);
+			}
+		}
+		
 		public event PropertyChangingEventHandler PropertyChanging;
 		
 		public event PropertyChangedEventHandler PropertyChanged;
@@ -13368,6 +14924,18 @@ namespace WebApplicationStoreAdmin.Models
 		}
 		
 		private void detach_X_UserRoles(X_UserRole entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Role = null;
+		}
+		
+		private void attach_X_Users(X_User entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Role = this;
+		}
+		
+		private void detach_X_Users(X_User entity)
 		{
 			this.SendPropertyChanging();
 			entity.X_Role = null;
@@ -15336,6 +16904,16 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private string _Email;
 		
+		private string _Help;
+		
+		private string _Copyright;
+		
+		private string _Security;
+		
+		private string _Services;
+		
+		private string _Information;
+		
 		private string _Website;
 		
 		private System.Nullable<int> _FK_CountryId;
@@ -15356,9 +16934,15 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private string _FaviconUrl;
 		
+		private string _AbouteUs;
+		
 		private string _Description;
 		
 		private string _InstagramUrl;
+		
+		private string _TwitterUrl;
+		
+		private string _FacebookUrl;
 		
 		private string _TelegramUrl;
 		
@@ -15377,6 +16961,18 @@ namespace WebApplicationStoreAdmin.Models
 		private System.DateTime _CreatedAt;
 		
 		private System.Nullable<System.DateTime> _UpdatedAt;
+		
+		private string _Code;
+		
+		private EntitySet<X_Order> _X_Orders;
+		
+		private EntitySet<X_ProductVariantOtherSeller> _X_ProductVariantOtherSellers;
+		
+		private EntitySet<X_Resource> _X_Resources;
+		
+		private EntitySet<X_User> _X_Users;
+		
+		private EntitySet<X_UserStoreSetting> _X_UserStoreSettings;
 		
 		private EntityRef<X_City> _X_City;
 		
@@ -15410,6 +17006,16 @@ namespace WebApplicationStoreAdmin.Models
     partial void OnFaxNumberChanged();
     partial void OnEmailChanging(string value);
     partial void OnEmailChanged();
+    partial void OnHelpChanging(string value);
+    partial void OnHelpChanged();
+    partial void OnCopyrightChanging(string value);
+    partial void OnCopyrightChanged();
+    partial void OnSecurityChanging(string value);
+    partial void OnSecurityChanged();
+    partial void OnServicesChanging(string value);
+    partial void OnServicesChanged();
+    partial void OnInformationChanging(string value);
+    partial void OnInformationChanged();
     partial void OnWebsiteChanging(string value);
     partial void OnWebsiteChanged();
     partial void OnFK_CountryIdChanging(System.Nullable<int> value);
@@ -15430,10 +17036,16 @@ namespace WebApplicationStoreAdmin.Models
     partial void OnLogoUrlChanged();
     partial void OnFaviconUrlChanging(string value);
     partial void OnFaviconUrlChanged();
+    partial void OnAbouteUsChanging(string value);
+    partial void OnAbouteUsChanged();
     partial void OnDescriptionChanging(string value);
     partial void OnDescriptionChanged();
     partial void OnInstagramUrlChanging(string value);
     partial void OnInstagramUrlChanged();
+    partial void OnTwitterUrlChanging(string value);
+    partial void OnTwitterUrlChanged();
+    partial void OnFacebookUrlChanging(string value);
+    partial void OnFacebookUrlChanged();
     partial void OnTelegramUrlChanging(string value);
     partial void OnTelegramUrlChanged();
     partial void OnWhatsAppNumberChanging(string value);
@@ -15452,10 +17064,17 @@ namespace WebApplicationStoreAdmin.Models
     partial void OnCreatedAtChanged();
     partial void OnUpdatedAtChanging(System.Nullable<System.DateTime> value);
     partial void OnUpdatedAtChanged();
+    partial void OnCodeChanging(string value);
+    partial void OnCodeChanged();
     #endregion
 		
 		public X_StoreSetting()
 		{
+			this._X_Orders = new EntitySet<X_Order>(new Action<X_Order>(this.attach_X_Orders), new Action<X_Order>(this.detach_X_Orders));
+			this._X_ProductVariantOtherSellers = new EntitySet<X_ProductVariantOtherSeller>(new Action<X_ProductVariantOtherSeller>(this.attach_X_ProductVariantOtherSellers), new Action<X_ProductVariantOtherSeller>(this.detach_X_ProductVariantOtherSellers));
+			this._X_Resources = new EntitySet<X_Resource>(new Action<X_Resource>(this.attach_X_Resources), new Action<X_Resource>(this.detach_X_Resources));
+			this._X_Users = new EntitySet<X_User>(new Action<X_User>(this.attach_X_Users), new Action<X_User>(this.detach_X_Users));
+			this._X_UserStoreSettings = new EntitySet<X_UserStoreSetting>(new Action<X_UserStoreSetting>(this.attach_X_UserStoreSettings), new Action<X_UserStoreSetting>(this.detach_X_UserStoreSettings));
 			this._X_City = default(EntityRef<X_City>);
 			this._X_Country = default(EntityRef<X_Country>);
 			this._X_Province = default(EntityRef<X_Province>);
@@ -15682,6 +17301,106 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Help", DbType="NVarChar(2000)")]
+		public string Help
+		{
+			get
+			{
+				return this._Help;
+			}
+			set
+			{
+				if ((this._Help != value))
+				{
+					this.OnHelpChanging(value);
+					this.SendPropertyChanging();
+					this._Help = value;
+					this.SendPropertyChanged("Help");
+					this.OnHelpChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Copyright", DbType="NVarChar(2000)")]
+		public string Copyright
+		{
+			get
+			{
+				return this._Copyright;
+			}
+			set
+			{
+				if ((this._Copyright != value))
+				{
+					this.OnCopyrightChanging(value);
+					this.SendPropertyChanging();
+					this._Copyright = value;
+					this.SendPropertyChanged("Copyright");
+					this.OnCopyrightChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Security", DbType="NVarChar(2000)")]
+		public string Security
+		{
+			get
+			{
+				return this._Security;
+			}
+			set
+			{
+				if ((this._Security != value))
+				{
+					this.OnSecurityChanging(value);
+					this.SendPropertyChanging();
+					this._Security = value;
+					this.SendPropertyChanged("Security");
+					this.OnSecurityChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Services", DbType="NVarChar(2000)")]
+		public string Services
+		{
+			get
+			{
+				return this._Services;
+			}
+			set
+			{
+				if ((this._Services != value))
+				{
+					this.OnServicesChanging(value);
+					this.SendPropertyChanging();
+					this._Services = value;
+					this.SendPropertyChanged("Services");
+					this.OnServicesChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Information", DbType="NVarChar(2000)")]
+		public string Information
+		{
+			get
+			{
+				return this._Information;
+			}
+			set
+			{
+				if ((this._Information != value))
+				{
+					this.OnInformationChanging(value);
+					this.SendPropertyChanging();
+					this._Information = value;
+					this.SendPropertyChanged("Information");
+					this.OnInformationChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Website", DbType="VarChar(300)")]
 		public string Website
 		{
@@ -15894,6 +17613,26 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AbouteUs", DbType="NVarChar(4000)")]
+		public string AbouteUs
+		{
+			get
+			{
+				return this._AbouteUs;
+			}
+			set
+			{
+				if ((this._AbouteUs != value))
+				{
+					this.OnAbouteUsChanging(value);
+					this.SendPropertyChanging();
+					this._AbouteUs = value;
+					this.SendPropertyChanged("AbouteUs");
+					this.OnAbouteUsChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Description", DbType="NVarChar(4000)")]
 		public string Description
 		{
@@ -15930,6 +17669,46 @@ namespace WebApplicationStoreAdmin.Models
 					this._InstagramUrl = value;
 					this.SendPropertyChanged("InstagramUrl");
 					this.OnInstagramUrlChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_TwitterUrl", DbType="NVarChar(500)")]
+		public string TwitterUrl
+		{
+			get
+			{
+				return this._TwitterUrl;
+			}
+			set
+			{
+				if ((this._TwitterUrl != value))
+				{
+					this.OnTwitterUrlChanging(value);
+					this.SendPropertyChanging();
+					this._TwitterUrl = value;
+					this.SendPropertyChanged("TwitterUrl");
+					this.OnTwitterUrlChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FacebookUrl", DbType="NVarChar(500)")]
+		public string FacebookUrl
+		{
+			get
+			{
+				return this._FacebookUrl;
+			}
+			set
+			{
+				if ((this._FacebookUrl != value))
+				{
+					this.OnFacebookUrlChanging(value);
+					this.SendPropertyChanging();
+					this._FacebookUrl = value;
+					this.SendPropertyChanged("FacebookUrl");
+					this.OnFacebookUrlChanged();
 				}
 			}
 		}
@@ -16114,6 +17893,91 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Code", DbType="VarChar(50)")]
+		public string Code
+		{
+			get
+			{
+				return this._Code;
+			}
+			set
+			{
+				if ((this._Code != value))
+				{
+					this.OnCodeChanging(value);
+					this.SendPropertyChanging();
+					this._Code = value;
+					this.SendPropertyChanged("Code");
+					this.OnCodeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_Order", Storage="_X_Orders", ThisKey="StoreSettingId", OtherKey="FK_StoreSettingId")]
+		public EntitySet<X_Order> X_Orders
+		{
+			get
+			{
+				return this._X_Orders;
+			}
+			set
+			{
+				this._X_Orders.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_ProductVariantOtherSeller", Storage="_X_ProductVariantOtherSellers", ThisKey="StoreSettingId", OtherKey="FK_StoreSettingId")]
+		public EntitySet<X_ProductVariantOtherSeller> X_ProductVariantOtherSellers
+		{
+			get
+			{
+				return this._X_ProductVariantOtherSellers;
+			}
+			set
+			{
+				this._X_ProductVariantOtherSellers.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_Resource", Storage="_X_Resources", ThisKey="StoreSettingId", OtherKey="FK_StoreSettingId")]
+		public EntitySet<X_Resource> X_Resources
+		{
+			get
+			{
+				return this._X_Resources;
+			}
+			set
+			{
+				this._X_Resources.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_User", Storage="_X_Users", ThisKey="StoreSettingId", OtherKey="FK_ActiveStoreSettingId")]
+		public EntitySet<X_User> X_Users
+		{
+			get
+			{
+				return this._X_Users;
+			}
+			set
+			{
+				this._X_Users.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_UserStoreSetting", Storage="_X_UserStoreSettings", ThisKey="StoreSettingId", OtherKey="FK_StoreSettingId")]
+		public EntitySet<X_UserStoreSetting> X_UserStoreSettings
+		{
+			get
+			{
+				return this._X_UserStoreSettings;
+			}
+			set
+			{
+				this._X_UserStoreSettings.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_City_X_StoreSetting", Storage="_X_City", ThisKey="FK_CityId", OtherKey="CityId", IsForeignKey=true)]
 		public X_City X_City
 		{
@@ -16234,6 +18098,66 @@ namespace WebApplicationStoreAdmin.Models
 			{
 				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
 			}
+		}
+		
+		private void attach_X_Orders(X_Order entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = this;
+		}
+		
+		private void detach_X_Orders(X_Order entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = null;
+		}
+		
+		private void attach_X_ProductVariantOtherSellers(X_ProductVariantOtherSeller entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = this;
+		}
+		
+		private void detach_X_ProductVariantOtherSellers(X_ProductVariantOtherSeller entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = null;
+		}
+		
+		private void attach_X_Resources(X_Resource entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = this;
+		}
+		
+		private void detach_X_Resources(X_Resource entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = null;
+		}
+		
+		private void attach_X_Users(X_User entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = this;
+		}
+		
+		private void detach_X_Users(X_User entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = null;
+		}
+		
+		private void attach_X_UserStoreSettings(X_UserStoreSetting entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = this;
+		}
+		
+		private void detach_X_UserStoreSettings(X_UserStoreSetting entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_StoreSetting = null;
 		}
 	}
 	
@@ -16516,6 +18440,92 @@ namespace WebApplicationStoreAdmin.Models
 		{
 			this.SendPropertyChanging();
 			entity.X_SubscriptionPlan = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.x_tags")]
+	public partial class x_tag : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _id;
+		
+		private string _name;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnidChanging(int value);
+    partial void OnidChanged();
+    partial void OnnameChanging(string value);
+    partial void OnnameChanged();
+    #endregion
+		
+		public x_tag()
+		{
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_id", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int id
+		{
+			get
+			{
+				return this._id;
+			}
+			set
+			{
+				if ((this._id != value))
+				{
+					this.OnidChanging(value);
+					this.SendPropertyChanging();
+					this._id = value;
+					this.SendPropertyChanged("id");
+					this.OnidChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_name", DbType="NVarChar(100) NOT NULL", CanBeNull=false)]
+		public string name
+		{
+			get
+			{
+				return this._name;
+			}
+			set
+			{
+				if ((this._name != value))
+				{
+					this.OnnameChanging(value);
+					this.SendPropertyChanging();
+					this._name = value;
+					this.SendPropertyChanged("name");
+					this.OnnameChanged();
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
 		}
 	}
 	
@@ -17327,11 +19337,19 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private System.Nullable<System.DateTime> _LastLoginAt;
 		
+		private System.Nullable<int> _FK_ActiveRoleId;
+		
+		private System.Nullable<int> _FK_ActiveStoreSettingId;
+		
 		private EntitySet<X_Cart> _X_Carts;
 		
 		private EntitySet<X_DigitalFileAccess> _X_DigitalFileAccesses;
 		
 		private EntitySet<X_Order> _X_Orders;
+		
+		private EntitySet<X_ResourceLike> _X_ResourceLikes;
+		
+		private EntitySet<X_Resource> _X_Resources;
 		
 		private EntitySet<X_Review> _X_Reviews;
 		
@@ -17345,9 +19363,15 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private EntitySet<X_UserRole> _X_UserRoles;
 		
+		private EntitySet<X_UserStoreSetting> _X_UserStoreSettings;
+		
 		private EntitySet<X_UserSubscription> _X_UserSubscriptions;
 		
 		private EntitySet<X_Wallet> _X_Wallets;
+		
+		private EntityRef<X_Role> _X_Role;
+		
+		private EntityRef<X_StoreSetting> _X_StoreSetting;
 		
     #region Extensibility Method Definitions
     partial void OnLoaded();
@@ -17377,6 +19401,10 @@ namespace WebApplicationStoreAdmin.Models
     partial void OnUpdatedAtChanged();
     partial void OnLastLoginAtChanging(System.Nullable<System.DateTime> value);
     partial void OnLastLoginAtChanged();
+    partial void OnFK_ActiveRoleIdChanging(System.Nullable<int> value);
+    partial void OnFK_ActiveRoleIdChanged();
+    partial void OnFK_ActiveStoreSettingIdChanging(System.Nullable<int> value);
+    partial void OnFK_ActiveStoreSettingIdChanged();
     #endregion
 		
 		public X_User()
@@ -17384,14 +19412,19 @@ namespace WebApplicationStoreAdmin.Models
 			this._X_Carts = new EntitySet<X_Cart>(new Action<X_Cart>(this.attach_X_Carts), new Action<X_Cart>(this.detach_X_Carts));
 			this._X_DigitalFileAccesses = new EntitySet<X_DigitalFileAccess>(new Action<X_DigitalFileAccess>(this.attach_X_DigitalFileAccesses), new Action<X_DigitalFileAccess>(this.detach_X_DigitalFileAccesses));
 			this._X_Orders = new EntitySet<X_Order>(new Action<X_Order>(this.attach_X_Orders), new Action<X_Order>(this.detach_X_Orders));
+			this._X_ResourceLikes = new EntitySet<X_ResourceLike>(new Action<X_ResourceLike>(this.attach_X_ResourceLikes), new Action<X_ResourceLike>(this.detach_X_ResourceLikes));
+			this._X_Resources = new EntitySet<X_Resource>(new Action<X_Resource>(this.attach_X_Resources), new Action<X_Resource>(this.detach_X_Resources));
 			this._X_Reviews = new EntitySet<X_Review>(new Action<X_Review>(this.attach_X_Reviews), new Action<X_Review>(this.detach_X_Reviews));
 			this._X_ServiceAssignments = new EntitySet<X_ServiceAssignment>(new Action<X_ServiceAssignment>(this.attach_X_ServiceAssignments), new Action<X_ServiceAssignment>(this.detach_X_ServiceAssignments));
 			this._X_ServiceBookings = new EntitySet<X_ServiceBooking>(new Action<X_ServiceBooking>(this.attach_X_ServiceBookings), new Action<X_ServiceBooking>(this.detach_X_ServiceBookings));
 			this._X_ServiceSchedules = new EntitySet<X_ServiceSchedule>(new Action<X_ServiceSchedule>(this.attach_X_ServiceSchedules), new Action<X_ServiceSchedule>(this.detach_X_ServiceSchedules));
 			this._X_UserAddresses = new EntitySet<X_UserAddress>(new Action<X_UserAddress>(this.attach_X_UserAddresses), new Action<X_UserAddress>(this.detach_X_UserAddresses));
 			this._X_UserRoles = new EntitySet<X_UserRole>(new Action<X_UserRole>(this.attach_X_UserRoles), new Action<X_UserRole>(this.detach_X_UserRoles));
+			this._X_UserStoreSettings = new EntitySet<X_UserStoreSetting>(new Action<X_UserStoreSetting>(this.attach_X_UserStoreSettings), new Action<X_UserStoreSetting>(this.detach_X_UserStoreSettings));
 			this._X_UserSubscriptions = new EntitySet<X_UserSubscription>(new Action<X_UserSubscription>(this.attach_X_UserSubscriptions), new Action<X_UserSubscription>(this.detach_X_UserSubscriptions));
 			this._X_Wallets = new EntitySet<X_Wallet>(new Action<X_Wallet>(this.attach_X_Wallets), new Action<X_Wallet>(this.detach_X_Wallets));
+			this._X_Role = default(EntityRef<X_Role>);
+			this._X_StoreSetting = default(EntityRef<X_StoreSetting>);
 			OnCreated();
 		}
 		
@@ -17635,6 +19668,54 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_ActiveRoleId", DbType="Int")]
+		public System.Nullable<int> FK_ActiveRoleId
+		{
+			get
+			{
+				return this._FK_ActiveRoleId;
+			}
+			set
+			{
+				if ((this._FK_ActiveRoleId != value))
+				{
+					if (this._X_Role.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_ActiveRoleIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_ActiveRoleId = value;
+					this.SendPropertyChanged("FK_ActiveRoleId");
+					this.OnFK_ActiveRoleIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_ActiveStoreSettingId", DbType="Int")]
+		public System.Nullable<int> FK_ActiveStoreSettingId
+		{
+			get
+			{
+				return this._FK_ActiveStoreSettingId;
+			}
+			set
+			{
+				if ((this._FK_ActiveStoreSettingId != value))
+				{
+					if (this._X_StoreSetting.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_ActiveStoreSettingIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_ActiveStoreSettingId = value;
+					this.SendPropertyChanged("FK_ActiveStoreSettingId");
+					this.OnFK_ActiveStoreSettingIdChanged();
+				}
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Cart", Storage="_X_Carts", ThisKey="UserId", OtherKey="FK_UserId")]
 		public EntitySet<X_Cart> X_Carts
 		{
@@ -17671,6 +19752,32 @@ namespace WebApplicationStoreAdmin.Models
 			set
 			{
 				this._X_Orders.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_ResourceLike", Storage="_X_ResourceLikes", ThisKey="UserId", OtherKey="FK_UserId")]
+		public EntitySet<X_ResourceLike> X_ResourceLikes
+		{
+			get
+			{
+				return this._X_ResourceLikes;
+			}
+			set
+			{
+				this._X_ResourceLikes.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Resource", Storage="_X_Resources", ThisKey="UserId", OtherKey="FK_UserId")]
+		public EntitySet<X_Resource> X_Resources
+		{
+			get
+			{
+				return this._X_Resources;
+			}
+			set
+			{
+				this._X_Resources.Assign(value);
 			}
 		}
 		
@@ -17752,6 +19859,19 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_UserStoreSetting", Storage="_X_UserStoreSettings", ThisKey="UserId", OtherKey="FK_UserId")]
+		public EntitySet<X_UserStoreSetting> X_UserStoreSettings
+		{
+			get
+			{
+				return this._X_UserStoreSettings;
+			}
+			set
+			{
+				this._X_UserStoreSettings.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_UserSubscription", Storage="_X_UserSubscriptions", ThisKey="UserId", OtherKey="FK_UserId")]
 		public EntitySet<X_UserSubscription> X_UserSubscriptions
 		{
@@ -17775,6 +19895,74 @@ namespace WebApplicationStoreAdmin.Models
 			set
 			{
 				this._X_Wallets.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Role_X_User", Storage="_X_Role", ThisKey="FK_ActiveRoleId", OtherKey="RoleId", IsForeignKey=true)]
+		public X_Role X_Role
+		{
+			get
+			{
+				return this._X_Role.Entity;
+			}
+			set
+			{
+				X_Role previousValue = this._X_Role.Entity;
+				if (((previousValue != value) 
+							|| (this._X_Role.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_Role.Entity = null;
+						previousValue.X_Users.Remove(this);
+					}
+					this._X_Role.Entity = value;
+					if ((value != null))
+					{
+						value.X_Users.Add(this);
+						this._FK_ActiveRoleId = value.RoleId;
+					}
+					else
+					{
+						this._FK_ActiveRoleId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("X_Role");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_User", Storage="_X_StoreSetting", ThisKey="FK_ActiveStoreSettingId", OtherKey="StoreSettingId", IsForeignKey=true)]
+		public X_StoreSetting X_StoreSetting
+		{
+			get
+			{
+				return this._X_StoreSetting.Entity;
+			}
+			set
+			{
+				X_StoreSetting previousValue = this._X_StoreSetting.Entity;
+				if (((previousValue != value) 
+							|| (this._X_StoreSetting.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_StoreSetting.Entity = null;
+						previousValue.X_Users.Remove(this);
+					}
+					this._X_StoreSetting.Entity = value;
+					if ((value != null))
+					{
+						value.X_Users.Add(this);
+						this._FK_ActiveStoreSettingId = value.StoreSettingId;
+					}
+					else
+					{
+						this._FK_ActiveStoreSettingId = default(Nullable<int>);
+					}
+					this.SendPropertyChanged("X_StoreSetting");
+				}
 			}
 		}
 		
@@ -17829,6 +20017,30 @@ namespace WebApplicationStoreAdmin.Models
 		}
 		
 		private void detach_X_Orders(X_Order entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = null;
+		}
+		
+		private void attach_X_ResourceLikes(X_ResourceLike entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = this;
+		}
+		
+		private void detach_X_ResourceLikes(X_ResourceLike entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = null;
+		}
+		
+		private void attach_X_Resources(X_Resource entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = this;
+		}
+		
+		private void detach_X_Resources(X_Resource entity)
 		{
 			this.SendPropertyChanging();
 			entity.X_User = null;
@@ -17906,6 +20118,18 @@ namespace WebApplicationStoreAdmin.Models
 			entity.X_User = null;
 		}
 		
+		private void attach_X_UserStoreSettings(X_UserStoreSetting entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = this;
+		}
+		
+		private void detach_X_UserStoreSettings(X_UserStoreSetting entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = null;
+		}
+		
 		private void attach_X_UserSubscriptions(X_UserSubscription entity)
 		{
 			this.SendPropertyChanging();
@@ -17928,6 +20152,318 @@ namespace WebApplicationStoreAdmin.Models
 		{
 			this.SendPropertyChanging();
 			entity.X_User = null;
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_UserStoreSettings")]
+	public partial class X_UserStoreSetting : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _UserStoreSettingId;
+		
+		private int _FK_UserId;
+		
+		private int _FK_StoreSettingId;
+		
+		private string _RoleInStore;
+		
+		private bool _IsPrimary;
+		
+		private bool _IsActive;
+		
+		private System.DateTime _JoinedAt;
+		
+		private System.Nullable<System.DateTime> _LeftAt;
+		
+		private EntityRef<X_StoreSetting> _X_StoreSetting;
+		
+		private EntityRef<X_User> _X_User;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnUserStoreSettingIdChanging(int value);
+    partial void OnUserStoreSettingIdChanged();
+    partial void OnFK_UserIdChanging(int value);
+    partial void OnFK_UserIdChanged();
+    partial void OnFK_StoreSettingIdChanging(int value);
+    partial void OnFK_StoreSettingIdChanged();
+    partial void OnRoleInStoreChanging(string value);
+    partial void OnRoleInStoreChanged();
+    partial void OnIsPrimaryChanging(bool value);
+    partial void OnIsPrimaryChanged();
+    partial void OnIsActiveChanging(bool value);
+    partial void OnIsActiveChanged();
+    partial void OnJoinedAtChanging(System.DateTime value);
+    partial void OnJoinedAtChanged();
+    partial void OnLeftAtChanging(System.Nullable<System.DateTime> value);
+    partial void OnLeftAtChanged();
+    #endregion
+		
+		public X_UserStoreSetting()
+		{
+			this._X_StoreSetting = default(EntityRef<X_StoreSetting>);
+			this._X_User = default(EntityRef<X_User>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_UserStoreSettingId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int UserStoreSettingId
+		{
+			get
+			{
+				return this._UserStoreSettingId;
+			}
+			set
+			{
+				if ((this._UserStoreSettingId != value))
+				{
+					this.OnUserStoreSettingIdChanging(value);
+					this.SendPropertyChanging();
+					this._UserStoreSettingId = value;
+					this.SendPropertyChanged("UserStoreSettingId");
+					this.OnUserStoreSettingIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_UserId", DbType="Int NOT NULL")]
+		public int FK_UserId
+		{
+			get
+			{
+				return this._FK_UserId;
+			}
+			set
+			{
+				if ((this._FK_UserId != value))
+				{
+					if (this._X_User.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_UserIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_UserId = value;
+					this.SendPropertyChanged("FK_UserId");
+					this.OnFK_UserIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_StoreSettingId", DbType="Int NOT NULL")]
+		public int FK_StoreSettingId
+		{
+			get
+			{
+				return this._FK_StoreSettingId;
+			}
+			set
+			{
+				if ((this._FK_StoreSettingId != value))
+				{
+					if (this._X_StoreSetting.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_StoreSettingIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_StoreSettingId = value;
+					this.SendPropertyChanged("FK_StoreSettingId");
+					this.OnFK_StoreSettingIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_RoleInStore", DbType="VarChar(50)")]
+		public string RoleInStore
+		{
+			get
+			{
+				return this._RoleInStore;
+			}
+			set
+			{
+				if ((this._RoleInStore != value))
+				{
+					this.OnRoleInStoreChanging(value);
+					this.SendPropertyChanging();
+					this._RoleInStore = value;
+					this.SendPropertyChanged("RoleInStore");
+					this.OnRoleInStoreChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsPrimary", DbType="Bit NOT NULL")]
+		public bool IsPrimary
+		{
+			get
+			{
+				return this._IsPrimary;
+			}
+			set
+			{
+				if ((this._IsPrimary != value))
+				{
+					this.OnIsPrimaryChanging(value);
+					this.SendPropertyChanging();
+					this._IsPrimary = value;
+					this.SendPropertyChanged("IsPrimary");
+					this.OnIsPrimaryChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsActive", DbType="Bit NOT NULL")]
+		public bool IsActive
+		{
+			get
+			{
+				return this._IsActive;
+			}
+			set
+			{
+				if ((this._IsActive != value))
+				{
+					this.OnIsActiveChanging(value);
+					this.SendPropertyChanging();
+					this._IsActive = value;
+					this.SendPropertyChanged("IsActive");
+					this.OnIsActiveChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_JoinedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime JoinedAt
+		{
+			get
+			{
+				return this._JoinedAt;
+			}
+			set
+			{
+				if ((this._JoinedAt != value))
+				{
+					this.OnJoinedAtChanging(value);
+					this.SendPropertyChanging();
+					this._JoinedAt = value;
+					this.SendPropertyChanged("JoinedAt");
+					this.OnJoinedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LeftAt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LeftAt
+		{
+			get
+			{
+				return this._LeftAt;
+			}
+			set
+			{
+				if ((this._LeftAt != value))
+				{
+					this.OnLeftAtChanging(value);
+					this.SendPropertyChanging();
+					this._LeftAt = value;
+					this.SendPropertyChanged("LeftAt");
+					this.OnLeftAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_StoreSetting_X_UserStoreSetting", Storage="_X_StoreSetting", ThisKey="FK_StoreSettingId", OtherKey="StoreSettingId", IsForeignKey=true)]
+		public X_StoreSetting X_StoreSetting
+		{
+			get
+			{
+				return this._X_StoreSetting.Entity;
+			}
+			set
+			{
+				X_StoreSetting previousValue = this._X_StoreSetting.Entity;
+				if (((previousValue != value) 
+							|| (this._X_StoreSetting.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_StoreSetting.Entity = null;
+						previousValue.X_UserStoreSettings.Remove(this);
+					}
+					this._X_StoreSetting.Entity = value;
+					if ((value != null))
+					{
+						value.X_UserStoreSettings.Add(this);
+						this._FK_StoreSettingId = value.StoreSettingId;
+					}
+					else
+					{
+						this._FK_StoreSettingId = default(int);
+					}
+					this.SendPropertyChanged("X_StoreSetting");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_UserStoreSetting", Storage="_X_User", ThisKey="FK_UserId", OtherKey="UserId", IsForeignKey=true)]
+		public X_User X_User
+		{
+			get
+			{
+				return this._X_User.Entity;
+			}
+			set
+			{
+				X_User previousValue = this._X_User.Entity;
+				if (((previousValue != value) 
+							|| (this._X_User.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_User.Entity = null;
+						previousValue.X_UserStoreSettings.Remove(this);
+					}
+					this._X_User.Entity = value;
+					if ((value != null))
+					{
+						value.X_UserStoreSettings.Add(this);
+						this._FK_UserId = value.UserId;
+					}
+					else
+					{
+						this._FK_UserId = default(int);
+					}
+					this.SendPropertyChanged("X_User");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
 		}
 	}
 	
@@ -18556,1983 +21092,6 @@ namespace WebApplicationStoreAdmin.Models
 		{
 			this.SendPropertyChanging();
 			entity.X_Wallet = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Message")]
-	public partial class Message : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private System.Nullable<bool> _IsRead;
-		
-		private string _SenderName;
-		
-		private string _SenderPhone;
-		
-		private string _SenderEmail;
-		
-		private string _Text;
-		
-		private System.Nullable<bool> _MessageType;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnIsReadChanging(System.Nullable<bool> value);
-    partial void OnIsReadChanged();
-    partial void OnSenderNameChanging(string value);
-    partial void OnSenderNameChanged();
-    partial void OnSenderPhoneChanging(string value);
-    partial void OnSenderPhoneChanged();
-    partial void OnSenderEmailChanging(string value);
-    partial void OnSenderEmailChanged();
-    partial void OnTextChanging(string value);
-    partial void OnTextChanged();
-    partial void OnMessageTypeChanging(System.Nullable<bool> value);
-    partial void OnMessageTypeChanged();
-    #endregion
-		
-		public Message()
-		{
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRead", DbType="Bit")]
-		public System.Nullable<bool> IsRead
-		{
-			get
-			{
-				return this._IsRead;
-			}
-			set
-			{
-				if ((this._IsRead != value))
-				{
-					this.OnIsReadChanging(value);
-					this.SendPropertyChanging();
-					this._IsRead = value;
-					this.SendPropertyChanged("IsRead");
-					this.OnIsReadChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SenderName", DbType="NVarChar(MAX)")]
-		public string SenderName
-		{
-			get
-			{
-				return this._SenderName;
-			}
-			set
-			{
-				if ((this._SenderName != value))
-				{
-					this.OnSenderNameChanging(value);
-					this.SendPropertyChanging();
-					this._SenderName = value;
-					this.SendPropertyChanged("SenderName");
-					this.OnSenderNameChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SenderPhone", DbType="NVarChar(MAX)")]
-		public string SenderPhone
-		{
-			get
-			{
-				return this._SenderPhone;
-			}
-			set
-			{
-				if ((this._SenderPhone != value))
-				{
-					this.OnSenderPhoneChanging(value);
-					this.SendPropertyChanging();
-					this._SenderPhone = value;
-					this.SendPropertyChanged("SenderPhone");
-					this.OnSenderPhoneChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SenderEmail", DbType="NVarChar(MAX)")]
-		public string SenderEmail
-		{
-			get
-			{
-				return this._SenderEmail;
-			}
-			set
-			{
-				if ((this._SenderEmail != value))
-				{
-					this.OnSenderEmailChanging(value);
-					this.SendPropertyChanging();
-					this._SenderEmail = value;
-					this.SendPropertyChanged("SenderEmail");
-					this.OnSenderEmailChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text", DbType="NVarChar(MAX)")]
-		public string Text
-		{
-			get
-			{
-				return this._Text;
-			}
-			set
-			{
-				if ((this._Text != value))
-				{
-					this.OnTextChanging(value);
-					this.SendPropertyChanging();
-					this._Text = value;
-					this.SendPropertyChanged("Text");
-					this.OnTextChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MessageType", DbType="Bit")]
-		public System.Nullable<bool> MessageType
-		{
-			get
-			{
-				return this._MessageType;
-			}
-			set
-			{
-				if ((this._MessageType != value))
-				{
-					this.OnMessageTypeChanging(value);
-					this.SendPropertyChanging();
-					this._MessageType = value;
-					this.SendPropertyChanged("MessageType");
-					this.OnMessageTypeChanged();
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Admin")]
-	public partial class Admin : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private string _Name;
-		
-		private string _Email;
-		
-		private string _Phone;
-		
-		private string _Comment;
-		
-		private System.Nullable<int> _LoginCount;
-		
-		private string _PassWord;
-		
-		private EntitySet<Content> _Contents;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnEmailChanging(string value);
-    partial void OnEmailChanged();
-    partial void OnPhoneChanging(string value);
-    partial void OnPhoneChanged();
-    partial void OnCommentChanging(string value);
-    partial void OnCommentChanged();
-    partial void OnLoginCountChanging(System.Nullable<int> value);
-    partial void OnLoginCountChanged();
-    partial void OnPassWordChanging(string value);
-    partial void OnPassWordChanged();
-    #endregion
-		
-		public Admin()
-		{
-			this._Contents = new EntitySet<Content>(new Action<Content>(this.attach_Contents), new Action<Content>(this.detach_Contents));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="NVarChar(MAX)")]
-		public string Name
-		{
-			get
-			{
-				return this._Name;
-			}
-			set
-			{
-				if ((this._Name != value))
-				{
-					this.OnNameChanging(value);
-					this.SendPropertyChanging();
-					this._Name = value;
-					this.SendPropertyChanged("Name");
-					this.OnNameChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Email", DbType="NVarChar(MAX)")]
-		public string Email
-		{
-			get
-			{
-				return this._Email;
-			}
-			set
-			{
-				if ((this._Email != value))
-				{
-					this.OnEmailChanging(value);
-					this.SendPropertyChanging();
-					this._Email = value;
-					this.SendPropertyChanged("Email");
-					this.OnEmailChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Phone", DbType="NVarChar(MAX)")]
-		public string Phone
-		{
-			get
-			{
-				return this._Phone;
-			}
-			set
-			{
-				if ((this._Phone != value))
-				{
-					this.OnPhoneChanging(value);
-					this.SendPropertyChanging();
-					this._Phone = value;
-					this.SendPropertyChanged("Phone");
-					this.OnPhoneChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Comment", DbType="NVarChar(MAX)")]
-		public string Comment
-		{
-			get
-			{
-				return this._Comment;
-			}
-			set
-			{
-				if ((this._Comment != value))
-				{
-					this.OnCommentChanging(value);
-					this.SendPropertyChanging();
-					this._Comment = value;
-					this.SendPropertyChanged("Comment");
-					this.OnCommentChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LoginCount", DbType="Int")]
-		public System.Nullable<int> LoginCount
-		{
-			get
-			{
-				return this._LoginCount;
-			}
-			set
-			{
-				if ((this._LoginCount != value))
-				{
-					this.OnLoginCountChanging(value);
-					this.SendPropertyChanging();
-					this._LoginCount = value;
-					this.SendPropertyChanged("LoginCount");
-					this.OnLoginCountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_PassWord", DbType="NVarChar(MAX)")]
-		public string PassWord
-		{
-			get
-			{
-				return this._PassWord;
-			}
-			set
-			{
-				if ((this._PassWord != value))
-				{
-					this.OnPassWordChanging(value);
-					this.SendPropertyChanging();
-					this._PassWord = value;
-					this.SendPropertyChanged("PassWord");
-					this.OnPassWordChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Admin_Content", Storage="_Contents", ThisKey="ID", OtherKey="User_ID")]
-		public EntitySet<Content> Contents
-		{
-			get
-			{
-				return this._Contents;
-			}
-			set
-			{
-				this._Contents.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Contents(Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Admin = this;
-		}
-		
-		private void detach_Contents(Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Admin = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Album")]
-	public partial class Album : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private string _Name_En;
-		
-		private string _Name_Fa;
-		
-		private string _Image;
-		
-		private EntitySet<Image_Album> _Image_Albums;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnName_EnChanging(string value);
-    partial void OnName_EnChanged();
-    partial void OnName_FaChanging(string value);
-    partial void OnName_FaChanged();
-    partial void OnImageChanging(string value);
-    partial void OnImageChanged();
-    #endregion
-		
-		public Album()
-		{
-			this._Image_Albums = new EntitySet<Image_Album>(new Action<Image_Album>(this.attach_Image_Albums), new Action<Image_Album>(this.detach_Image_Albums));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name_En", DbType="NVarChar(MAX)")]
-		public string Name_En
-		{
-			get
-			{
-				return this._Name_En;
-			}
-			set
-			{
-				if ((this._Name_En != value))
-				{
-					this.OnName_EnChanging(value);
-					this.SendPropertyChanging();
-					this._Name_En = value;
-					this.SendPropertyChanged("Name_En");
-					this.OnName_EnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name_Fa", DbType="NVarChar(MAX)")]
-		public string Name_Fa
-		{
-			get
-			{
-				return this._Name_Fa;
-			}
-			set
-			{
-				if ((this._Name_Fa != value))
-				{
-					this.OnName_FaChanging(value);
-					this.SendPropertyChanging();
-					this._Name_Fa = value;
-					this.SendPropertyChanged("Name_Fa");
-					this.OnName_FaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Image", DbType="NVarChar(MAX)")]
-		public string Image
-		{
-			get
-			{
-				return this._Image;
-			}
-			set
-			{
-				if ((this._Image != value))
-				{
-					this.OnImageChanging(value);
-					this.SendPropertyChanging();
-					this._Image = value;
-					this.SendPropertyChanged("Image");
-					this.OnImageChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Album_Image_Album", Storage="_Image_Albums", ThisKey="ID", OtherKey="Album_ID")]
-		public EntitySet<Image_Album> Image_Albums
-		{
-			get
-			{
-				return this._Image_Albums;
-			}
-			set
-			{
-				this._Image_Albums.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Image_Albums(Image_Album entity)
-		{
-			this.SendPropertyChanging();
-			entity.Album = this;
-		}
-		
-		private void detach_Image_Albums(Image_Album entity)
-		{
-			this.SendPropertyChanging();
-			entity.Album = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Content")]
-	public partial class Content : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private string _Title_En;
-		
-		private string _Title_Fa;
-		
-		private string _Image_Url;
-		
-		private string _Date_En;
-		
-		private string _Date_Fa;
-		
-		private string _Text_En;
-		
-		private string _Text_Fa;
-		
-		private System.Nullable<int> _Vist_Count;
-		
-		private System.Nullable<long> _User_ID;
-		
-		private System.Nullable<long> _Type_ID;
-		
-		private EntitySet<Image_Content> _Image_Contents;
-		
-		private EntityRef<Admin> _Admin;
-		
-		private EntityRef<Content_Type> _Content_Type;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnTitle_EnChanging(string value);
-    partial void OnTitle_EnChanged();
-    partial void OnTitle_FaChanging(string value);
-    partial void OnTitle_FaChanged();
-    partial void OnImage_UrlChanging(string value);
-    partial void OnImage_UrlChanged();
-    partial void OnDate_EnChanging(string value);
-    partial void OnDate_EnChanged();
-    partial void OnDate_FaChanging(string value);
-    partial void OnDate_FaChanged();
-    partial void OnText_EnChanging(string value);
-    partial void OnText_EnChanged();
-    partial void OnText_FaChanging(string value);
-    partial void OnText_FaChanged();
-    partial void OnVist_CountChanging(System.Nullable<int> value);
-    partial void OnVist_CountChanged();
-    partial void OnUser_IDChanging(System.Nullable<long> value);
-    partial void OnUser_IDChanged();
-    partial void OnType_IDChanging(System.Nullable<long> value);
-    partial void OnType_IDChanged();
-    #endregion
-		
-		public Content()
-		{
-			this._Image_Contents = new EntitySet<Image_Content>(new Action<Image_Content>(this.attach_Image_Contents), new Action<Image_Content>(this.detach_Image_Contents));
-			this._Admin = default(EntityRef<Admin>);
-			this._Content_Type = default(EntityRef<Content_Type>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title_En", DbType="NVarChar(MAX)")]
-		public string Title_En
-		{
-			get
-			{
-				return this._Title_En;
-			}
-			set
-			{
-				if ((this._Title_En != value))
-				{
-					this.OnTitle_EnChanging(value);
-					this.SendPropertyChanging();
-					this._Title_En = value;
-					this.SendPropertyChanged("Title_En");
-					this.OnTitle_EnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title_Fa", DbType="NVarChar(MAX)")]
-		public string Title_Fa
-		{
-			get
-			{
-				return this._Title_Fa;
-			}
-			set
-			{
-				if ((this._Title_Fa != value))
-				{
-					this.OnTitle_FaChanging(value);
-					this.SendPropertyChanging();
-					this._Title_Fa = value;
-					this.SendPropertyChanged("Title_Fa");
-					this.OnTitle_FaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Image_Url", DbType="NVarChar(MAX)")]
-		public string Image_Url
-		{
-			get
-			{
-				return this._Image_Url;
-			}
-			set
-			{
-				if ((this._Image_Url != value))
-				{
-					this.OnImage_UrlChanging(value);
-					this.SendPropertyChanging();
-					this._Image_Url = value;
-					this.SendPropertyChanged("Image_Url");
-					this.OnImage_UrlChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Date_En", DbType="NVarChar(MAX)")]
-		public string Date_En
-		{
-			get
-			{
-				return this._Date_En;
-			}
-			set
-			{
-				if ((this._Date_En != value))
-				{
-					this.OnDate_EnChanging(value);
-					this.SendPropertyChanging();
-					this._Date_En = value;
-					this.SendPropertyChanged("Date_En");
-					this.OnDate_EnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Date_Fa", DbType="NVarChar(MAX)")]
-		public string Date_Fa
-		{
-			get
-			{
-				return this._Date_Fa;
-			}
-			set
-			{
-				if ((this._Date_Fa != value))
-				{
-					this.OnDate_FaChanging(value);
-					this.SendPropertyChanging();
-					this._Date_Fa = value;
-					this.SendPropertyChanged("Date_Fa");
-					this.OnDate_FaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text_En", DbType="NVarChar(MAX)")]
-		public string Text_En
-		{
-			get
-			{
-				return this._Text_En;
-			}
-			set
-			{
-				if ((this._Text_En != value))
-				{
-					this.OnText_EnChanging(value);
-					this.SendPropertyChanging();
-					this._Text_En = value;
-					this.SendPropertyChanged("Text_En");
-					this.OnText_EnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text_Fa", DbType="NVarChar(MAX)")]
-		public string Text_Fa
-		{
-			get
-			{
-				return this._Text_Fa;
-			}
-			set
-			{
-				if ((this._Text_Fa != value))
-				{
-					this.OnText_FaChanging(value);
-					this.SendPropertyChanging();
-					this._Text_Fa = value;
-					this.SendPropertyChanged("Text_Fa");
-					this.OnText_FaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Vist_Count", DbType="Int")]
-		public System.Nullable<int> Vist_Count
-		{
-			get
-			{
-				return this._Vist_Count;
-			}
-			set
-			{
-				if ((this._Vist_Count != value))
-				{
-					this.OnVist_CountChanging(value);
-					this.SendPropertyChanging();
-					this._Vist_Count = value;
-					this.SendPropertyChanged("Vist_Count");
-					this.OnVist_CountChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_User_ID", DbType="BigInt")]
-		public System.Nullable<long> User_ID
-		{
-			get
-			{
-				return this._User_ID;
-			}
-			set
-			{
-				if ((this._User_ID != value))
-				{
-					if (this._Admin.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnUser_IDChanging(value);
-					this.SendPropertyChanging();
-					this._User_ID = value;
-					this.SendPropertyChanged("User_ID");
-					this.OnUser_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Type_ID", DbType="BigInt")]
-		public System.Nullable<long> Type_ID
-		{
-			get
-			{
-				return this._Type_ID;
-			}
-			set
-			{
-				if ((this._Type_ID != value))
-				{
-					if (this._Content_Type.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnType_IDChanging(value);
-					this.SendPropertyChanging();
-					this._Type_ID = value;
-					this.SendPropertyChanged("Type_ID");
-					this.OnType_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Content_Image_Content", Storage="_Image_Contents", ThisKey="ID", OtherKey="Content_ID")]
-		public EntitySet<Image_Content> Image_Contents
-		{
-			get
-			{
-				return this._Image_Contents;
-			}
-			set
-			{
-				this._Image_Contents.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Admin_Content", Storage="_Admin", ThisKey="User_ID", OtherKey="ID", IsForeignKey=true)]
-		public Admin Admin
-		{
-			get
-			{
-				return this._Admin.Entity;
-			}
-			set
-			{
-				Admin previousValue = this._Admin.Entity;
-				if (((previousValue != value) 
-							|| (this._Admin.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Admin.Entity = null;
-						previousValue.Contents.Remove(this);
-					}
-					this._Admin.Entity = value;
-					if ((value != null))
-					{
-						value.Contents.Add(this);
-						this._User_ID = value.ID;
-					}
-					else
-					{
-						this._User_ID = default(Nullable<long>);
-					}
-					this.SendPropertyChanged("Admin");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Content_Type_Content", Storage="_Content_Type", ThisKey="Type_ID", OtherKey="ID", IsForeignKey=true)]
-		public Content_Type Content_Type
-		{
-			get
-			{
-				return this._Content_Type.Entity;
-			}
-			set
-			{
-				Content_Type previousValue = this._Content_Type.Entity;
-				if (((previousValue != value) 
-							|| (this._Content_Type.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Content_Type.Entity = null;
-						previousValue.Contents.Remove(this);
-					}
-					this._Content_Type.Entity = value;
-					if ((value != null))
-					{
-						value.Contents.Add(this);
-						this._Type_ID = value.ID;
-					}
-					else
-					{
-						this._Type_ID = default(Nullable<long>);
-					}
-					this.SendPropertyChanged("Content_Type");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Image_Contents(Image_Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Content = this;
-		}
-		
-		private void detach_Image_Contents(Image_Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Content = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Content_Type")]
-	public partial class Content_Type : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private string _Name;
-		
-		private string _Image;
-		
-		private System.Nullable<bool> _isOnePage;
-		
-		private EntitySet<Content> _Contents;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnImageChanging(string value);
-    partial void OnImageChanged();
-    partial void OnisOnePageChanging(System.Nullable<bool> value);
-    partial void OnisOnePageChanged();
-    #endregion
-		
-		public Content_Type()
-		{
-			this._Contents = new EntitySet<Content>(new Action<Content>(this.attach_Contents), new Action<Content>(this.detach_Contents));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="NVarChar(MAX)")]
-		public string Name
-		{
-			get
-			{
-				return this._Name;
-			}
-			set
-			{
-				if ((this._Name != value))
-				{
-					this.OnNameChanging(value);
-					this.SendPropertyChanging();
-					this._Name = value;
-					this.SendPropertyChanged("Name");
-					this.OnNameChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Image", DbType="NVarChar(MAX)")]
-		public string Image
-		{
-			get
-			{
-				return this._Image;
-			}
-			set
-			{
-				if ((this._Image != value))
-				{
-					this.OnImageChanging(value);
-					this.SendPropertyChanging();
-					this._Image = value;
-					this.SendPropertyChanged("Image");
-					this.OnImageChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_isOnePage", DbType="Bit")]
-		public System.Nullable<bool> isOnePage
-		{
-			get
-			{
-				return this._isOnePage;
-			}
-			set
-			{
-				if ((this._isOnePage != value))
-				{
-					this.OnisOnePageChanging(value);
-					this.SendPropertyChanging();
-					this._isOnePage = value;
-					this.SendPropertyChanged("isOnePage");
-					this.OnisOnePageChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Content_Type_Content", Storage="_Contents", ThisKey="ID", OtherKey="Type_ID")]
-		public EntitySet<Content> Contents
-		{
-			get
-			{
-				return this._Contents;
-			}
-			set
-			{
-				this._Contents.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Contents(Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Content_Type = this;
-		}
-		
-		private void detach_Contents(Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Content_Type = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Image_Album")]
-	public partial class Image_Album : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _Image_ID;
-		
-		private long _Album_ID;
-		
-		private EntityRef<Album> _Album;
-		
-		private EntityRef<Media> _Media;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnImage_IDChanging(long value);
-    partial void OnImage_IDChanged();
-    partial void OnAlbum_IDChanging(long value);
-    partial void OnAlbum_IDChanged();
-    #endregion
-		
-		public Image_Album()
-		{
-			this._Album = default(EntityRef<Album>);
-			this._Media = default(EntityRef<Media>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Image_ID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
-		public long Image_ID
-		{
-			get
-			{
-				return this._Image_ID;
-			}
-			set
-			{
-				if ((this._Image_ID != value))
-				{
-					if (this._Media.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnImage_IDChanging(value);
-					this.SendPropertyChanging();
-					this._Image_ID = value;
-					this.SendPropertyChanged("Image_ID");
-					this.OnImage_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Album_ID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
-		public long Album_ID
-		{
-			get
-			{
-				return this._Album_ID;
-			}
-			set
-			{
-				if ((this._Album_ID != value))
-				{
-					if (this._Album.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnAlbum_IDChanging(value);
-					this.SendPropertyChanging();
-					this._Album_ID = value;
-					this.SendPropertyChanged("Album_ID");
-					this.OnAlbum_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Album_Image_Album", Storage="_Album", ThisKey="Album_ID", OtherKey="ID", IsForeignKey=true)]
-		public Album Album
-		{
-			get
-			{
-				return this._Album.Entity;
-			}
-			set
-			{
-				Album previousValue = this._Album.Entity;
-				if (((previousValue != value) 
-							|| (this._Album.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Album.Entity = null;
-						previousValue.Image_Albums.Remove(this);
-					}
-					this._Album.Entity = value;
-					if ((value != null))
-					{
-						value.Image_Albums.Add(this);
-						this._Album_ID = value.ID;
-					}
-					else
-					{
-						this._Album_ID = default(long);
-					}
-					this.SendPropertyChanged("Album");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Media_Image_Album", Storage="_Media", ThisKey="Image_ID", OtherKey="ID", IsForeignKey=true)]
-		public Media Media
-		{
-			get
-			{
-				return this._Media.Entity;
-			}
-			set
-			{
-				Media previousValue = this._Media.Entity;
-				if (((previousValue != value) 
-							|| (this._Media.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Media.Entity = null;
-						previousValue.Image_Albums.Remove(this);
-					}
-					this._Media.Entity = value;
-					if ((value != null))
-					{
-						value.Image_Albums.Add(this);
-						this._Image_ID = value.ID;
-					}
-					else
-					{
-						this._Image_ID = default(long);
-					}
-					this.SendPropertyChanged("Media");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Image_Content")]
-	public partial class Image_Content : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _Content_ID;
-		
-		private long _Media_ID;
-		
-		private EntityRef<Content> _Content;
-		
-		private EntityRef<Media> _Media;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnContent_IDChanging(long value);
-    partial void OnContent_IDChanged();
-    partial void OnMedia_IDChanging(long value);
-    partial void OnMedia_IDChanged();
-    #endregion
-		
-		public Image_Content()
-		{
-			this._Content = default(EntityRef<Content>);
-			this._Media = default(EntityRef<Media>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Content_ID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
-		public long Content_ID
-		{
-			get
-			{
-				return this._Content_ID;
-			}
-			set
-			{
-				if ((this._Content_ID != value))
-				{
-					if (this._Content.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnContent_IDChanging(value);
-					this.SendPropertyChanging();
-					this._Content_ID = value;
-					this.SendPropertyChanged("Content_ID");
-					this.OnContent_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Media_ID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
-		public long Media_ID
-		{
-			get
-			{
-				return this._Media_ID;
-			}
-			set
-			{
-				if ((this._Media_ID != value))
-				{
-					if (this._Media.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnMedia_IDChanging(value);
-					this.SendPropertyChanging();
-					this._Media_ID = value;
-					this.SendPropertyChanged("Media_ID");
-					this.OnMedia_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Content_Image_Content", Storage="_Content", ThisKey="Content_ID", OtherKey="ID", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public Content Content
-		{
-			get
-			{
-				return this._Content.Entity;
-			}
-			set
-			{
-				Content previousValue = this._Content.Entity;
-				if (((previousValue != value) 
-							|| (this._Content.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Content.Entity = null;
-						previousValue.Image_Contents.Remove(this);
-					}
-					this._Content.Entity = value;
-					if ((value != null))
-					{
-						value.Image_Contents.Add(this);
-						this._Content_ID = value.ID;
-					}
-					else
-					{
-						this._Content_ID = default(long);
-					}
-					this.SendPropertyChanged("Content");
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Media_Image_Content", Storage="_Media", ThisKey="Media_ID", OtherKey="ID", IsForeignKey=true, DeleteOnNull=true, DeleteRule="CASCADE")]
-		public Media Media
-		{
-			get
-			{
-				return this._Media.Entity;
-			}
-			set
-			{
-				Media previousValue = this._Media.Entity;
-				if (((previousValue != value) 
-							|| (this._Media.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Media.Entity = null;
-						previousValue.Image_Contents.Remove(this);
-					}
-					this._Media.Entity = value;
-					if ((value != null))
-					{
-						value.Image_Contents.Add(this);
-						this._Media_ID = value.ID;
-					}
-					else
-					{
-						this._Media_ID = default(long);
-					}
-					this.SendPropertyChanged("Media");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Media")]
-	public partial class Media : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private string _Url;
-		
-		private System.Nullable<long> _Type_ID;
-		
-		private string _Title_En;
-		
-		private string _Title_Fa;
-		
-		private string _Text_En;
-		
-		private string _Text_Fa;
-		
-		private System.Nullable<long> _User_ID;
-		
-		private EntitySet<Image_Album> _Image_Albums;
-		
-		private EntitySet<Image_Content> _Image_Contents;
-		
-		private EntityRef<Media_Type> _Media_Type;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnUrlChanging(string value);
-    partial void OnUrlChanged();
-    partial void OnType_IDChanging(System.Nullable<long> value);
-    partial void OnType_IDChanged();
-    partial void OnTitle_EnChanging(string value);
-    partial void OnTitle_EnChanged();
-    partial void OnTitle_FaChanging(string value);
-    partial void OnTitle_FaChanged();
-    partial void OnText_EnChanging(string value);
-    partial void OnText_EnChanged();
-    partial void OnText_FaChanging(string value);
-    partial void OnText_FaChanged();
-    partial void OnUser_IDChanging(System.Nullable<long> value);
-    partial void OnUser_IDChanged();
-    #endregion
-		
-		public Media()
-		{
-			this._Image_Albums = new EntitySet<Image_Album>(new Action<Image_Album>(this.attach_Image_Albums), new Action<Image_Album>(this.detach_Image_Albums));
-			this._Image_Contents = new EntitySet<Image_Content>(new Action<Image_Content>(this.attach_Image_Contents), new Action<Image_Content>(this.detach_Image_Contents));
-			this._Media_Type = default(EntityRef<Media_Type>);
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Url", DbType="NVarChar(MAX)")]
-		public string Url
-		{
-			get
-			{
-				return this._Url;
-			}
-			set
-			{
-				if ((this._Url != value))
-				{
-					this.OnUrlChanging(value);
-					this.SendPropertyChanging();
-					this._Url = value;
-					this.SendPropertyChanged("Url");
-					this.OnUrlChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Type_ID", DbType="BigInt")]
-		public System.Nullable<long> Type_ID
-		{
-			get
-			{
-				return this._Type_ID;
-			}
-			set
-			{
-				if ((this._Type_ID != value))
-				{
-					if (this._Media_Type.HasLoadedOrAssignedValue)
-					{
-						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
-					}
-					this.OnType_IDChanging(value);
-					this.SendPropertyChanging();
-					this._Type_ID = value;
-					this.SendPropertyChanged("Type_ID");
-					this.OnType_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title_En", DbType="NVarChar(MAX)")]
-		public string Title_En
-		{
-			get
-			{
-				return this._Title_En;
-			}
-			set
-			{
-				if ((this._Title_En != value))
-				{
-					this.OnTitle_EnChanging(value);
-					this.SendPropertyChanging();
-					this._Title_En = value;
-					this.SendPropertyChanged("Title_En");
-					this.OnTitle_EnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Title_Fa", DbType="NVarChar(MAX)")]
-		public string Title_Fa
-		{
-			get
-			{
-				return this._Title_Fa;
-			}
-			set
-			{
-				if ((this._Title_Fa != value))
-				{
-					this.OnTitle_FaChanging(value);
-					this.SendPropertyChanging();
-					this._Title_Fa = value;
-					this.SendPropertyChanged("Title_Fa");
-					this.OnTitle_FaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text_En", DbType="NVarChar(MAX)")]
-		public string Text_En
-		{
-			get
-			{
-				return this._Text_En;
-			}
-			set
-			{
-				if ((this._Text_En != value))
-				{
-					this.OnText_EnChanging(value);
-					this.SendPropertyChanging();
-					this._Text_En = value;
-					this.SendPropertyChanged("Text_En");
-					this.OnText_EnChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Text_Fa", DbType="NVarChar(MAX)")]
-		public string Text_Fa
-		{
-			get
-			{
-				return this._Text_Fa;
-			}
-			set
-			{
-				if ((this._Text_Fa != value))
-				{
-					this.OnText_FaChanging(value);
-					this.SendPropertyChanging();
-					this._Text_Fa = value;
-					this.SendPropertyChanged("Text_Fa");
-					this.OnText_FaChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_User_ID", DbType="BigInt")]
-		public System.Nullable<long> User_ID
-		{
-			get
-			{
-				return this._User_ID;
-			}
-			set
-			{
-				if ((this._User_ID != value))
-				{
-					this.OnUser_IDChanging(value);
-					this.SendPropertyChanging();
-					this._User_ID = value;
-					this.SendPropertyChanged("User_ID");
-					this.OnUser_IDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Media_Image_Album", Storage="_Image_Albums", ThisKey="ID", OtherKey="Image_ID")]
-		public EntitySet<Image_Album> Image_Albums
-		{
-			get
-			{
-				return this._Image_Albums;
-			}
-			set
-			{
-				this._Image_Albums.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Media_Image_Content", Storage="_Image_Contents", ThisKey="ID", OtherKey="Media_ID")]
-		public EntitySet<Image_Content> Image_Contents
-		{
-			get
-			{
-				return this._Image_Contents;
-			}
-			set
-			{
-				this._Image_Contents.Assign(value);
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Media_Type_Media", Storage="_Media_Type", ThisKey="Type_ID", OtherKey="ID", IsForeignKey=true)]
-		public Media_Type Media_Type
-		{
-			get
-			{
-				return this._Media_Type.Entity;
-			}
-			set
-			{
-				Media_Type previousValue = this._Media_Type.Entity;
-				if (((previousValue != value) 
-							|| (this._Media_Type.HasLoadedOrAssignedValue == false)))
-				{
-					this.SendPropertyChanging();
-					if ((previousValue != null))
-					{
-						this._Media_Type.Entity = null;
-						previousValue.Medias.Remove(this);
-					}
-					this._Media_Type.Entity = value;
-					if ((value != null))
-					{
-						value.Medias.Add(this);
-						this._Type_ID = value.ID;
-					}
-					else
-					{
-						this._Type_ID = default(Nullable<long>);
-					}
-					this.SendPropertyChanged("Media_Type");
-				}
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Image_Albums(Image_Album entity)
-		{
-			this.SendPropertyChanging();
-			entity.Media = this;
-		}
-		
-		private void detach_Image_Albums(Image_Album entity)
-		{
-			this.SendPropertyChanging();
-			entity.Media = null;
-		}
-		
-		private void attach_Image_Contents(Image_Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Media = this;
-		}
-		
-		private void detach_Image_Contents(Image_Content entity)
-		{
-			this.SendPropertyChanging();
-			entity.Media = null;
-		}
-	}
-	
-	[global::System.Data.Linq.Mapping.TableAttribute(Name="dbo.Media_Type")]
-	public partial class Media_Type : INotifyPropertyChanging, INotifyPropertyChanged
-	{
-		
-		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
-		
-		private long _ID;
-		
-		private string _Name;
-		
-		private string _Image;
-		
-		private EntitySet<Media> _Medias;
-		
-    #region Extensibility Method Definitions
-    partial void OnLoaded();
-    partial void OnValidate(System.Data.Linq.ChangeAction action);
-    partial void OnCreated();
-    partial void OnIDChanging(long value);
-    partial void OnIDChanged();
-    partial void OnNameChanging(string value);
-    partial void OnNameChanged();
-    partial void OnImageChanging(string value);
-    partial void OnImageChanged();
-    #endregion
-		
-		public Media_Type()
-		{
-			this._Medias = new EntitySet<Media>(new Action<Media>(this.attach_Medias), new Action<Media>(this.detach_Medias));
-			OnCreated();
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ID", DbType="BigInt NOT NULL", IsPrimaryKey=true)]
-		public long ID
-		{
-			get
-			{
-				return this._ID;
-			}
-			set
-			{
-				if ((this._ID != value))
-				{
-					this.OnIDChanging(value);
-					this.SendPropertyChanging();
-					this._ID = value;
-					this.SendPropertyChanged("ID");
-					this.OnIDChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Name", DbType="NVarChar(MAX)")]
-		public string Name
-		{
-			get
-			{
-				return this._Name;
-			}
-			set
-			{
-				if ((this._Name != value))
-				{
-					this.OnNameChanging(value);
-					this.SendPropertyChanging();
-					this._Name = value;
-					this.SendPropertyChanged("Name");
-					this.OnNameChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Image", DbType="NVarChar(MAX)")]
-		public string Image
-		{
-			get
-			{
-				return this._Image;
-			}
-			set
-			{
-				if ((this._Image != value))
-				{
-					this.OnImageChanging(value);
-					this.SendPropertyChanging();
-					this._Image = value;
-					this.SendPropertyChanged("Image");
-					this.OnImageChanged();
-				}
-			}
-		}
-		
-		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="Media_Type_Media", Storage="_Medias", ThisKey="ID", OtherKey="Type_ID")]
-		public EntitySet<Media> Medias
-		{
-			get
-			{
-				return this._Medias;
-			}
-			set
-			{
-				this._Medias.Assign(value);
-			}
-		}
-		
-		public event PropertyChangingEventHandler PropertyChanging;
-		
-		public event PropertyChangedEventHandler PropertyChanged;
-		
-		protected virtual void SendPropertyChanging()
-		{
-			if ((this.PropertyChanging != null))
-			{
-				this.PropertyChanging(this, emptyChangingEventArgs);
-			}
-		}
-		
-		protected virtual void SendPropertyChanged(String propertyName)
-		{
-			if ((this.PropertyChanged != null))
-			{
-				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-			}
-		}
-		
-		private void attach_Medias(Media entity)
-		{
-			this.SendPropertyChanging();
-			entity.Media_Type = this;
-		}
-		
-		private void detach_Medias(Media entity)
-		{
-			this.SendPropertyChanging();
-			entity.Media_Type = null;
 		}
 	}
 }

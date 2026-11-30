@@ -1,0 +1,43 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ContactMessageViewModel
+
+@{
+    ViewBag.Title = "حذف پیام";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>حذف پیام</h2>
+
+<h3>آیا از حذف این پیام مطمئن هستید؟</h3>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>شناسه</dt>
+        <dd>@Model.ContactMessageId</dd>
+
+        <dt>نام کامل</dt>
+        <dd>@Model.FullName</dd>
+
+        <dt>موضوع</dt>
+        <dd>@Model.Subject</dd>
+
+        <dt>ایمیل</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>شماره تماس</dt>
+        <dd>@Model.PhoneNumber</dd>
+
+        <dt>تاریخ</dt>
+        <dd>@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="حذف" class="btn btn-danger" /> |
+            @Html.ActionLink("بازگشت به لیست", "Index")
+        </div>
+    }
+</div>

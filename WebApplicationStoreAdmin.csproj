@@ -220,6 +220,7 @@
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\Basedata\PaymentStatusTypesController.cs" />
+    <Compile Include="Controllers\ContactMessage\ContactMessageController.cs" />
     <Compile Include="Controllers\Helper.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\ManageController.cs" />
@@ -243,6 +244,7 @@
     <Compile Include="Models\IdentityModels.cs" />
     <Compile Include="Models\ManageViewModels.cs" />
     <Compile Include="Models\RequestParameters.cs" />
+    <Compile Include="Models\ViewModel\ContactMessageViewModel.cs" />
     <Compile Include="Models\ViewModel\ProductVariantViewModel.cs" />
     <Compile Include="Models\ViewModel\ResourceImageViewModel.cs" />
     <Compile Include="Models\ViewModel\CategoryViewModel.cs" />
@@ -4798,6 +4800,11 @@
     <Content Include="Views\ResourceCategories\Details.cshtml" />
     <Content Include="Views\ResourceCategories\Edit.cshtml" />
     <Content Include="Views\Home\IndexOld.cshtml" />
+    <Content Include="Views\ContactMessage\Index.cshtml" />
+    <Content Include="Views\ContactMessage\Details.cshtml" />
+    <Content Include="Views\ContactMessage\Create.cshtml" />
+    <Content Include="Views\ContactMessage\Edit.cshtml" />
+    <Content Include="Views\ContactMessage\Delete.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

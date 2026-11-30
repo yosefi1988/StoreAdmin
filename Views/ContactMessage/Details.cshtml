@@ -1,0 +1,61 @@
+﻿@model WebApplicationStoreAdmin.Models.ViewModel.ContactMessageViewModel
+
+@{
+    ViewBag.Title = "جزئیات پیام";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>جزئیات پیام</h2>
+
+<div>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>نام کامل</dt>
+        <dd>@Model.FullName</dd>
+
+        <dt>ایمیل</dt>
+        <dd>@Model.Email</dd>
+
+        <dt>شماره تماس</dt>
+        <dd>@Model.PhoneNumber</dd>
+
+        <dt>موضوع</dt>
+        <dd>@Model.Subject</dd>
+
+        <dt>نوع پیام</dt>
+        <dd>@Model.MessageType</dd>
+
+        <dt>متن پیام</dt>
+        <dd>@Model.Message</dd>
+
+        <dt>تصویر ۱</dt>
+        <dd>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl1))
+            {
+                <a href="@Model.ImageUrl1" target="_blank">مشاهده</a>
+            }
+        </dd>
+
+        <dt>تصویر ۲</dt>
+        <dd>
+            @if (!string.IsNullOrEmpty(Model.ImageUrl2))
+            {
+                <a href="@Model.ImageUrl2" target="_blank">مشاهده</a>
+            }
+        </dd>
+
+        <dt>خوانده شده</dt>
+        <dd>@(Model.IsRead ? "بله" : "خیر")</dd>
+
+        <dt>فعال</dt>
+        <dd>@(Model.IsActive ? "بله" : "خیر")</dd>
+
+        <dt>تاریخ ایجاد</dt>
+        <dd>@Model.CreatedAt.ToString("yyyy/MM/dd HH:mm")</dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("ویرایش", "Edit", new { id = Model.ContactMessageId }) |
+    @Html.ActionLink("بازگشت به لیست", "Index")
+</p>
