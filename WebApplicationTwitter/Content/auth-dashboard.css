@@ -208,9 +208,10 @@ a {
 
 /* 🔴 اصلاحیه: عرض فید برای جا دادن سایدبار */
 .feed-wrapper {
-    max-width: 1200px !important;
+    max-width: 100% !important;
     margin: 20px auto !important;
     padding: 0 15px !important;
+    box-sizing: border-box;
 }
 
 .post-composer {
@@ -492,6 +493,8 @@ a {
 @media (max-width: 576px) {
     .feed-wrapper {
         margin: 10px auto !important;
+        max-width: 100% !important;
+        padding: 0 10px !important;
     }
 
     .post-card {
@@ -782,7 +785,7 @@ a {
    ============================================================ */
 
 .feed-layout {
-    max-width: 80% !important;
+    max-width: 100% !important;
     display: -webkit-box;
     display: -ms-flexbox;
     display: flex;
@@ -894,7 +897,6 @@ a {
     }
 
     .feed-main {
-        max-width: 80% !important;
         -ms-flex: 0 0 auto;
         flex: 0 0 auto;
         width: 100%;
@@ -930,4 +932,26 @@ select.form-control {
     /* اطمینان از اعمال درست در همه مرورگرها */
     line-height: 1.7 !important;
     max-height: calc(1.7em * 5) !important; /* ۵ خط ضربدر ارتفاع هر خط */
+}
+
+/* ============================================================ 
+   1. عرض صفحه لیست پست‌ها (جستجو) - دقیقاً 720 پیکسل
+   ============================================================ */
+@media (min-width: 769px) {
+    /* 👇 کلمه :not(.dashboard-wide) را به اینجا اضافه کردم 👇 */
+    .feed-wrapper:not(.dashboard-wide):not(.feed-layout):not(.custom-feed-width) {
+        max-width: 720px !important;
+        margin: 20px auto !important;
+    }
+}
+
+/* ============================================================ 
+   2. عرض اختصاصی صفحه خط فرمان (فید داشبورد) در دسکتاپ
+   ============================================================ */
+@media (min-width: 769px) {
+    .dashboard-wide {
+        max-width: 1000px !important; /* عرض بزرگ برای این صفحه */
+        width: 85% !important;
+        margin: 20px auto !important;
+    }
 }

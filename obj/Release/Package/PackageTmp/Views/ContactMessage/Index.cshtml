@@ -1,0 +1,50 @@
+﻿@model IEnumerable<WebApplicationStoreAdmin.Models.ViewModel.ContactMessageViewModel>
+
+@{
+    ViewBag.Title = "پیام‌های تماس";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>پیام‌های تماس</h2>
+
+<p>
+    @Html.ActionLink("ایجاد پیام جدید", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>نام کامل</th>
+            <th>موضوع</th>
+            <th>ایمیل</th>
+            <th>تلفن</th>
+            <th>نوع پیام</th>
+            <th>خوانده شده</th>
+            <th>فعال</th>
+            <th>تاریخ</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ContactMessageId</td>
+                <td>@item.FullName</td>
+                <td>@item.Subject</td>
+                <td>@item.Email</td>
+                <td>@item.PhoneNumber</td>
+                <td>@item.MessageType</td>
+                <td>@(item.IsRead ? "بله" : "خیر")</td>
+                <td>@(item.IsActive ? "بله" : "خیر")</td>
+                <td>@item.CreatedAt.ToString("yyyy/MM/dd HH:mm")</td>
+                <td>
+                    @Html.ActionLink("جزئیات", "Details", new { id = item.ContactMessageId }) |
+                    @Html.ActionLink("ویرایش", "Edit", new { id = item.ContactMessageId }) |
+                    @Html.ActionLink("حذف", "Delete", new { id = item.ContactMessageId })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

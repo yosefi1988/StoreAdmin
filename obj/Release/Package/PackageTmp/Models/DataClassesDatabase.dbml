@@ -130,6 +130,22 @@
       <Association Name="X_Province_X_City" Member="X_Province" ThisKey="FK_ProvinceId" OtherKey="ProvinceId" Type="X_Province" IsForeignKey="true" />
     </Type>
   </Table>
+  <Table Name="balabar1_Develop.X_ContactMessages" Member="X_ContactMessages">
+    <Type Name="X_ContactMessage">
+      <Column Name="ContactMessageId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FullName" Type="System.String" DbType="NVarChar(300) NOT NULL" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(150)" CanBeNull="true" />
+      <Column Name="PhoneNumber" Type="System.String" DbType="VarChar(20)" CanBeNull="true" />
+      <Column Name="Message" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="MessageType" Type="System.String" DbType="VarChar(30) NOT NULL" CanBeNull="false" />
+      <Column Name="Subject" Type="System.String" DbType="NVarChar(400)" CanBeNull="true" />
+      <Column Name="ImageUrl1" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="ImageUrl2" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+    </Type>
+  </Table>
   <Table Name="balabar1_Develop.X_Countries" Member="X_Countries">
     <Type Name="X_Country">
       <Column Name="CountryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -223,6 +239,17 @@
       <Association Name="X_Purchase_X_InventoryTransaction" Member="X_Purchase" ThisKey="FK_PurchaseId" OtherKey="PurchaseId" Type="X_Purchase" IsForeignKey="true" />
     </Type>
   </Table>
+  <Table Name="balabar1_Develop.X_NewsletterSubscriptions" Member="X_NewsletterSubscriptions">
+    <Type Name="X_NewsletterSubscription">
+      <Column Name="NewsletterSubscriptionId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="Email" Type="System.String" DbType="VarChar(150) NOT NULL" CanBeNull="false" />
+      <Column Name="IsConfirmed" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="ConfirmedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="Token" Type="System.String" DbType="VarChar(100)" CanBeNull="true" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
   <Table Name="balabar1_Develop.X_OrderCosts" Member="X_OrderCosts">
     <Type Name="X_OrderCost">
       <Column Name="OrderCostId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -281,6 +308,7 @@
       <Column Name="TotalAmount" Type="System.Decimal" DbType="Decimal(18,2) NOT NULL" CanBeNull="false" />
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="FK_StoreSettingId" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="X_Order_X_WalletTransaction" Member="X_WalletTransactions" ThisKey="OrderId" OtherKey="FK_OrderId" Type="X_WalletTransaction" />
       <Association Name="X_Order_X_InventoryTransaction" Member="X_InventoryTransactions" ThisKey="OrderId" OtherKey="FK_OrderId" Type="X_InventoryTransaction" />
       <Association Name="X_Order_X_OrderDiscount" Member="X_OrderDiscounts" ThisKey="OrderId" OtherKey="FK_OrderId" Type="X_OrderDiscount" />
@@ -292,6 +320,7 @@
       <Association Name="X_Order_X_UserSubscription" Member="X_UserSubscriptions" ThisKey="OrderId" OtherKey="FK_OrderId" Type="X_UserSubscription" />
       <Association Name="X_Cart_X_Order" Member="X_Cart" ThisKey="FK_CartId" OtherKey="CartId" Type="X_Cart" IsForeignKey="true" />
       <Association Name="X_AttributeValue_X_Order" Member="X_AttributeValue" ThisKey="FK_StatusValueId" OtherKey="AttributeValueId" Type="X_AttributeValue" IsForeignKey="true" />
+      <Association Name="X_StoreSetting_X_Order" Member="X_StoreSetting" ThisKey="FK_StoreSettingId" OtherKey="StoreSettingId" Type="X_StoreSetting" IsForeignKey="true" />
       <Association Name="X_User_X_Order" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
     </Type>
   </Table>
@@ -351,7 +380,7 @@
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Association Name="X_Product_X_ProductVariant" Member="X_ProductVariants" ThisKey="ProductId" OtherKey="FK_ProductId" Type="X_ProductVariant" />
       <Association Name="X_Product_X_Property" Member="X_Properties" ThisKey="ProductId" OtherKey="FK_ProductId" Type="X_Property" />
-      <Association Name="X_Resource_X_Product" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" />
+      <Association Name="X_Resource_X_Product" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_ProductVariantAttributes" Member="X_ProductVariantAttributes">
@@ -360,9 +389,9 @@
       <Column Name="FK_ProductVariantId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="FK_AttributeId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="FK_AttributeValueId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Association Name="X_Attribute_X_ProductVariantAttribute" Member="X_Attribute" ThisKey="FK_AttributeId" OtherKey="AttributeId" Type="X_Attribute" IsForeignKey="true" />
-      <Association Name="X_AttributeValue_X_ProductVariantAttribute" Member="X_AttributeValue" ThisKey="FK_AttributeValueId" OtherKey="AttributeValueId" Type="X_AttributeValue" IsForeignKey="true" />
-      <Association Name="X_ProductVariant_X_ProductVariantAttribute" Member="X_ProductVariant" ThisKey="FK_ProductVariantId" OtherKey="ProductVariantId" Type="X_ProductVariant" IsForeignKey="true" />
+      <Association Name="X_Attribute_X_ProductVariantAttribute" Member="X_Attribute" ThisKey="FK_AttributeId" OtherKey="AttributeId" Type="X_Attribute" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="X_AttributeValue_X_ProductVariantAttribute" Member="X_AttributeValue" ThisKey="FK_AttributeValueId" OtherKey="AttributeValueId" Type="X_AttributeValue" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="X_ProductVariant_X_ProductVariantAttribute" Member="X_ProductVariant" ThisKey="FK_ProductVariantId" OtherKey="ProductVariantId" Type="X_ProductVariant" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_ProductVariantDiscounts" Member="X_ProductVariantDiscounts">
@@ -379,6 +408,20 @@
       <Association Name="X_ProductVariant_X_ProductVariantDiscount" Member="X_ProductVariant" ThisKey="FK_ProductVariantId" OtherKey="ProductVariantId" Type="X_ProductVariant" IsForeignKey="true" />
     </Type>
   </Table>
+  <Table Name="balabar1_Develop.X_ProductVariantOtherSellers" Member="X_ProductVariantOtherSellers">
+    <Type Name="X_ProductVariantOtherSeller">
+      <Column Name="ProductVariantSellerId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FK_ProductVariantId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FK_StoreSettingId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="Price" Type="System.Decimal" DbType="Decimal(29,2)" CanBeNull="true" />
+      <Column Name="StockQuantity" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Association Name="X_ProductVariant_X_ProductVariantOtherSeller" Member="X_ProductVariant" ThisKey="FK_ProductVariantId" OtherKey="ProductVariantId" Type="X_ProductVariant" IsForeignKey="true" />
+      <Association Name="X_StoreSetting_X_ProductVariantOtherSeller" Member="X_StoreSetting" ThisKey="FK_StoreSettingId" OtherKey="StoreSettingId" Type="X_StoreSetting" IsForeignKey="true" />
+    </Type>
+  </Table>
   <Table Name="balabar1_Develop.X_ProductVariants" Member="X_ProductVariants">
     <Type Name="X_ProductVariant">
       <Column Name="ProductVariantId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -393,8 +436,9 @@
       <Association Name="X_ProductVariant_X_OrderItem" Member="X_OrderItems" ThisKey="ProductVariantId" OtherKey="FK_ProductVariantId" Type="X_OrderItem" />
       <Association Name="X_ProductVariant_X_ProductVariantAttribute" Member="X_ProductVariantAttributes" ThisKey="ProductVariantId" OtherKey="FK_ProductVariantId" Type="X_ProductVariantAttribute" />
       <Association Name="X_ProductVariant_X_ProductVariantDiscount" Member="X_ProductVariantDiscounts" ThisKey="ProductVariantId" OtherKey="FK_ProductVariantId" Type="X_ProductVariantDiscount" />
+      <Association Name="X_ProductVariant_X_ProductVariantOtherSeller" Member="X_ProductVariantOtherSellers" ThisKey="ProductVariantId" OtherKey="FK_ProductVariantId" Type="X_ProductVariantOtherSeller" />
       <Association Name="X_ProductVariant_X_PurchaseItem" Member="X_PurchaseItems" ThisKey="ProductVariantId" OtherKey="FK_ProductVariantId" Type="X_PurchaseItem" />
-      <Association Name="X_Product_X_ProductVariant" Member="X_Product" ThisKey="FK_ProductId" OtherKey="ProductId" Type="X_Product" IsForeignKey="true" />
+      <Association Name="X_Product_X_ProductVariant" Member="X_Product" ThisKey="FK_ProductId" OtherKey="ProductId" Type="X_Product" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_Properties" Member="X_Properties">
@@ -414,7 +458,7 @@
       <Association Name="X_Property_X_PropertyPrice" Member="X_PropertyPrices" ThisKey="PropertyId" OtherKey="FK_PropertyId" Type="X_PropertyPrice" />
       <Association Name="X_City_X_Property" Member="X_City" ThisKey="FK_CityId" OtherKey="CityId" Type="X_City" IsForeignKey="true" />
       <Association Name="X_Country_X_Property" Member="X_Country" ThisKey="FK_CountryId" OtherKey="CountryId" Type="X_Country" IsForeignKey="true" />
-      <Association Name="X_Product_X_Property" Member="X_Product" ThisKey="FK_ProductId" OtherKey="ProductId" Type="X_Product" IsForeignKey="true" />
+      <Association Name="X_Product_X_Property" Member="X_Product" ThisKey="FK_ProductId" OtherKey="ProductId" Type="X_Product" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
       <Association Name="X_Province_X_Property" Member="X_Province" ThisKey="FK_ProvinceId" OtherKey="ProvinceId" Type="X_Province" IsForeignKey="true" />
     </Type>
   </Table>
@@ -488,9 +532,9 @@
       <Column Name="ValueDate" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="ValueBoolean" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
       <Column Name="ValueText" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
-      <Association Name="X_Attribute_X_ResourceAttribute" Member="X_Attribute" ThisKey="FK_AttributeId" OtherKey="AttributeId" Type="X_Attribute" IsForeignKey="true" />
-      <Association Name="X_AttributeValue_X_ResourceAttribute" Member="X_AttributeValue" ThisKey="FK_AttributeValueId" OtherKey="AttributeValueId" Type="X_AttributeValue" IsForeignKey="true" />
-      <Association Name="X_Resource_X_ResourceAttribute" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" />
+      <Association Name="X_Attribute_X_ResourceAttribute" Member="X_Attribute" ThisKey="FK_AttributeId" OtherKey="AttributeId" Type="X_Attribute" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="X_AttributeValue_X_ResourceAttribute" Member="X_AttributeValue" ThisKey="FK_AttributeValueId" OtherKey="AttributeValueId" Type="X_AttributeValue" IsForeignKey="true" DeleteRule="CASCADE" />
+      <Association Name="X_Resource_X_ResourceAttribute" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_ResourceCategories" Member="X_ResourceCategories">
@@ -498,8 +542,8 @@
       <Column Name="ResourceCategoryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
       <Column Name="FK_ResourceId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
       <Column Name="FK_CategoryId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
-      <Association Name="X_Category_X_ResourceCategory" Member="X_Category" ThisKey="FK_CategoryId" OtherKey="CategoryId" Type="X_Category" IsForeignKey="true" />
-      <Association Name="X_Resource_X_ResourceCategory" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" />
+      <Association Name="X_Category_X_ResourceCategory" Member="X_Category" ThisKey="FK_CategoryId" OtherKey="CategoryId" Type="X_Category" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="X_Resource_X_ResourceCategory" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_ResourceImages" Member="X_ResourceImages">
@@ -512,7 +556,17 @@
       <Column Name="IsMain" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
-      <Association Name="X_Resource_X_ResourceImage" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" />
+      <Association Name="X_Resource_X_ResourceImage" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+    </Type>
+  </Table>
+  <Table Name="balabar1_Develop.X_ResourceLikes" Member="X_ResourceLikes">
+    <Type Name="X_ResourceLike">
+      <Column Name="ResourceLikeId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FK_ResourceId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FK_UserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Association Name="X_Resource_X_ResourceLike" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="X_User_X_ResourceLike" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_Resources" Member="X_Resources">
@@ -524,14 +578,30 @@
       <Column Name="ImageUrl" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="FK_UserId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FK_StoreSettingId" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="X_Resource_X_DigitalFile" Member="X_DigitalFiles" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_DigitalFile" />
       <Association Name="X_Resource_X_OrderItem" Member="X_OrderItems" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_OrderItem" />
       <Association Name="X_Resource_X_Product" Member="X_Products" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_Product" />
       <Association Name="X_Resource_X_ResourceAttribute" Member="X_ResourceAttributes" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_ResourceAttribute" />
       <Association Name="X_Resource_X_ResourceCategory" Member="X_ResourceCategories" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_ResourceCategory" />
       <Association Name="X_Resource_X_ResourceImage" Member="X_ResourceImages" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_ResourceImage" />
+      <Association Name="X_Resource_X_ResourceLike" Member="X_ResourceLikes" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_ResourceLike" />
       <Association Name="X_Resource_X_Review" Member="X_Reviews" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_Review" />
       <Association Name="X_Resource_X_Service" Member="X_Services" ThisKey="ResourceId" OtherKey="FK_ResourceId" Type="X_Service" />
+      <Association Name="X_StoreSetting_X_Resource" Member="X_StoreSetting" ThisKey="FK_StoreSettingId" OtherKey="StoreSettingId" Type="X_StoreSetting" IsForeignKey="true" />
+      <Association Name="X_User_X_Resource" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="balabar1_Develop.X_ReviewImages" Member="X_ReviewImages">
+    <Type Name="X_ReviewImage">
+      <Column Name="ReviewImageId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FK_ReviewId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="ImageUrl" Type="System.String" DbType="NVarChar(1000) NOT NULL" CanBeNull="false" />
+      <Column Name="SortOrder" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Association Name="X_Review_X_ReviewImage" Member="X_Review" ThisKey="FK_ReviewId" OtherKey="ReviewId" Type="X_Review" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_Reviews" Member="X_Reviews">
@@ -546,8 +616,9 @@
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
-      <Association Name="X_Resource_X_Review" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" />
-      <Association Name="X_User_X_Review" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
+      <Association Name="X_Review_X_ReviewImage" Member="X_ReviewImages" ThisKey="ReviewId" OtherKey="FK_ReviewId" Type="X_ReviewImage" />
+      <Association Name="X_Resource_X_Review" Member="X_Resource" ThisKey="FK_ResourceId" OtherKey="ResourceId" Type="X_Resource" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
+      <Association Name="X_User_X_Review" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_Roles" Member="X_Roles">
@@ -557,6 +628,7 @@
       <Column Name="Description" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Association Name="X_Role_X_UserRole" Member="X_UserRoles" ThisKey="RoleId" OtherKey="FK_RoleId" Type="X_UserRole" />
+      <Association Name="X_Role_X_User" Member="X_Users" ThisKey="RoleId" OtherKey="FK_ActiveRoleId" Type="X_User" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_ServiceAssignments" Member="X_ServiceAssignments">
@@ -655,6 +727,11 @@
       <Column Name="MobileNumber" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="FaxNumber" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="Email" Type="System.String" DbType="VarChar(200)" CanBeNull="true" />
+      <Column Name="Help" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Copyright" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Security" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Services" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="Information" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
       <Column Name="Website" Type="System.String" DbType="VarChar(300)" CanBeNull="true" />
       <Column Name="FK_CountryId" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="FK_ProvinceId" Type="System.Int32" DbType="Int" CanBeNull="true" />
@@ -665,8 +742,11 @@
       <Column Name="Longitude" Type="System.Decimal" DbType="Decimal(10,7)" CanBeNull="true" />
       <Column Name="LogoUrl" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
       <Column Name="FaviconUrl" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
+      <Column Name="AbouteUs" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="Description" Type="System.String" DbType="NVarChar(4000)" CanBeNull="true" />
       <Column Name="InstagramUrl" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="TwitterUrl" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
+      <Column Name="FacebookUrl" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="TelegramUrl" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
       <Column Name="WhatsAppNumber" Type="System.String" DbType="VarChar(30)" CanBeNull="true" />
       <Column Name="LinkedInUrl" Type="System.String" DbType="NVarChar(500)" CanBeNull="true" />
@@ -676,6 +756,12 @@
       <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="Code" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Association Name="X_StoreSetting_X_Order" Member="X_Orders" ThisKey="StoreSettingId" OtherKey="FK_StoreSettingId" Type="X_Order" />
+      <Association Name="X_StoreSetting_X_ProductVariantOtherSeller" Member="X_ProductVariantOtherSellers" ThisKey="StoreSettingId" OtherKey="FK_StoreSettingId" Type="X_ProductVariantOtherSeller" />
+      <Association Name="X_StoreSetting_X_Resource" Member="X_Resources" ThisKey="StoreSettingId" OtherKey="FK_StoreSettingId" Type="X_Resource" />
+      <Association Name="X_StoreSetting_X_User" Member="X_Users" ThisKey="StoreSettingId" OtherKey="FK_ActiveStoreSettingId" Type="X_User" />
+      <Association Name="X_StoreSetting_X_UserStoreSetting" Member="X_UserStoreSettings" ThisKey="StoreSettingId" OtherKey="FK_StoreSettingId" Type="X_UserStoreSetting" />
       <Association Name="X_City_X_StoreSetting" Member="X_City" ThisKey="FK_CityId" OtherKey="CityId" Type="X_City" IsForeignKey="true" />
       <Association Name="X_Country_X_StoreSetting" Member="X_Country" ThisKey="FK_CountryId" OtherKey="CountryId" Type="X_Country" IsForeignKey="true" />
       <Association Name="X_Province_X_StoreSetting" Member="X_Province" ThisKey="FK_ProvinceId" OtherKey="ProvinceId" Type="X_Province" IsForeignKey="true" />
@@ -693,6 +779,12 @@
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Association Name="X_SubscriptionPlan_X_UserSubscription" Member="X_UserSubscriptions" ThisKey="SubscriptionPlanId" OtherKey="FK_SubscriptionPlanId" Type="X_UserSubscription" />
+    </Type>
+  </Table>
+  <Table Name="balabar1_Develop.x_tags" Member="x_tags">
+    <Type Name="x_tag">
+      <Column Name="id" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="name" Type="System.String" DbType="NVarChar(100) NOT NULL" CanBeNull="false" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_UserAddresses" Member="X_UserAddresses">
@@ -742,17 +834,38 @@
       <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Column Name="LastLoginAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Column Name="FK_ActiveRoleId" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="FK_ActiveStoreSettingId" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="X_User_X_Cart" Member="X_Carts" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Cart" />
       <Association Name="X_User_X_DigitalFileAccess" Member="X_DigitalFileAccesses" ThisKey="UserId" OtherKey="FK_UserId" Type="X_DigitalFileAccess" />
       <Association Name="X_User_X_Order" Member="X_Orders" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Order" />
+      <Association Name="X_User_X_ResourceLike" Member="X_ResourceLikes" ThisKey="UserId" OtherKey="FK_UserId" Type="X_ResourceLike" />
+      <Association Name="X_User_X_Resource" Member="X_Resources" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Resource" />
       <Association Name="X_User_X_Review" Member="X_Reviews" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Review" />
       <Association Name="X_User_X_ServiceAssignment" Member="X_ServiceAssignments" ThisKey="UserId" OtherKey="FK_UserId" Type="X_ServiceAssignment" />
       <Association Name="X_User_X_ServiceBooking" Member="X_ServiceBookings" ThisKey="UserId" OtherKey="FK_UserId" Type="X_ServiceBooking" />
       <Association Name="X_User_X_ServiceSchedule" Member="X_ServiceSchedules" ThisKey="UserId" OtherKey="FK_ProviderId" Type="X_ServiceSchedule" />
       <Association Name="X_User_X_UserAddress" Member="X_UserAddresses" ThisKey="UserId" OtherKey="FK_UserId" Type="X_UserAddress" />
       <Association Name="X_User_X_UserRole" Member="X_UserRoles" ThisKey="UserId" OtherKey="FK_UserId" Type="X_UserRole" />
+      <Association Name="X_User_X_UserStoreSetting" Member="X_UserStoreSettings" ThisKey="UserId" OtherKey="FK_UserId" Type="X_UserStoreSetting" />
       <Association Name="X_User_X_UserSubscription" Member="X_UserSubscriptions" ThisKey="UserId" OtherKey="FK_UserId" Type="X_UserSubscription" />
       <Association Name="X_User_X_Wallet" Member="X_Wallets" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Wallet" />
+      <Association Name="X_Role_X_User" Member="X_Role" ThisKey="FK_ActiveRoleId" OtherKey="RoleId" Type="X_Role" IsForeignKey="true" />
+      <Association Name="X_StoreSetting_X_User" Member="X_StoreSetting" ThisKey="FK_ActiveStoreSettingId" OtherKey="StoreSettingId" Type="X_StoreSetting" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="balabar1_Develop.X_UserStoreSettings" Member="X_UserStoreSettings">
+    <Type Name="X_UserStoreSetting">
+      <Column Name="UserStoreSettingId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FK_UserId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FK_StoreSettingId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="RoleInStore" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="IsPrimary" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="IsActive" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Column Name="JoinedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="LeftAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Association Name="X_StoreSetting_X_UserStoreSetting" Member="X_StoreSetting" ThisKey="FK_StoreSettingId" OtherKey="StoreSettingId" Type="X_StoreSetting" IsForeignKey="true" />
+      <Association Name="X_User_X_UserStoreSetting" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_UserSubscriptions" Member="X_UserSubscriptions">
@@ -781,104 +894,6 @@
       <Column Name="UpdatedAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
       <Association Name="X_Wallet_X_WalletTransaction" Member="X_WalletTransactions" ThisKey="WalletId" OtherKey="FK_WalletId" Type="X_WalletTransaction" />
       <Association Name="X_User_X_Wallet" Member="X_User" ThisKey="FK_UserId" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Message" Member="Messages">
-    <Type Name="Message">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="IsRead" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Column Name="SenderName" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="SenderPhone" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="SenderEmail" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Text" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="MessageType" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Admin" Member="Admins">
-    <Type Name="Admin">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Name" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Email" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Phone" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Comment" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="LoginCount" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="PassWord" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Association Name="Admin_Content" Member="Contents" ThisKey="ID" OtherKey="User_ID" Type="Content" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Album" Member="Albums">
-    <Type Name="Album">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Name_En" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Name_Fa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Image" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Association Name="Album_Image_Album" Member="Image_Albums" ThisKey="ID" OtherKey="Album_ID" Type="Image_Album" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Content" Member="Contents">
-    <Type Name="Content">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Title_En" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Title_Fa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Image_Url" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Date_En" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Date_Fa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Text_En" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Text_Fa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Vist_Count" Type="System.Int32" DbType="Int" CanBeNull="true" />
-      <Column Name="User_ID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Type_ID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Association Name="Content_Image_Content" Member="Image_Contents" ThisKey="ID" OtherKey="Content_ID" Type="Image_Content" />
-      <Association Name="Admin_Content" Member="Admin" ThisKey="User_ID" OtherKey="ID" Type="Admin" IsForeignKey="true" />
-      <Association Name="Content_Type_Content" Member="Content_Type" ThisKey="Type_ID" OtherKey="ID" Type="Content_Type" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Content_Type" Member="Content_Types">
-    <Type Name="Content_Type">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="Name" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Image" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="isOnePage" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
-      <Association Name="Content_Type_Content" Member="Contents" ThisKey="ID" OtherKey="Type_ID" Type="Content" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Image_Album" Member="Image_Albums">
-    <Type Name="Image_Album">
-      <Column Name="Image_ID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="Album_ID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Association Name="Album_Image_Album" Member="Album" ThisKey="Album_ID" OtherKey="ID" Type="Album" IsForeignKey="true" />
-      <Association Name="Media_Image_Album" Member="Media" ThisKey="Image_ID" OtherKey="ID" Type="Media" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Image_Content" Member="Image_Contents">
-    <Type Name="Image_Content">
-      <Column Name="Content_ID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="Media_ID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Association Name="Content_Image_Content" Member="Content" ThisKey="Content_ID" OtherKey="ID" Type="Content" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-      <Association Name="Media_Image_Content" Member="Media" ThisKey="Media_ID" OtherKey="ID" Type="Media" IsForeignKey="true" DeleteRule="CASCADE" DeleteOnNull="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Media" Member="Medias">
-    <Type Name="Media">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
-      <Column Name="Url" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Type_ID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Column Name="Title_En" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Title_Fa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Text_En" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Text_Fa" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="User_ID" Type="System.Int64" DbType="BigInt" CanBeNull="true" />
-      <Association Name="Media_Image_Album" Member="Image_Albums" ThisKey="ID" OtherKey="Image_ID" Type="Image_Album" />
-      <Association Name="Media_Image_Content" Member="Image_Contents" ThisKey="ID" OtherKey="Media_ID" Type="Image_Content" />
-      <Association Name="Media_Type_Media" Member="Media_Type" ThisKey="Type_ID" OtherKey="ID" Type="Media_Type" IsForeignKey="true" />
-    </Type>
-  </Table>
-  <Table Name="dbo.Media_Type" Member="Media_Types">
-    <Type Name="Media_Type">
-      <Column Name="ID" Type="System.Int64" DbType="BigInt NOT NULL" IsPrimaryKey="true" CanBeNull="false" />
-      <Column Name="Name" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Column Name="Image" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
-      <Association Name="Media_Type_Media" Member="Medias" ThisKey="ID" OtherKey="Type_ID" Type="Media" />
     </Type>
   </Table>
 </Database>

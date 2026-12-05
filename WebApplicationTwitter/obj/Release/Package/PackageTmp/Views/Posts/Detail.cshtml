@@ -3,6 +3,18 @@
     ViewBag.Title = "پست";
 }
 
+@section OgTags {
+    <meta property="og:title" content="@ViewBag.OgTitle" />
+    <meta property="og:description" content="@ViewBag.OgDescription" />
+    <meta property="og:image" content="@ViewBag.OgImage" />
+    <meta property="og:url" content="@ViewBag.OgUrl" />
+    <meta property="og:type" content="article" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="@ViewBag.OgTitle" />
+    <meta name="twitter:description" content="@ViewBag.OgDescription" />
+    <meta name="twitter:image" content="@ViewBag.OgImage" />
+}
+
 <div class="post-detail-wrapper">
 
     <!-- ========== پست کامل ========== -->
@@ -83,7 +95,7 @@
         </div>
     </div>
 </div>
- 
+
 
 @section Scripts {
     <script>

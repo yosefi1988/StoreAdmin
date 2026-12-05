@@ -6,6 +6,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\Documents\Desktop\tmp</_PublishTargetUrl>
+    <History>True|2026-12-05T09:21:50.4072523Z;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/Antlr3.Runtime.dll">
@@ -126,16 +127,16 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.dll">
-      <publishTime>11/29/2026 12:38:01</publishTime>
+      <publishTime>12/05/2026 12:51:49</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.pdb">
-      <publishTime>11/29/2026 12:38:01</publishTime>
+      <publishTime>12/05/2026 12:51:49</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Content/auth-dashboard.css">
-      <publishTime>11/29/2026 12:01:50</publishTime>
+      <publishTime>12/05/2026 09:53:30</publishTime>
     </File>
     <File Include="Content/images/logo.png">
       <publishTime>11/29/2026 12:23:43</publishTime>
@@ -414,7 +415,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Scripts/posts-scroll.js">
-      <publishTime>11/28/2026 10:10:03</publishTime>
+      <publishTime>12/05/2026 10:05:52</publishTime>
     </File>
     <File Include="Scripts/product-wizard.js">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -534,10 +535,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 13:44:18</publishTime>
     </File>
     <File Include="Views/Posts/Detail.cshtml">
-      <publishTime>11/23/2026 08:25:43</publishTime>
+      <publishTime>12/05/2026 11:50:44</publishTime>
     </File>
     <File Include="Views/Posts/Feed.cshtml">
-      <publishTime>11/29/2026 12:01:50</publishTime>
+      <publishTime>12/05/2026 09:48:49</publishTime>
     </File>
     <File Include="Views/Products/Details.cshtml">
       <publishTime>11/23/2026 09:00:01</publishTime>
@@ -564,7 +565,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>11/29/2026 12:11:08</publishTime>
+      <publishTime>12/05/2026 12:10:05</publishTime>
     </File>
     <File Include="Views/Shared/_LoginPartial.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -576,7 +577,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>11/28/2026 11:38:43</publishTime>
+      <publishTime>12/05/2026 08:59:44</publishTime>
     </File>
   </ItemGroup>
 </Project>

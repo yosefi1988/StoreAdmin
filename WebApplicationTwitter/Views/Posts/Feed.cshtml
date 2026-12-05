@@ -1,6 +1,7 @@
 ﻿@{ Layout = "~/Views/Shared/_Layout.cshtml";
     ViewBag.Title = "خط فرمان"; }
 
+ 
 
 @if (ViewBag.IsLoggedIn != true)
 {
@@ -19,168 +20,164 @@
 </div> }
 else
 {
-
-
 <!--
     توجه: استایل‌های چیدمان فید در auth-dashboard.css تعریف شده‌اند.
     اینجا فقط overrideهای امن و مخصوص همین صفحه نگه داشته شده.
 -->
-<style>
-    /* فاصله بالای کامپوزر (فقط همین صفحه) */
-    .post-composer {
-        margin-top: 0;
-    }
+                <style>
+                    /* فاصله بالای کامپوزر (فقط همین صفحه) */
+                    .post-composer {
+                        margin-top: 0;
+                    }
 
-    .composer-title {
-        margin-top: 0;
-        margin-bottom: 12px;
-    }
-</style>
+                    .composer-title {
+                        margin-top: 0;
+                        margin-bottom: 12px;
+                    }
+                </style>
 
-<div class="feed-wrapper">
+                                <div class="feed-wrapper dashboard-wide">
 
-    <div class="feed-layout">
+                                    <div class="feed-layout">
 
-        <aside class="feed-sidebar">
-            <div class="card store-switcher" style="border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                <div class="card-header" style="background-color: #f8f9fa; border-bottom: 1px solid #eee; padding: 12px 15px; border-radius: 8px 8px 0 0; font-weight: bold;">
-                    <i class="fa fa-store text-muted"></i>
-                    <span>سازمان یا صنف فعال</span>
-                </div>
+                                        <aside class="feed-sidebar">
+                                            <div class="card store-switcher" style="border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                                <div class="card-header" style="background-color: #f8f9fa; border-bottom: 1px solid #eee; padding: 12px 15px; border-radius: 8px 8px 0 0; font-weight: bold;">
+                                                    <i class="fa fa-store text-muted"></i>
+                                                    <span>سازمان یا صنف فعال</span>
+                                                </div>
 
-                <div id="storeSwitcherBody" class="card-body" style="padding: 15px;">
+                                                <div id="storeSwitcherBody" class="card-body" style="padding: 15px;">
 
-                    <div id="storeLoading" class="text-center py-2" style="display: none;">
-                        <div class="spinner-border spinner-border-sm text-primary"></div>
-                    </div>
+                                                    <div id="storeLoading" class="text-center py-2" style="display: none;">
+                                                        <div class="spinner-border spinner-border-sm text-primary"></div>
+                                                    </div>
 
-                    <!-- باکس سازمان یا صنف فعلی -->
-                    <div id="storeCurrent" class="mb-3"></div>
+                                                    <!-- باکس سازمان یا صنف فعلی -->
+                                                    <div id="storeCurrent" class="mb-3"></div>
 
-                    <!-- دراپ‌داون انتخاب سازمان یا صنف -->
-                    <select id="storeSelect" class="form-control" style="height: 42px !important; border-radius: 6px !important; border: 1px solid #ced4da !important; padding: 0 10px !important; font-size: 14px !important; color: #333 !important; background-color: #fff !important; cursor: pointer; width: 100%; display: none;">
-                        <!-- گزینه‌ها توسط جاوااسکریپت پر می‌شوند -->
-                    </select>
+                                                    <!-- دراپ‌داون انتخاب سازمان یا صنف -->
+                                                    <select id="storeSelect" class="form-control" style="height: 42px !important; border-radius: 6px !important; border: 1px solid #ced4da !important; padding: 0 10px !important; font-size: 14px !important; color: #333 !important; background-color: #fff !important; cursor: pointer; width: 100%; display: none;">
+                                                        <!-- گزینه‌ها توسط جاوااسکریپت پر می‌شوند -->
+                                                    </select>
 
-                    <!-- 🔴 باکس خطا: کاملاً مخفی شد تا باکس قرمز خالی نمایش داده نشود -->
-                    <div id="storeError" class="text-danger small mt-2" style="display: none !important;"></div>
+                                                    <!-- 🔴 باکس خطا: کاملاً مخفی شد تا باکس قرمز خالی نمایش داده نشود -->
+                                                    <div id="storeError" class="text-danger small mt-2" style="display: none !important;"></div>
 
-                </div>
-            </div>
-        </aside>
+                                                </div>
+                                            </div>
+                                        </aside>
 
-        <main class="feed-main">
+                                        <main class="feed-main">
 
-            <div class="post-composer">
-                <h5 class="composer-title">
-                    <i class="fa fa-pencil"></i> چه خبر؟
-                </h5>
+                                            <div class="post-composer">
+                                                <h5 class="composer-title">
+                                                    <i class="fa fa-pencil"></i> چه خبر؟
+                                                </h5>
 
-                <div id="composerAlert" class="alert alert-danger d-none"></div>
+                                                <div id="composerAlert" class="alert alert-danger d-none"></div>
 
-                <input type="text" id="postTitle" class="form-control mb-2 d-none"
-                       maxlength="400" placeholder="عنوان (اختیاری ولی توصیه‌شده)" />
+                                                <input type="text" id="postTitle" class="form-control mb-2 d-none"
+                                                       maxlength="400" placeholder="عنوان (اختیاری ولی توصیه‌شده)" />
 
-                <textarea id="postContent" class="form-control mb-2" rows="3"
-                          maxlength="2000" placeholder="متن پست..."></textarea>
+                                                <textarea id="postContent" class="form-control mb-2" rows="3"
+                                                          maxlength="2000" placeholder="متن پست..."></textarea>
 
-                <div class="mb-2">
-                    <label class="small text-muted mb-1">
-                        <i class="fa fa-image"></i> تصاویر (اختیاری)
-                    </label>
+                                                <div class="mb-2">
+                                                    <label class="small text-muted mb-1">
+                                                        <i class="fa fa-image"></i> تصاویر (اختیاری)
+                                                    </label>
 
-                    <input type="file" id="postImagesInput"
-                           class="form-control form-control-sm"
-                           accept="image/*" multiple />
+                                                    <input type="file" id="postImagesInput"
+                                                           class="form-control form-control-sm"
+                                                           accept="image/*" multiple />
 
-                    <small class="text-muted d-block mt-1">
-                        می‌توانید چند تصویر انتخاب کنید (jpg, png, gif, webp — حداکثر ۵MB هر فایل)
-                    </small>
+                                                    <small class="text-muted d-block mt-1">
+                                                        می‌توانید چند تصویر انتخاب کنید (jpg, png, gif, webp — حداکثر ۵MB هر فایل)
+                                                    </small>
 
-                    <div id="selectedFilesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
-                    <div id="uploadedImagesList" class="mt-2"></div>
+                                                    <div id="selectedFilesPreview" class="d-flex flex-wrap gap-2 mt-2"></div>
+                                                    <div id="uploadedImagesList" class="mt-2"></div>
 
-                    <button type="button" id="btnUploadPostImages"
-                            class="btn btn-outline-secondary btn-sm mt-2">
-                        <i class="fa fa-upload"></i> آپلود تصاویر
-                    </button>
+                                                    <button type="button" id="btnUploadPostImages"
+                                                            class="btn btn-outline-secondary btn-sm mt-2">
+                                                        <i class="fa fa-upload"></i> آپلود تصاویر
+                                                    </button>
 
-                    <input type="hidden" id="postImageUrls" value="" />
-                </div>
+                                                    <input type="hidden" id="postImageUrls" value="" />
+                                                </div>
 
-                <div class="composer-footer">
-                    <span id="charCount" class="text-muted small">0 / 2000</span>
-                    <div>
-                        <a href="@Url.Action("Scroll", "Products")" id="btnSearchRedirect" class="btn btn-default">
-                            <i class="fa fa-search"></i> جستجو
-                        </a>
-                        <button type="button" class="btn btn-primary" id="btnSubmitPost">
-                            <i class="fa fa-send"></i> ارسال
-                        </button>
-                    </div>
-                </div>
-            </div>
+                                                <div class="composer-footer">
+                                                    <span id="charCount" class="text-muted small">0 / 2000</span>
+                                                    <div>
+                                                        <a href="@Url.Action("Scroll", "Products")" id="btnSearchRedirect" class="btn btn-default">
+                                                            <i class="fa fa-search"></i> جستجو
+                                                        </a>
+                                                        <button type="button" class="btn btn-primary" id="btnSubmitPost">
+                                                            <i class="fa fa-send"></i> ارسال
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
 
-            <div id="feedContainer"></div>
+                                            <div id="feedContainer"></div>
 
-            <div id="feedLoading" class="feed-loading d-none">
-                <div class="spinner-border text-primary" role="status">
-                    <span class="sr-only">در حال بارگذاری...</span>
-                </div>
-                <p class="mt-2 text-muted small">در حال بارگذاری...</p>
-            </div>
+                                            <div id="feedLoading" class="feed-loading d-none">
+                                                <div class="spinner-border text-primary" role="status">
+                                                    <span class="sr-only">در حال بارگذاری...</span>
+                                                </div>
+                                                <p class="mt-2 text-muted small">در حال بارگذاری...</p>
+                                            </div>
 
-            <div id="feedEnd" class="feed-end d-none">
-                — به پایان فید رسیدید —
-            </div>
+                                            <div id="feedEnd" class="feed-end d-none">
+                                                — به پایان فید رسیدید —
+                                            </div>
 
-            <div id="feedError" class="alert alert-danger d-none"></div>
+                                            <div id="feedError" class="alert alert-danger d-none"></div>
 
-        </main>
+                                        </main>
 
-    </div>
+                                    </div>
 
-</div>
+                                </div> <!-- Modal: نظرات -->
+                                                                <div class="modal fade" id="commentsModal" tabindex="-1" role="dialog" aria-hidden="true">
+                                                                    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
+                                                                        <div class="modal-content">
+                                                                            <div class="modal-header">
+                                                                                <h5 class="modal-title">
+                                                                                    <i class="fa fa-comments"></i> نظرات
+                                                                                </h5>
+                                                                                <button type="button" class="close" data-dismiss="modal" aria-label="بستن">
+                                                                                    <span aria-hidden="true">&times;</span>
+                                                                                </button>
+                                                                            </div>
+                                                                            <div class="modal-body">
+                                                                                <div id="modalPostPreview" class="modal-post-preview"></div>
+                                                                                <hr />
+                                                                                <div class="comment-form mb-3">
+                                                                                    <textarea id="newCommentText" class="form-control mb-2" rows="2"
+                                                                                              maxlength="4000" placeholder="نظر خود را بنویسید..."></textarea>
+                                                                                    <button type="button" class="btn btn-sm btn-primary" id="btnAddComment">
+                                                                                        <i class="fa fa-send"></i> ارسال نظر
+                                                                                    </button>
+                                                                                </div>
+                                                                                <div id="commentsList"></div>
+                                                                                <div id="commentsLoading" class="text-center py-3 d-none">
+                                                                                    <div class="spinner-border spinner-border-sm text-primary"></div>
+                                                                                </div>
+                                                                                <div id="commentsEmpty" class="text-center text-muted py-3 d-none">
+                                                                                    هنوز نظری ثبت نشده. اولین نفر باشید!
+                                                                                </div>
+                                                                                <div id="commentsEnd" class="text-center text-muted small py-2 d-none">
+                                                                                    — به پایان نظرات رسیدید —
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
 
-<!-- Modal: نظرات -->
-<div class="modal fade" id="commentsModal" tabindex="-1" role="dialog" aria-hidden="true">
-    <div class="modal-dialog modal-lg modal-dialog-scrollable" role="document">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title">
-                    <i class="fa fa-comments"></i> نظرات
-                </h5>
-                <button type="button" class="close" data-dismiss="modal" aria-label="بستن">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div id="modalPostPreview" class="modal-post-preview"></div>
-                <hr />
-                <div class="comment-form mb-3">
-                    <textarea id="newCommentText" class="form-control mb-2" rows="2"
-                              maxlength="4000" placeholder="نظر خود را بنویسید..."></textarea>
-                    <button type="button" class="btn btn-sm btn-primary" id="btnAddComment">
-                        <i class="fa fa-send"></i> ارسال نظر
-                    </button>
-                </div>
-                <div id="commentsList"></div>
-                <div id="commentsLoading" class="text-center py-3 d-none">
-                    <div class="spinner-border spinner-border-sm text-primary"></div>
-                </div>
-                <div id="commentsEmpty" class="text-center text-muted py-3 d-none">
-                    هنوز نظری ثبت نشده. اولین نفر باشید!
-                </div>
-                <div id="commentsEnd" class="text-center text-muted small py-2 d-none">
-                    — به پایان نظرات رسیدید —
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section Scripts {
-    <script>
+                                                                                @section Scripts {
+                                                                                    <script>
         (function () {
             var tokenInput = document.querySelector('input[name="__RequestVerificationToken"]')
             var token = tokenInput ? tokenInput.value : '';
@@ -194,10 +191,10 @@ else
             window.FeedConfig = {
                 baseUrl: '@Url.Content("~/")',
                 isLoggedIn: @(User.Identity.IsAuthenticated.ToString().ToLower()),
-                loginUrl: '@Url.Action("Index", "Login")', 
+                loginUrl: '@Url.Action("Index", "Login")',
                 antiForgeryToken: token
             };
         })();
-    </script>
-    <script src="~/Scripts/feed.js"></script>
-}}
+                                                                                    </script>
+                                                                                    <script src="~/Scripts/feed.js"></script>
+                                                                                }}

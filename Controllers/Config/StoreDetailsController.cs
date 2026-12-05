@@ -7,6 +7,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using WebApplicationStoreAdmin.Models;
+using WebApplicationStoreAdmin.Models.ViewModel;
 
 namespace WebApplicationStoreAdmin.Controllers
 {
@@ -189,10 +190,192 @@ namespace WebApplicationStoreAdmin.Controllers
 
             return View(model);
         }
-         
+
 
         #endregion
 
 
+        #region Store Members Management
+
+        // صفحه اصلی: لیست فروشگاه‌ها + تعداد اعضا
+        public ActionResult MembersIndex()
+        {
+            var db = new DataClassesDatabaseDataContext();
+
+            var model = db.X_StoreSettings
+                .Where(s => s.IsActive)
+                .Select(s => new StoreMembersSummaryViewModel
+                {
+                    StoreSettingId = s.StoreSettingId,
+                    StoreNameFa = s.StoreNameFa,
+                    StoreNameEn = s.StoreNameEn,
+                    LogoUrl = s.LogoUrl,
+                    IsActive = s.IsActive,
+                    CreatedAt = s.CreatedAt,
+                    MembersCount = db.X_UserStoreSettings
+                        .Count(us => us.FK_StoreSettingId == s.StoreSettingId && us.IsActive)
+                })
+                .OrderByDescending(s => s.MembersCount)
+                .ToList();
+
+            return View(model);
+        }
+
+        // صفحه لیست اعضای یک فروشگاه (با جستجو)
+        public ActionResult StoreMembers(int id, string q = "")
+        {
+            var db = new DataClassesDatabaseDataContext();
+            var store = db.X_StoreSettings.FirstOrDefault(s => s.StoreSettingId == id);
+            if (store == null) return HttpNotFound();
+
+            var query = db.X_UserStoreSettings
+                .Where(us => us.FK_StoreSettingId == id && us.IsActive);
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                q = q.Trim();
+                query = query.Where(us =>
+                    us.X_User.UserName.Contains(q) ||
+                    us.X_User.Email.Contains(q) ||
+                    us.X_User.MobileNumber.Contains(q) ||
+                    us.X_User.FirstName.Contains(q) ||
+                    us.X_User.LastName.Contains(q));
+            }
+
+            var members = query
+                .OrderByDescending(us => us.JoinedAt)
+                .Select(us => new StoreMemberViewModel
+                {
+                    UserStoreSettingId = us.UserStoreSettingId,
+                    UserId = us.FK_UserId,
+                    UserName = us.X_User.UserName,
+                    FullName = (us.X_User.FirstName ?? "") + " " + (us.X_User.LastName ?? ""),
+                    Email = us.X_User.Email,
+                    MobileNumber = us.X_User.MobileNumber,
+                    ProfileImageUrl = us.X_User.ProfileImageUrl,
+                    RoleInStore = us.RoleInStore,
+                    IsPrimary = us.IsPrimary,
+                    JoinedAt = us.JoinedAt,
+                    IsUserActive = us.X_User.IsActive
+                })
+                .ToList();
+
+            ViewBag.StoreSettingId = id;
+            ViewBag.StoreNameFa = store.StoreNameFa;
+            ViewBag.StoreLogoUrl = store.LogoUrl;
+            ViewBag.SearchQuery = q;
+
+            return View(members);
+        }
+
+        // خارج کردن کاربر از فروشگاه (AJAX یا POST)
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult RemoveMember(int id)
+        {
+            var db = new DataClassesDatabaseDataContext();
+            var membership = db.X_UserStoreSettings.FirstOrDefault(us => us.UserStoreSettingId == id);
+            if (membership == null)
+                return Json(new { success = false, message = "عضویت یافت نشد." });
+
+            // Soft delete: فقط IsActive = false و LeftAt = now
+            membership.IsActive = false;
+            membership.LeftAt = DateTime.Now;
+            db.SubmitChanges();
+
+            return Json(new { success = true, message = "کاربر با موفقیت از فروشگاه خارج شد." });
+        }
+
+        // صفحه افزودن اعضا به فروشگاه
+        public ActionResult AddMembers(int id, string q = "")
+        {
+            var db = new DataClassesDatabaseDataContext();
+            var store = db.X_StoreSettings.FirstOrDefault(s => s.StoreSettingId == id);
+            if (store == null) return HttpNotFound();
+
+            // کاربرانی که هنوز عضو این فروشگاه نیستند
+            var existingUserIds = db.X_UserStoreSettings
+                .Where(us => us.FK_StoreSettingId == id && us.IsActive)
+                .Select(us => us.FK_UserId)
+                .ToList();
+
+            var query = db.X_Users
+                .Where(u => u.IsActive && !existingUserIds.Contains(u.UserId));
+
+            if (!string.IsNullOrWhiteSpace(q))
+            {
+                q = q.Trim();
+                query = query.Where(u =>
+                    u.UserName.Contains(q) ||
+                    u.Email.Contains(q) ||
+                    u.MobileNumber.Contains(q) ||
+                    u.FirstName.Contains(q) ||
+                    u.LastName.Contains(q));
+            }
+
+            var candidates = query
+                .OrderBy(u => u.UserName)
+                .Take(100)
+                .Select(u => new UserCandidateViewModel
+                {
+                    UserId = u.UserId,
+                    UserName = u.UserName,
+                    FullName = (u.FirstName ?? "") + " " + (u.LastName ?? ""),
+                    Email = u.Email,
+                    MobileNumber = u.MobileNumber,
+                    ProfileImageUrl = u.ProfileImageUrl
+                })
+                .ToList();
+
+            ViewBag.StoreSettingId = id;
+            ViewBag.StoreNameFa = store.StoreNameFa;
+            ViewBag.SearchQuery = q;
+
+            return View(candidates);
+        }
+
+        // افزودن یک یا چند کاربر به فروشگاه
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult AddMembers(int id, int[] userIds, string roleInStore = "Member", bool isPrimary = false)
+        {
+            var db = new DataClassesDatabaseDataContext();
+            var store = db.X_StoreSettings.FirstOrDefault(s => s.StoreSettingId == id);
+            if (store == null) return HttpNotFound();
+
+            if (userIds == null || userIds.Length == 0)
+            {
+                TempData["Error"] = "هیچ کاربری انتخاب نشد.";
+                return RedirectToAction("AddMembers", new { id });
+            }
+
+            var existingUserIds = db.X_UserStoreSettings
+                .Where(us => us.FK_StoreSettingId == id && us.IsActive)
+                .Select(us => us.FK_UserId)
+                .ToList();
+
+            int added = 0;
+            foreach (var uid in userIds.Distinct())
+            {
+                if (existingUserIds.Contains(uid)) continue;
+
+                db.X_UserStoreSettings.InsertOnSubmit(new X_UserStoreSetting
+                {
+                    FK_UserId = uid,
+                    FK_StoreSettingId = id,
+                    RoleInStore = roleInStore,
+                    IsPrimary = isPrimary,
+                    IsActive = true,
+                    JoinedAt = DateTime.Now
+                });
+                added++;
+            }
+            db.SubmitChanges();
+
+            TempData["Success"] = $"{added} کاربر به فروشگاه اضافه شد.";
+            return RedirectToAction("StoreMembers", new { id });
+        }
+
+        #endregion
     }
 }

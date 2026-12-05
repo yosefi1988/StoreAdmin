@@ -1,0 +1,166 @@
+﻿@model IEnumerable<WebApplicationStoreAdmin.Models.ViewModel.StoreMemberViewModel>
+
+@{
+    ViewBag.Title = "اعضای فروشگاه";
+}
+
+<div class="page-header-panel d-flex justify-content-between align-items-center">
+    <div>
+        <h3 class="mb-1"><i class="fa fa-users"></i> اعضای فروشگاه: @ViewBag.StoreNameFa</h3>
+        <small class="text-muted">مدیریت و جستجوی اعضای این فروشگاه</small>
+    </div>
+    <div>
+        <a href="@Url.Action("AddMembers", new { id = ViewBag.StoreSettingId })" class="btn btn-success">
+            <i class="fa fa-user-plus"></i> افزودن عضو
+        </a>
+        <a href="@Url.Action("MembersIndex")" class="btn btn-default">
+            <i class="fa fa-arrow-right"></i> بازگشت
+        </a>
+    </div>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<form method="get" action="@Url.Action("StoreMembers", new { id = ViewBag.StoreSettingId })" class="mb-3">
+    <div class="input-group">
+        <input type="text" name="q" value="@ViewBag.SearchQuery" class="form-control"
+               placeholder="جستجو بر اساس نام، ایمیل، موبایل یا نام کاربری..." />
+        <span class="input-group-btn">
+            <button type="submit" class="btn btn-primary">
+                <i class="fa fa-search"></i> جستجو
+            </button>
+            @if (!string.IsNullOrWhiteSpace(ViewBag.SearchQuery as string))
+            {
+                <a href="@Url.Action("StoreMembers", new { id = ViewBag.StoreSettingId })" class="btn btn-default">
+                    <i class="fa fa-times"></i> پاک کردن
+                </a>
+            }
+        </span>
+    </div>
+</form>
+
+<div class="panel panel-default">
+    <div class="panel-heading">
+        <strong>@Model.Count()</strong> عضو فعال
+    </div>
+    <div class="panel-body">
+        @if (!Model.Any())
+        {
+            <div class="text-center text-muted py-4">
+                <i class="fa fa-users fa-3x mb-2"></i>
+                <p>هیچ عضوی یافت نشد.</p>
+            </div>
+        }
+        else
+        {
+            <table class="table table-striped table-hover" id="membersTable">
+                <thead>
+                    <tr>
+                        <th>آواتار</th>
+                        <th>نام کاربری</th>
+                        <th>نام کامل</th>
+                        <th>ایمیل</th>
+                        <th>موبایل</th>
+                        <th>نقش</th>
+                        <th>اصلی</th>
+                        <th>تاریخ عضویت</th>
+                        <th>وضعیت کاربر</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var m in Model)
+                    {
+                        <tr id="row-@m.UserStoreSettingId">
+                            <td>
+                                @if (!string.IsNullOrEmpty(m.ProfileImageUrl))
+                                {
+                                    <img src="@m.ProfileImageUrl" alt="avatar"
+                                         style="width:36px;height:36px;object-fit:cover;border-radius:50%;" />
+                                }
+                                else
+                                {
+                                    <span class="label label-default">@(m.UserName != null && m.UserName.Length > 0 ? m.UserName.Substring(0,1).ToUpper() : "?")</span>
+                                }
+                            </td>
+                            <td>@m.UserName</td>
+                            <td>@m.FullName</td>
+                            <td>@m.Email</td>
+                            <td>@m.MobileNumber</td>
+                            <td>@(string.IsNullOrEmpty(m.RoleInStore) ? "Member" : m.RoleInStore)</td>
+                            <td>
+                                @if (m.IsPrimary)
+                                {
+                                    <i class="fa fa-star text-warning" title="فروشگاه اصلی"></i>
+                                }
+                            </td>
+                            <td>@(m.JoinedAt.HasValue ? m.JoinedAt.Value.ToString("yyyy/MM/dd") : "-")</td>
+                            <td>
+                                @if (m.IsUserActive)
+                                {
+                                    <span class="label label-success">فعال</span>
+                                }
+                                else
+                                {
+                                    <span class="label label-danger">غیرفعال</span>
+                                }
+                            </td>
+                            <td>
+                                <button type="button" class="btn btn-sm btn-danger btn-remove"
+                                        data-id="@m.UserStoreSettingId"
+                                        data-name="@m.UserName">
+                                    <i class="fa fa-user-times"></i> خارج کردن
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@using (Html.BeginForm("RemoveMember", "StoreDetails", FormMethod.Post, new { id = "removeForm" }))
+{
+    @Html.AntiForgeryToken()
+    <input type="hidden" name="id" id="removeId" />
+}
+
+@section Scripts {
+    <script>
+        document.querySelectorAll('.btn-remove').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var id = this.getAttribute('data-id');
+                var name = this.getAttribute('data-name');
+                if (!confirm('آیا مطمئن هستید که کاربر «' + name + '» از این فروشگاه خارج شود؟')) return;
+
+                var formData = new FormData();
+                formData.append('id', id);
+                formData.append('__RequestVerificationToken',
+                    document.querySelector('input[name="__RequestVerificationToken"]').value);
+
+                fetch('@Url.Action("RemoveMember", "StoreDetails")', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res.success) {
+                        var row = document.getElementById('row-' + id);
+                        if (row) row.remove();
+                    } else {
+                        alert(res.message || 'خطا در انجام عملیات');
+                    }
+                })
+                .catch(function () { alert('خطا در ارتباط با سرور'); });
+            });
+        });
+    </script>
+}10

@@ -902,17 +902,60 @@ namespace WebApplicationTwitter.Controllers
         {
             var storeId = GetCurrentStoreId();
 
+            // خزنده‌ها کوکی/Session ندارند → storeId ممکن است null باشد
+            if (!storeId.HasValue)
+                storeId = 8;
+
             using (var db = new DataClassesDatabaseDataContextDataContext())
             {
-                var exists = db.X_Resources
-                    .Any(r => r.ResourceId == id
-                           && r.IsActive
-                           && (!storeId.HasValue || r.FK_StoreSettingId == storeId.Value));
+                var post = db.X_Resources
+                    .Where(r => r.ResourceId == id
+                             && r.IsActive
+                             && r.FK_StoreSettingId == storeId.Value)
+                    .Select(r => new
+                    {
+                        r.ResourceId,
+                        r.NameFa,
+                        r.Description,
+                        r.ImageUrl
+                    })
+                    .FirstOrDefault();
 
-                if (!exists)
+                var store = db.X_StoreSettings
+                    .Where(r => r.StoreSettingId == storeId.Value)
+                    .Select(r => new
+                    {
+                        r.LogoUrl,
+                        r.AbouteUs 
+                    })
+                    .FirstOrDefault();
+
+                if (post == null)
                     return HttpNotFound("پست یافت نشد یا دسترسی ندارید.");
 
                 ViewBag.ResourceId = id;
+
+                // --- مقادیر OG (باید absolute باشند) ---
+                var baseUrl = "https://guild.srvd.ir";
+
+                //ViewBag.OgTitle = !string.IsNullOrWhiteSpace(post.NameFa)
+                //    ? post.NameFa
+                //    : "پست";
+                ViewBag.OgTitle = store.AbouteUs;
+
+                ViewBag.OgDescription = !string.IsNullOrWhiteSpace(post.Description)
+                    ? post.Description
+                    : "";
+
+                //ViewBag.OgImage = !string.IsNullOrWhiteSpace(post.ImageUrl)
+                //    ? (post.ImageUrl.StartsWith("http")
+                //        ? post.ImageUrl
+                //        : baseUrl + "/" + post.ImageUrl.TrimStart('/'))
+                //    : baseUrl + "/Content/images/default-og.jpg";
+                ViewBag.OgImage = store.LogoUrl;
+
+                ViewBag.OgUrl = $"{baseUrl}/Posts/Detail/{id}";
+
                 return View();
             }
         }

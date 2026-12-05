@@ -253,6 +253,7 @@
     <Compile Include="Models\ViewModel\ResourceCategoriesViewModel.cs" />
     <Compile Include="Models\ViewModel\ProductVariantDiscountViewModel.cs" />
     <Compile Include="Models\ViewModel\ProductResourceViewModel.cs" />
+    <Compile Include="Models\ViewModel\StoreMembers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -4805,6 +4806,9 @@
     <Content Include="Views\ContactMessage\Create.cshtml" />
     <Content Include="Views\ContactMessage\Edit.cshtml" />
     <Content Include="Views\ContactMessage\Delete.cshtml" />
+    <Content Include="Views\StoreDetails\MembersIndex.cshtml" />
+    <Content Include="Views\StoreDetails\StoreMembers.cshtml" />
+    <Content Include="Views\StoreDetails\AddMembers.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

@@ -13,47 +13,32 @@ namespace WebApplicationStoreAdmin.Controllers
 
         public ActionResult Index()
         {
-            var daysToAdd = -7;
-            var targetDate = DateTime.Now.AddDays(daysToAdd);
+            var db = new DataClassesDatabaseDataContext();
 
-            //User Count
-            //ViewBag.UserCount = getUserCount();
-            ViewBag.UserCount = 100;
+            // Total Users = تعداد کل کاربران فعال
+            ViewBag.UserCount = db.X_Users.Count(u => u.IsActive);
 
-            //Transaction Count
-            //var TransactionCountInLastSevenenDay = db.SD_Transactions
-            //                        .Where(x => x.PaymentDate <= targetDate)
-            //                        .ToList();
-            //ViewBag.TransactionCountInLastSevenenDay = TransactionCountInLastSevenenDay.Count;
+            // تعداد اعضای جدیدی که دیروز عضو فروشگاه‌ها شدن
+            var yesterdayStart = DateTime.Today.AddDays(-1);
+            var yesterdayEnd = DateTime.Today;
+
+            ViewBag.NewMembersYesterday = db.X_UserStoreSettings
+                .Count(us => us.IsActive
+                          && us.JoinedAt >= yesterdayStart
+                          && us.JoinedAt < yesterdayEnd);
+
+            // بقیه آمارها (فعلاً نمونه)
             ViewBag.TransactionCountInLastSevenenDay = 200;
-
-            //ViewBag.TransactionCount = db.SD_Transactions.Count();
             ViewBag.TransactionCount = 300;
-
-
-            //Transaction Amount
-            //var TransactionAmountInLastSevenenDay = db.SD_Transactions
-            //                        .Where(x => x.PaymentDate <= targetDate)
-            //                        .ToList();
-            //ViewBag.TransactionAmountInLastSevenenDay = TransactionAmountInLastSevenenDay
-            //                        .Sum(x => x.SumShoppingBasketPrice);
-
             ViewBag.TransactionAmountInLastSevenenDay = 400;
-
-            //ViewBag.TransactionAmount = db.SD_Transactions.Sum(x => x.SumShoppingBasketPrice);
             ViewBag.TransactionAmount = 500;
-
-            //Object Counts
-            //ViewBag.RemainingObjectCount = db.SD_ProductChargesProperties
-            //                        .Sum(x=> x.RemainingCount);
             ViewBag.RemainingObjectCount = 600;
-
-            //ViewBag.AllBuyObjectCount = db.SD_ProductCharges 
-            //                        .Sum(x => x.BuyCount);
-
             ViewBag.AllBuyObjectCount = 700;
+
             return View();
         }
+
+
         public ActionResult Index2()
         {
             return View();

@@ -133,7 +133,7 @@ namespace WebApplicationTwitter.Controllers
                 if (string.IsNullOrWhiteSpace(model.Password) || model.Password.Length < 6)
                     return Json(new { success = false, message = "رمز حداقل ۶ کاراکتر" });
 
-                model.StoreSettingId = 1;
+                model.StoreSettingId = 8;
                 if (model.StoreSettingId <= 0)
                     return Json(new { success = false, message = "سازمان یا صنف انتخاب نشده است" });
 

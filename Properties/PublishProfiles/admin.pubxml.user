@@ -6,7 +6,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\Documents\Desktop\tmp</_PublishTargetUrl>
-    <History>True|2026-11-29T11:44:06.2785087Z;False|2026-11-29T15:13:00.0585152+03:30;False|2026-11-29T15:12:09.9624767+03:30;False|2026-11-29T15:10:30.1991356+03:30;False|2026-11-29T14:27:01.2274506+03:30;False|2026-11-29T12:37:12.1403927+03:30;</History>
+    <History>True|2026-12-02T11:46:50.0309832Z;True|2026-12-02T15:15:20.6500571+03:30;True|2026-11-29T15:14:06.2785087+03:30;False|2026-11-29T15:13:00.0585152+03:30;False|2026-11-29T15:12:09.9624767+03:30;False|2026-11-29T15:10:30.1991356+03:30;False|2026-11-29T14:27:01.2274506+03:30;False|2026-11-29T12:37:12.1403927+03:30;</History>
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/Antlr3.Runtime.dll">
@@ -145,10 +145,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:38:24</publishTime>
     </File>
     <File Include="bin/WebApplicationStoreAdmin.dll">
-      <publishTime>11/29/2026 14:26:58</publishTime>
+      <publishTime>12/02/2026 15:15:08</publishTime>
     </File>
     <File Include="bin/WebApplicationStoreAdmin.pdb">
-      <publishTime>11/29/2026 14:26:58</publishTime>
+      <publishTime>12/02/2026 15:15:08</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -13207,7 +13207,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
     <File Include="Models/DataClassesDatabase.dbml">
-      <publishTime>11/22/2026 12:34:38</publishTime>
+      <publishTime>11/30/2026 12:22:20</publishTime>
     </File>
     <File Include="packages.config">
       <publishTime>11/22/2026 12:34:38</publishTime>
@@ -13368,6 +13368,21 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="Views/Categories/Index.cshtml">
       <publishTime>11/29/2026 15:12:45</publishTime>
     </File>
+    <File Include="Views/ContactMessage/Create.cshtml">
+      <publishTime>11/30/2026 09:33:12</publishTime>
+    </File>
+    <File Include="Views/ContactMessage/Delete.cshtml">
+      <publishTime>11/30/2026 09:36:06</publishTime>
+    </File>
+    <File Include="Views/ContactMessage/Details.cshtml">
+      <publishTime>11/30/2026 09:32:51</publishTime>
+    </File>
+    <File Include="Views/ContactMessage/Edit.cshtml">
+      <publishTime>11/30/2026 09:33:50</publishTime>
+    </File>
+    <File Include="Views/ContactMessage/Index.cshtml">
+      <publishTime>11/30/2026 09:37:47</publishTime>
+    </File>
     <File Include="Views/Coupons/Create.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
@@ -13390,7 +13405,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Views/Home/Index.cshtml">
-      <publishTime>11/29/2026 13:03:20</publishTime>
+      <publishTime>12/02/2026 13:40:04</publishTime>
     </File>
     <File Include="Views/Home/indexLinks.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -13576,7 +13591,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>11/22/2026 12:34:39</publishTime>
+      <publishTime>11/30/2026 12:57:49</publishTime>
     </File>
     <File Include="Views/Shared/_LoginPartial.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -13656,6 +13671,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="Views/States/Index.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
+    <File Include="Views/StoreDetails/AddMembers.cshtml">
+      <publishTime>12/02/2026 10:18:12</publishTime>
+    </File>
     <File Include="Views/StoreDetails/Create.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
@@ -13670,6 +13688,12 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     </File>
     <File Include="Views/StoreDetails/Index.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Views/StoreDetails/MembersIndex.cshtml">
+      <publishTime>12/02/2026 10:18:24</publishTime>
+    </File>
+    <File Include="Views/StoreDetails/StoreMembers.cshtml">
+      <publishTime>12/02/2026 10:18:24</publishTime>
     </File>
     <File Include="Views/Transactions/Create.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
