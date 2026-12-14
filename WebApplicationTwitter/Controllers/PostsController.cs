@@ -970,6 +970,13 @@ namespace WebApplicationTwitter.Controllers
             {
                 var currentUserId = GetCurrentUserId();
                 var currentStoreId = GetCurrentStoreId();
+
+                if (!currentStoreId.HasValue)
+                    currentStoreId = 8;
+
+                if (!currentUserId.HasValue)
+                    currentUserId = 2;
+
                 int userIdValue = currentUserId.HasValue ? currentUserId.Value : -1;
 
                 using (var db = new DataClassesDatabaseDataContextDataContext())
@@ -1013,6 +1020,46 @@ namespace WebApplicationTwitter.Controllers
                     if (post == null)
                         return Json(new { success = false, message = "پست یافت نشد یا دسترسی ندارید." },
                                     JsonRequestBehavior.AllowGet);
+
+                    // ===== محدودیت برای کاربر ۲ =====
+                    if (userIdValue == 2)
+                    {
+                        string limitedContent = string.Empty;
+                        if (!string.IsNullOrEmpty(post.Content))
+                        {
+                            int visibleLength = (int)Math.Ceiling(post.Content.Length * 0.10);
+                            // حداقل ۱ کاراکتر
+                            if (visibleLength < 1) visibleLength = 1;
+
+                            limitedContent = post.Content.Substring(0, visibleLength) + " ..." + "برای خواندن ادامه متن باید لاگین شوید.";
+                        }
+
+                        var staticImage = Url.Content("~/Content/images/locked-post-placeholder.jpg");
+                        // یا اگر آدرس کامل CDN می‌خواهید:
+                        // var staticImage = "https://yourcdn.com/images/locked-post-placeholder.jpg";
+
+                        return Json(new
+                        {
+                            success = true,
+                            post = new
+                            {
+                                post.ResourceId,
+                                post.Title,
+                                Content = limitedContent,
+                                post.CreatedAt,
+                                post.AuthorId,
+                                post.AuthorName,
+                                post.AuthorFirstName,
+                                post.AuthorLastName,
+                                post.AuthorProfileImage,
+                                ImageUrls = new List<string> { staticImage },
+                                post.LikeCount,
+                                post.CommentCount,
+                                post.IsLikedByMe,
+                                IsLimited = true   // فلگ اختیاری برای فرانت
+                            }
+                        }, JsonRequestBehavior.AllowGet);
+                    }
 
                     return Json(new { success = true, post = post },
                                 JsonRequestBehavior.AllowGet);

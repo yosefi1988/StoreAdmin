@@ -57,6 +57,9 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_ContactMessage(X_ContactMessage instance);
     partial void UpdateX_ContactMessage(X_ContactMessage instance);
     partial void DeleteX_ContactMessage(X_ContactMessage instance);
+    partial void InsertX_Conversation(X_Conversation instance);
+    partial void UpdateX_Conversation(X_Conversation instance);
+    partial void DeleteX_Conversation(X_Conversation instance);
     partial void InsertX_Country(X_Country instance);
     partial void UpdateX_Country(X_Country instance);
     partial void DeleteX_Country(X_Country instance);
@@ -72,6 +75,9 @@ namespace WebApplicationStoreAdmin.Models
     partial void InsertX_InventoryTransaction(X_InventoryTransaction instance);
     partial void UpdateX_InventoryTransaction(X_InventoryTransaction instance);
     partial void DeleteX_InventoryTransaction(X_InventoryTransaction instance);
+    partial void InsertX_Message(X_Message instance);
+    partial void UpdateX_Message(X_Message instance);
+    partial void DeleteX_Message(X_Message instance);
     partial void InsertX_NewsletterSubscription(X_NewsletterSubscription instance);
     partial void UpdateX_NewsletterSubscription(X_NewsletterSubscription instance);
     partial void DeleteX_NewsletterSubscription(X_NewsletterSubscription instance);
@@ -296,6 +302,14 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		public System.Data.Linq.Table<X_Conversation> X_Conversations
+		{
+			get
+			{
+				return this.GetTable<X_Conversation>();
+			}
+		}
+		
 		public System.Data.Linq.Table<X_Country> X_Countries
 		{
 			get
@@ -341,6 +355,14 @@ namespace WebApplicationStoreAdmin.Models
 			get
 			{
 				return this.GetTable<X_InventoryTransaction>();
+			}
+		}
+		
+		public System.Data.Linq.Table<X_Message> X_Messages
+		{
+			get
+			{
+				return this.GetTable<X_Message>();
 			}
 		}
 		
@@ -3981,6 +4003,274 @@ namespace WebApplicationStoreAdmin.Models
 		}
 	}
 	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_Conversations")]
+	public partial class X_Conversation : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private int _ConversationId;
+		
+		private int _FK_UserId1;
+		
+		private int _FK_UserId2;
+		
+		private System.DateTime _CreatedAt;
+		
+		private System.Nullable<System.DateTime> _LastMessageAt;
+		
+		private EntitySet<X_Message> _X_Messages;
+		
+		private EntityRef<X_User> _X_User;
+		
+		private EntityRef<X_User> _X_User1;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnConversationIdChanging(int value);
+    partial void OnConversationIdChanged();
+    partial void OnFK_UserId1Changing(int value);
+    partial void OnFK_UserId1Changed();
+    partial void OnFK_UserId2Changing(int value);
+    partial void OnFK_UserId2Changed();
+    partial void OnCreatedAtChanging(System.DateTime value);
+    partial void OnCreatedAtChanged();
+    partial void OnLastMessageAtChanging(System.Nullable<System.DateTime> value);
+    partial void OnLastMessageAtChanged();
+    #endregion
+		
+		public X_Conversation()
+		{
+			this._X_Messages = new EntitySet<X_Message>(new Action<X_Message>(this.attach_X_Messages), new Action<X_Message>(this.detach_X_Messages));
+			this._X_User = default(EntityRef<X_User>);
+			this._X_User1 = default(EntityRef<X_User>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_ConversationId", AutoSync=AutoSync.OnInsert, DbType="Int NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public int ConversationId
+		{
+			get
+			{
+				return this._ConversationId;
+			}
+			set
+			{
+				if ((this._ConversationId != value))
+				{
+					this.OnConversationIdChanging(value);
+					this.SendPropertyChanging();
+					this._ConversationId = value;
+					this.SendPropertyChanged("ConversationId");
+					this.OnConversationIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_UserId1", DbType="Int NOT NULL")]
+		public int FK_UserId1
+		{
+			get
+			{
+				return this._FK_UserId1;
+			}
+			set
+			{
+				if ((this._FK_UserId1 != value))
+				{
+					if (this._X_User.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_UserId1Changing(value);
+					this.SendPropertyChanging();
+					this._FK_UserId1 = value;
+					this.SendPropertyChanged("FK_UserId1");
+					this.OnFK_UserId1Changed();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_UserId2", DbType="Int NOT NULL")]
+		public int FK_UserId2
+		{
+			get
+			{
+				return this._FK_UserId2;
+			}
+			set
+			{
+				if ((this._FK_UserId2 != value))
+				{
+					if (this._X_User1.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_UserId2Changing(value);
+					this.SendPropertyChanging();
+					this._FK_UserId2 = value;
+					this.SendPropertyChanged("FK_UserId2");
+					this.OnFK_UserId2Changed();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_CreatedAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime CreatedAt
+		{
+			get
+			{
+				return this._CreatedAt;
+			}
+			set
+			{
+				if ((this._CreatedAt != value))
+				{
+					this.OnCreatedAtChanging(value);
+					this.SendPropertyChanging();
+					this._CreatedAt = value;
+					this.SendPropertyChanged("CreatedAt");
+					this.OnCreatedAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_LastMessageAt", DbType="DateTime2")]
+		public System.Nullable<System.DateTime> LastMessageAt
+		{
+			get
+			{
+				return this._LastMessageAt;
+			}
+			set
+			{
+				if ((this._LastMessageAt != value))
+				{
+					this.OnLastMessageAtChanging(value);
+					this.SendPropertyChanging();
+					this._LastMessageAt = value;
+					this.SendPropertyChanged("LastMessageAt");
+					this.OnLastMessageAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Conversation_X_Message", Storage="_X_Messages", ThisKey="ConversationId", OtherKey="FK_ConversationId")]
+		public EntitySet<X_Message> X_Messages
+		{
+			get
+			{
+				return this._X_Messages;
+			}
+			set
+			{
+				this._X_Messages.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Conversation", Storage="_X_User", ThisKey="FK_UserId1", OtherKey="UserId", IsForeignKey=true)]
+		public X_User X_User
+		{
+			get
+			{
+				return this._X_User.Entity;
+			}
+			set
+			{
+				X_User previousValue = this._X_User.Entity;
+				if (((previousValue != value) 
+							|| (this._X_User.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_User.Entity = null;
+						previousValue.X_Conversations.Remove(this);
+					}
+					this._X_User.Entity = value;
+					if ((value != null))
+					{
+						value.X_Conversations.Add(this);
+						this._FK_UserId1 = value.UserId;
+					}
+					else
+					{
+						this._FK_UserId1 = default(int);
+					}
+					this.SendPropertyChanged("X_User");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Conversation1", Storage="_X_User1", ThisKey="FK_UserId2", OtherKey="UserId", IsForeignKey=true)]
+		public X_User X_User1
+		{
+			get
+			{
+				return this._X_User1.Entity;
+			}
+			set
+			{
+				X_User previousValue = this._X_User1.Entity;
+				if (((previousValue != value) 
+							|| (this._X_User1.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_User1.Entity = null;
+						previousValue.X_Conversations1.Remove(this);
+					}
+					this._X_User1.Entity = value;
+					if ((value != null))
+					{
+						value.X_Conversations1.Add(this);
+						this._FK_UserId2 = value.UserId;
+					}
+					else
+					{
+						this._FK_UserId2 = default(int);
+					}
+					this.SendPropertyChanged("X_User1");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+		
+		private void attach_X_Messages(X_Message entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Conversation = this;
+		}
+		
+		private void detach_X_Messages(X_Message entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_Conversation = null;
+		}
+	}
+	
 	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_Countries")]
 	public partial class X_Country : INotifyPropertyChanging, INotifyPropertyChanged
 	{
@@ -5974,6 +6264,390 @@ namespace WebApplicationStoreAdmin.Models
 						this._FK_PurchaseId = default(Nullable<int>);
 					}
 					this.SendPropertyChanged("X_Purchase");
+				}
+			}
+		}
+		
+		public event PropertyChangingEventHandler PropertyChanging;
+		
+		public event PropertyChangedEventHandler PropertyChanged;
+		
+		protected virtual void SendPropertyChanging()
+		{
+			if ((this.PropertyChanging != null))
+			{
+				this.PropertyChanging(this, emptyChangingEventArgs);
+			}
+		}
+		
+		protected virtual void SendPropertyChanged(String propertyName)
+		{
+			if ((this.PropertyChanged != null))
+			{
+				this.PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+			}
+		}
+	}
+	
+	[global::System.Data.Linq.Mapping.TableAttribute(Name="balabar1_Develop.X_Messages")]
+	public partial class X_Message : INotifyPropertyChanging, INotifyPropertyChanged
+	{
+		
+		private static PropertyChangingEventArgs emptyChangingEventArgs = new PropertyChangingEventArgs(String.Empty);
+		
+		private long _MessageId;
+		
+		private int _FK_ConversationId;
+		
+		private int _FK_SenderId;
+		
+		private string _MessageType;
+		
+		private string _Body;
+		
+		private string _AttachmentUrl;
+		
+		private string _AttachmentName;
+		
+		private System.Nullable<int> _AttachmentSize;
+		
+		private System.Nullable<int> _DurationSeconds;
+		
+		private System.DateTime _SentAt;
+		
+		private bool _IsRead;
+		
+		private EntityRef<X_Conversation> _X_Conversation;
+		
+		private EntityRef<X_User> _X_User;
+		
+    #region Extensibility Method Definitions
+    partial void OnLoaded();
+    partial void OnValidate(System.Data.Linq.ChangeAction action);
+    partial void OnCreated();
+    partial void OnMessageIdChanging(long value);
+    partial void OnMessageIdChanged();
+    partial void OnFK_ConversationIdChanging(int value);
+    partial void OnFK_ConversationIdChanged();
+    partial void OnFK_SenderIdChanging(int value);
+    partial void OnFK_SenderIdChanged();
+    partial void OnMessageTypeChanging(string value);
+    partial void OnMessageTypeChanged();
+    partial void OnBodyChanging(string value);
+    partial void OnBodyChanged();
+    partial void OnAttachmentUrlChanging(string value);
+    partial void OnAttachmentUrlChanged();
+    partial void OnAttachmentNameChanging(string value);
+    partial void OnAttachmentNameChanged();
+    partial void OnAttachmentSizeChanging(System.Nullable<int> value);
+    partial void OnAttachmentSizeChanged();
+    partial void OnDurationSecondsChanging(System.Nullable<int> value);
+    partial void OnDurationSecondsChanged();
+    partial void OnSentAtChanging(System.DateTime value);
+    partial void OnSentAtChanged();
+    partial void OnIsReadChanging(bool value);
+    partial void OnIsReadChanged();
+    #endregion
+		
+		public X_Message()
+		{
+			this._X_Conversation = default(EntityRef<X_Conversation>);
+			this._X_User = default(EntityRef<X_User>);
+			OnCreated();
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MessageId", AutoSync=AutoSync.OnInsert, DbType="BigInt NOT NULL IDENTITY", IsPrimaryKey=true, IsDbGenerated=true)]
+		public long MessageId
+		{
+			get
+			{
+				return this._MessageId;
+			}
+			set
+			{
+				if ((this._MessageId != value))
+				{
+					this.OnMessageIdChanging(value);
+					this.SendPropertyChanging();
+					this._MessageId = value;
+					this.SendPropertyChanged("MessageId");
+					this.OnMessageIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_ConversationId", DbType="Int NOT NULL")]
+		public int FK_ConversationId
+		{
+			get
+			{
+				return this._FK_ConversationId;
+			}
+			set
+			{
+				if ((this._FK_ConversationId != value))
+				{
+					if (this._X_Conversation.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_ConversationIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_ConversationId = value;
+					this.SendPropertyChanged("FK_ConversationId");
+					this.OnFK_ConversationIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_FK_SenderId", DbType="Int NOT NULL")]
+		public int FK_SenderId
+		{
+			get
+			{
+				return this._FK_SenderId;
+			}
+			set
+			{
+				if ((this._FK_SenderId != value))
+				{
+					if (this._X_User.HasLoadedOrAssignedValue)
+					{
+						throw new System.Data.Linq.ForeignKeyReferenceAlreadyHasValueException();
+					}
+					this.OnFK_SenderIdChanging(value);
+					this.SendPropertyChanging();
+					this._FK_SenderId = value;
+					this.SendPropertyChanged("FK_SenderId");
+					this.OnFK_SenderIdChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_MessageType", DbType="VarChar(20) NOT NULL", CanBeNull=false)]
+		public string MessageType
+		{
+			get
+			{
+				return this._MessageType;
+			}
+			set
+			{
+				if ((this._MessageType != value))
+				{
+					this.OnMessageTypeChanging(value);
+					this.SendPropertyChanging();
+					this._MessageType = value;
+					this.SendPropertyChanged("MessageType");
+					this.OnMessageTypeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_Body", DbType="NVarChar(MAX)")]
+		public string Body
+		{
+			get
+			{
+				return this._Body;
+			}
+			set
+			{
+				if ((this._Body != value))
+				{
+					this.OnBodyChanging(value);
+					this.SendPropertyChanging();
+					this._Body = value;
+					this.SendPropertyChanged("Body");
+					this.OnBodyChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AttachmentUrl", DbType="NVarChar(2000)")]
+		public string AttachmentUrl
+		{
+			get
+			{
+				return this._AttachmentUrl;
+			}
+			set
+			{
+				if ((this._AttachmentUrl != value))
+				{
+					this.OnAttachmentUrlChanging(value);
+					this.SendPropertyChanging();
+					this._AttachmentUrl = value;
+					this.SendPropertyChanged("AttachmentUrl");
+					this.OnAttachmentUrlChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AttachmentName", DbType="NVarChar(300)")]
+		public string AttachmentName
+		{
+			get
+			{
+				return this._AttachmentName;
+			}
+			set
+			{
+				if ((this._AttachmentName != value))
+				{
+					this.OnAttachmentNameChanging(value);
+					this.SendPropertyChanging();
+					this._AttachmentName = value;
+					this.SendPropertyChanged("AttachmentName");
+					this.OnAttachmentNameChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_AttachmentSize", DbType="Int")]
+		public System.Nullable<int> AttachmentSize
+		{
+			get
+			{
+				return this._AttachmentSize;
+			}
+			set
+			{
+				if ((this._AttachmentSize != value))
+				{
+					this.OnAttachmentSizeChanging(value);
+					this.SendPropertyChanging();
+					this._AttachmentSize = value;
+					this.SendPropertyChanged("AttachmentSize");
+					this.OnAttachmentSizeChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_DurationSeconds", DbType="Int")]
+		public System.Nullable<int> DurationSeconds
+		{
+			get
+			{
+				return this._DurationSeconds;
+			}
+			set
+			{
+				if ((this._DurationSeconds != value))
+				{
+					this.OnDurationSecondsChanging(value);
+					this.SendPropertyChanging();
+					this._DurationSeconds = value;
+					this.SendPropertyChanged("DurationSeconds");
+					this.OnDurationSecondsChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_SentAt", DbType="DateTime2 NOT NULL")]
+		public System.DateTime SentAt
+		{
+			get
+			{
+				return this._SentAt;
+			}
+			set
+			{
+				if ((this._SentAt != value))
+				{
+					this.OnSentAtChanging(value);
+					this.SendPropertyChanging();
+					this._SentAt = value;
+					this.SendPropertyChanged("SentAt");
+					this.OnSentAtChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.ColumnAttribute(Storage="_IsRead", DbType="Bit NOT NULL")]
+		public bool IsRead
+		{
+			get
+			{
+				return this._IsRead;
+			}
+			set
+			{
+				if ((this._IsRead != value))
+				{
+					this.OnIsReadChanging(value);
+					this.SendPropertyChanging();
+					this._IsRead = value;
+					this.SendPropertyChanged("IsRead");
+					this.OnIsReadChanged();
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_Conversation_X_Message", Storage="_X_Conversation", ThisKey="FK_ConversationId", OtherKey="ConversationId", IsForeignKey=true)]
+		public X_Conversation X_Conversation
+		{
+			get
+			{
+				return this._X_Conversation.Entity;
+			}
+			set
+			{
+				X_Conversation previousValue = this._X_Conversation.Entity;
+				if (((previousValue != value) 
+							|| (this._X_Conversation.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_Conversation.Entity = null;
+						previousValue.X_Messages.Remove(this);
+					}
+					this._X_Conversation.Entity = value;
+					if ((value != null))
+					{
+						value.X_Messages.Add(this);
+						this._FK_ConversationId = value.ConversationId;
+					}
+					else
+					{
+						this._FK_ConversationId = default(int);
+					}
+					this.SendPropertyChanged("X_Conversation");
+				}
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Message", Storage="_X_User", ThisKey="FK_SenderId", OtherKey="UserId", IsForeignKey=true)]
+		public X_User X_User
+		{
+			get
+			{
+				return this._X_User.Entity;
+			}
+			set
+			{
+				X_User previousValue = this._X_User.Entity;
+				if (((previousValue != value) 
+							|| (this._X_User.HasLoadedOrAssignedValue == false)))
+				{
+					this.SendPropertyChanging();
+					if ((previousValue != null))
+					{
+						this._X_User.Entity = null;
+						previousValue.X_Messages.Remove(this);
+					}
+					this._X_User.Entity = value;
+					if ((value != null))
+					{
+						value.X_Messages.Add(this);
+						this._FK_SenderId = value.UserId;
+					}
+					else
+					{
+						this._FK_SenderId = default(int);
+					}
+					this.SendPropertyChanged("X_User");
 				}
 			}
 		}
@@ -19343,7 +20017,13 @@ namespace WebApplicationStoreAdmin.Models
 		
 		private EntitySet<X_Cart> _X_Carts;
 		
+		private EntitySet<X_Conversation> _X_Conversations;
+		
+		private EntitySet<X_Conversation> _X_Conversations1;
+		
 		private EntitySet<X_DigitalFileAccess> _X_DigitalFileAccesses;
+		
+		private EntitySet<X_Message> _X_Messages;
 		
 		private EntitySet<X_Order> _X_Orders;
 		
@@ -19410,7 +20090,10 @@ namespace WebApplicationStoreAdmin.Models
 		public X_User()
 		{
 			this._X_Carts = new EntitySet<X_Cart>(new Action<X_Cart>(this.attach_X_Carts), new Action<X_Cart>(this.detach_X_Carts));
+			this._X_Conversations = new EntitySet<X_Conversation>(new Action<X_Conversation>(this.attach_X_Conversations), new Action<X_Conversation>(this.detach_X_Conversations));
+			this._X_Conversations1 = new EntitySet<X_Conversation>(new Action<X_Conversation>(this.attach_X_Conversations1), new Action<X_Conversation>(this.detach_X_Conversations1));
 			this._X_DigitalFileAccesses = new EntitySet<X_DigitalFileAccess>(new Action<X_DigitalFileAccess>(this.attach_X_DigitalFileAccesses), new Action<X_DigitalFileAccess>(this.detach_X_DigitalFileAccesses));
+			this._X_Messages = new EntitySet<X_Message>(new Action<X_Message>(this.attach_X_Messages), new Action<X_Message>(this.detach_X_Messages));
 			this._X_Orders = new EntitySet<X_Order>(new Action<X_Order>(this.attach_X_Orders), new Action<X_Order>(this.detach_X_Orders));
 			this._X_ResourceLikes = new EntitySet<X_ResourceLike>(new Action<X_ResourceLike>(this.attach_X_ResourceLikes), new Action<X_ResourceLike>(this.detach_X_ResourceLikes));
 			this._X_Resources = new EntitySet<X_Resource>(new Action<X_Resource>(this.attach_X_Resources), new Action<X_Resource>(this.detach_X_Resources));
@@ -19729,6 +20412,32 @@ namespace WebApplicationStoreAdmin.Models
 			}
 		}
 		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Conversation", Storage="_X_Conversations", ThisKey="UserId", OtherKey="FK_UserId1")]
+		public EntitySet<X_Conversation> X_Conversations
+		{
+			get
+			{
+				return this._X_Conversations;
+			}
+			set
+			{
+				this._X_Conversations.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Conversation1", Storage="_X_Conversations1", ThisKey="UserId", OtherKey="FK_UserId2")]
+		public EntitySet<X_Conversation> X_Conversations1
+		{
+			get
+			{
+				return this._X_Conversations1;
+			}
+			set
+			{
+				this._X_Conversations1.Assign(value);
+			}
+		}
+		
 		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_DigitalFileAccess", Storage="_X_DigitalFileAccesses", ThisKey="UserId", OtherKey="FK_UserId")]
 		public EntitySet<X_DigitalFileAccess> X_DigitalFileAccesses
 		{
@@ -19739,6 +20448,19 @@ namespace WebApplicationStoreAdmin.Models
 			set
 			{
 				this._X_DigitalFileAccesses.Assign(value);
+			}
+		}
+		
+		[global::System.Data.Linq.Mapping.AssociationAttribute(Name="X_User_X_Message", Storage="_X_Messages", ThisKey="UserId", OtherKey="FK_SenderId")]
+		public EntitySet<X_Message> X_Messages
+		{
+			get
+			{
+				return this._X_Messages;
+			}
+			set
+			{
+				this._X_Messages.Assign(value);
 			}
 		}
 		
@@ -19998,6 +20720,30 @@ namespace WebApplicationStoreAdmin.Models
 			entity.X_User = null;
 		}
 		
+		private void attach_X_Conversations(X_Conversation entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = this;
+		}
+		
+		private void detach_X_Conversations(X_Conversation entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = null;
+		}
+		
+		private void attach_X_Conversations1(X_Conversation entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User1 = this;
+		}
+		
+		private void detach_X_Conversations1(X_Conversation entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User1 = null;
+		}
+		
 		private void attach_X_DigitalFileAccesses(X_DigitalFileAccess entity)
 		{
 			this.SendPropertyChanging();
@@ -20005,6 +20751,18 @@ namespace WebApplicationStoreAdmin.Models
 		}
 		
 		private void detach_X_DigitalFileAccesses(X_DigitalFileAccess entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = null;
+		}
+		
+		private void attach_X_Messages(X_Message entity)
+		{
+			this.SendPropertyChanging();
+			entity.X_User = this;
+		}
+		
+		private void detach_X_Messages(X_Message entity)
 		{
 			this.SendPropertyChanging();
 			entity.X_User = null;

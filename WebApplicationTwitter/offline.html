@@ -1,0 +1,153 @@
+﻿<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>اتصال به اینترنت قطع است</title>
+    <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Tahoma, "Segoe UI", sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+      color: #333;
+    }
+
+    .container {
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 50px 40px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      animation: fadeIn 0.5s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .icon {
+      font-size: 80px;
+      line-height: 1;
+      margin-bottom: 25px;
+      display: inline-block;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #2d3748;
+      margin-bottom: 15px;
+      font-weight: bold;
+    }
+
+    p {
+      font-size: 16px;
+      color: #718096;
+      line-height: 1.8;
+      margin-bottom: 30px;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff5f5;
+      color: #c53030;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      margin-bottom: 30px;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      background: #e53e3e;
+      border-radius: 50%;
+      animation: blink 1.5s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #ffffff;
+      border: none;
+      padding: 14px 40px;
+      font-size: 16px;
+      font-family: inherit;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .hint {
+      margin-top: 25px;
+      font-size: 13px;
+      color: #a0aec0;
+    }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="icon">📡</div>
+        <h1>باید به اینترنت وصل باشید</h1>
+        <p>
+            در حال حاضر اتصال اینترنت شما قطع است و امکان بارگذاری صفحه وجود ندارد.
+            لطفاً اتصال خود را بررسی کنید و دوباره تلاش کنید.
+        </p>
+        <div class="status">
+            <span class="status-dot"></span>
+            <span>وضعیت: آفلاین</span>
+        </div>
+        <div>
+            <button onclick="location.reload()">🔄 تلاش مجدد</button>
+        </div>
+        <p class="hint">اگر از شبکه Wi-Fi استفاده می‌کنید، مطمئن شوید به شبکه متصل هستید.</p>
+    </div>
+
+    <script>
+        // وقتی اینترنت وصل شد، به‌طور خودکار صفحه را رفرش کن
+        window.addEventListener('online', () => {
+            location.reload();
+        });
+    </script>
+</body>
+</html>

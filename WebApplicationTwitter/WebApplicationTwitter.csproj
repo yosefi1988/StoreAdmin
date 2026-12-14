@@ -170,6 +170,7 @@
     <Compile Include="App_Start\IdentityConfig.cs" />
     <Compile Include="App_Start\RouteConfig.cs" />
     <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="Controllers\ChatController.cs" />
     <Compile Include="Controllers\PostsController.cs" />
     <Compile Include="Controllers\DentalServicesController.cs" />
     <Compile Include="Controllers\ProfileController.cs" />
@@ -189,6 +190,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\ChatModels.cs" />
     <Compile Include="Models\DataClassesDatabaseDataContext.designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -276,7 +278,7 @@
     <Content Include="Content\trator-1.0.0\imagesX\img-3.png" />
     <Content Include="Content\trator-1.0.0\imagesX\logo.png" />
     <Content Include="Content\trator-1.0.0\imagesX\quick-icon.png" />
-    <Content Include="favicon.ico" />
+    <Content Include="favicon.PNG" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="Scripts\change-password.js" />
@@ -326,6 +328,8 @@
     <Content Include="Scripts\respond.min.js" />
     <Content Include="Scripts\posts-scroll.js" />
     <Content Include="Scripts\_references.js" />
+    <None Include="manifest.json" />
+    <Content Include="sw.js" />
     <Content Include="Web.config" />
     <Content Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -378,6 +382,8 @@
     <Content Include="Views\Posts\Feed.cshtml" />
     <Content Include="Views\DentalServices\Index.cshtml" />
     <Content Include="Views\DentalServices\Details.cshtml" />
+    <Content Include="offline.html" />
+    <Content Include="Views\Chat\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

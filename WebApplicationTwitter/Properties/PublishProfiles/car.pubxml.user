@@ -6,7 +6,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\Documents\Desktop\tmp</_PublishTargetUrl>
-    <History>True|2026-12-05T09:21:50.4072523Z;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
+    <History>True|2026-12-08T12:37:06.6935564Z;True|2026-12-08T07:54:44.1977017+03:30;True|2026-12-08T07:53:52.8489500+03:30;True|2026-12-06T09:02:36.0069885+03:30;True|2026-12-05T12:51:50.4072523+03:30;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/Antlr3.Runtime.dll">
@@ -127,10 +127,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.dll">
-      <publishTime>12/05/2026 12:51:49</publishTime>
+      <publishTime>12/08/2026 16:07:05</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.pdb">
-      <publishTime>12/05/2026 12:51:49</publishTime>
+      <publishTime>12/08/2026 16:07:05</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -339,6 +339,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="favicon.ico">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
+    <File Include="favicon.PNG">
+      <publishTime>12/08/2026 07:48:42</publishTime>
+    </File>
     <File Include="fonts/glyphicons-halflings-regular.eot">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
@@ -356,6 +359,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     </File>
     <File Include="Models/DataClassesDatabaseDataContext.dbml">
       <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="offline.html">
+      <publishTime>12/08/2026 08:17:37</publishTime>
     </File>
     <File Include="packages.config">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -440,6 +446,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     </File>
     <File Include="Scripts/_references.js">
       <publishTime>11/23/2026 10:41:59</publishTime>
+    </File>
+    <File Include="sw.js">
+      <publishTime>12/08/2026 08:17:44</publishTime>
     </File>
     <File Include="Views/Account/ConfirmEmail.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -538,7 +547,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>12/05/2026 11:50:44</publishTime>
     </File>
     <File Include="Views/Posts/Feed.cshtml">
-      <publishTime>12/05/2026 09:48:49</publishTime>
+      <publishTime>12/06/2026 08:33:37</publishTime>
     </File>
     <File Include="Views/Products/Details.cshtml">
       <publishTime>11/23/2026 09:00:01</publishTime>
@@ -565,7 +574,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>12/05/2026 12:10:05</publishTime>
+      <publishTime>12/08/2026 08:19:26</publishTime>
     </File>
     <File Include="Views/Shared/_LoginPartial.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
