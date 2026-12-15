@@ -146,6 +146,18 @@
       <Column Name="ImageUrl2" Type="System.String" DbType="NVarChar(1000)" CanBeNull="true" />
     </Type>
   </Table>
+  <Table Name="balabar1_Develop.X_Conversations" Member="X_Conversations">
+    <Type Name="X_Conversation">
+      <Column Name="ConversationId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FK_UserId1" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FK_UserId2" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="CreatedAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="LastMessageAt" Type="System.DateTime" DbType="DateTime2" CanBeNull="true" />
+      <Association Name="X_Conversation_X_Message" Member="X_Messages" ThisKey="ConversationId" OtherKey="FK_ConversationId" Type="X_Message" />
+      <Association Name="X_User_X_Conversation" Member="X_User" ThisKey="FK_UserId1" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
+      <Association Name="X_User_X_Conversation1" Member="X_User1" ThisKey="FK_UserId2" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
+    </Type>
+  </Table>
   <Table Name="balabar1_Develop.X_Countries" Member="X_Countries">
     <Type Name="X_Country">
       <Column Name="CountryId" Type="System.Int32" DbType="Int NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
@@ -237,6 +249,23 @@
       <Association Name="X_ProductVariant_X_InventoryTransaction" Member="X_ProductVariant" ThisKey="FK_ProductVariantId" OtherKey="ProductVariantId" Type="X_ProductVariant" IsForeignKey="true" />
       <Association Name="X_PurchaseItem_X_InventoryTransaction" Member="X_PurchaseItem" ThisKey="FK_PurchaseItemId" OtherKey="PurchaseItemId" Type="X_PurchaseItem" IsForeignKey="true" />
       <Association Name="X_Purchase_X_InventoryTransaction" Member="X_Purchase" ThisKey="FK_PurchaseId" OtherKey="PurchaseId" Type="X_Purchase" IsForeignKey="true" />
+    </Type>
+  </Table>
+  <Table Name="balabar1_Develop.X_Messages" Member="X_Messages">
+    <Type Name="X_Message">
+      <Column Name="MessageId" Type="System.Int64" DbType="BigInt NOT NULL IDENTITY" IsPrimaryKey="true" IsDbGenerated="true" CanBeNull="false" />
+      <Column Name="FK_ConversationId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="FK_SenderId" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="MessageType" Type="System.String" DbType="VarChar(20) NOT NULL" CanBeNull="false" />
+      <Column Name="Body" Type="System.String" DbType="NVarChar(MAX)" CanBeNull="true" />
+      <Column Name="AttachmentUrl" Type="System.String" DbType="NVarChar(2000)" CanBeNull="true" />
+      <Column Name="AttachmentName" Type="System.String" DbType="NVarChar(300)" CanBeNull="true" />
+      <Column Name="AttachmentSize" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="DurationSeconds" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="SentAt" Type="System.DateTime" DbType="DateTime2 NOT NULL" CanBeNull="false" />
+      <Column Name="IsRead" Type="System.Boolean" DbType="Bit NOT NULL" CanBeNull="false" />
+      <Association Name="X_Conversation_X_Message" Member="X_Conversation" ThisKey="FK_ConversationId" OtherKey="ConversationId" Type="X_Conversation" IsForeignKey="true" />
+      <Association Name="X_User_X_Message" Member="X_User" ThisKey="FK_SenderId" OtherKey="UserId" Type="X_User" IsForeignKey="true" />
     </Type>
   </Table>
   <Table Name="balabar1_Develop.X_NewsletterSubscriptions" Member="X_NewsletterSubscriptions">
@@ -837,7 +866,10 @@
       <Column Name="FK_ActiveRoleId" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Column Name="FK_ActiveStoreSettingId" Type="System.Int32" DbType="Int" CanBeNull="true" />
       <Association Name="X_User_X_Cart" Member="X_Carts" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Cart" />
+      <Association Name="X_User_X_Conversation" Member="X_Conversations" ThisKey="UserId" OtherKey="FK_UserId1" Type="X_Conversation" />
+      <Association Name="X_User_X_Conversation1" Member="X_Conversations1" ThisKey="UserId" OtherKey="FK_UserId2" Type="X_Conversation" />
       <Association Name="X_User_X_DigitalFileAccess" Member="X_DigitalFileAccesses" ThisKey="UserId" OtherKey="FK_UserId" Type="X_DigitalFileAccess" />
+      <Association Name="X_User_X_Message" Member="X_Messages" ThisKey="UserId" OtherKey="FK_SenderId" Type="X_Message" />
       <Association Name="X_User_X_Order" Member="X_Orders" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Order" />
       <Association Name="X_User_X_ResourceLike" Member="X_ResourceLikes" ThisKey="UserId" OtherKey="FK_UserId" Type="X_ResourceLike" />
       <Association Name="X_User_X_Resource" Member="X_Resources" ThisKey="UserId" OtherKey="FK_UserId" Type="X_Resource" />
