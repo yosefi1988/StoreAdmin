@@ -6,10 +6,10 @@
 }
 
 <style>
-    /* ===== استایل اختصاصی صفحه تماس ===== */
+    /* ===== استایل اختصاصی صفحه تماس (متصل به تم) ===== */
     .contact_section {
         padding: 60px 0;
-        background-color: #f9f9f9;
+        background-color: var(--bg-body);
         min-height: calc(100vh - 200px);
     }
 
@@ -17,75 +17,77 @@
         text-align: center;
         font-size: 32px;
         font-weight: bold;
-        color: #333;
+        color: var(--text-primary);
         margin-bottom: 40px;
     }
 
     /* باکس اصلی فرم */
     .contact_form_box {
-        background: #ffffff;
-        border-radius: 15px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
         padding: 40px;
         max-width: 600px;
         margin: 0 auto;
-        border-top: 5px solid #fe5b29; /* خط نارنجی بالای فرم */
+        border-top: 5px solid var(--color-primary);
     }
 
     .mail_text {
         width: 100%;
         padding: 15px 20px;
         margin-bottom: 20px;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        font-family: 'Vazirmatn', sans-serif;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        font-family: var(--font-family);
         font-size: 14px;
         transition: all 0.3s ease;
-        background-color: #fdfdfd;
+        background-color: var(--bg-soft);
+        color: var(--text-primary);
     }
 
-    .mail_text:focus, .massage-bt:focus {
-        border-color: #fe5b29;
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(254, 91, 41, 0.1);
-        background-color: #fff;
-    }
+        .mail_text:focus, .massage-bt:focus {
+            border-color: var(--color-primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(46, 139, 61, 0.15);
+            background-color: var(--bg-card);
+        }
 
     .massage-bt {
         width: 100%;
         padding: 15px 20px;
         margin-bottom: 25px;
-        border: 1px solid #e0e0e0;
-        border-radius: 8px;
-        font-family: 'Vazirmatn', sans-serif;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-md);
+        font-family: var(--font-family);
         font-size: 14px;
         resize: vertical;
         transition: all 0.3s ease;
-        background-color: #fdfdfd;
+        background-color: var(--bg-soft);
+        color: var(--text-primary);
     }
 
     .send_bt {
         text-align: center;
     }
 
-    .send_bt a {
-        display: inline-block;
-        width: 100%;
-        padding: 15px;
-        background-color: #fe5b29;
-        color: #fff;
-        font-size: 16px;
-        font-weight: bold;
-        border-radius: 8px;
-        text-decoration: none;
-        transition: all 0.3s ease;
-    }
+        .send_bt a {
+            display: inline-block;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-primary);
+            color: var(--text-on-primary);
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
 
-    .send_bt a:hover {
-        background-color: #e04a1d;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(254, 91, 41, 0.3);
-    }
+            .send_bt a:hover {
+                background-color: var(--color-primary-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 5px 15px rgba(46, 139, 61, 0.3);
+            }
 </style>
 
 <!-- contact section start -->
@@ -96,7 +98,7 @@
                 <h1 class="contact_taital">ارتباط مستقیم با @Model.Settings.StoreNameFa</h1>
             </div>
         </div>
-        
+
         <div class="row">
             <div class="col-md-12">
                 <div class="contact_form_box">
@@ -105,20 +107,20 @@
                         <input type="email" class="mail_text" placeholder="آدرس ایمیل" name="Email">
                         <input type="text" class="mail_text" placeholder="شماره موبایل" name="PhoneNumber">
                         <textarea class="massage-bt" placeholder="پیام یا درخواست" rows="5" name="Massage"></textarea>
-                        
+
                         <div class="send_bt">
                             <a href="javascript:void(0)" onclick="submitContact()">
                                 ارسال به @Model.Settings.StoreNameFa <i class="fa fa-paper-plane"></i>
                             </a>
                         </div>
-                    </form> 
+                    </form>
                 </div>
 
                 <script>
                     function submitContact() {
                         var f = document.getElementById('contactForm');
                         var data = new FormData(f);
-                        
+
                         // اعتبارسنجی ساده سمت کلاینت
                         if(!data.get('Name') || !data.get('Massage')) {
                             alert('لطفا نام و متن پیام را وارد کنید.');
@@ -139,7 +141,7 @@
                         });
                     }
                 </script>
-                 
+
             </div>
         </div>
     </div>

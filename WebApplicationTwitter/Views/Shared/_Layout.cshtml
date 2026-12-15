@@ -50,7 +50,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- site metas -->
-    <title>Service Development</title>
+    <title>TimeLine</title>
     <meta name="keywords" content="">
     <meta name="description" content="">
     <meta name="author" content="">
@@ -76,7 +76,7 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
     <!-- ========== تم سایت (برای تعویض تم فقط این خط را عوض کنید) ========== -->
-    <link href="~/Content/themes/theme-default.css" rel="stylesheet" id="themeStylesheet" />
+    <link href="~/Content/themes/theme-green.css" rel="stylesheet" id="themeStylesheet" />
 
     <!-- ========== استایل مشترک صفحات (داشبورد، لاگین، پروفایل و...) ========== -->
     <link href="~/Content/auth-dashboard.css" rel="stylesheet" />
@@ -206,11 +206,18 @@
         <div class="container">
             <div class="row">
                 <div class="col-sm-12">
+                    @*<p class="copyright_text">
+            © @DateTime.Now.Year - تمامی حقوق برای @(string.IsNullOrEmpty(settings.StoreNameFa) ? "سازمان یا صنف" : settings.StoreNameFa) محفوظ است.
+            <br />
+            طراحی و تولید توسط <a href="tel:+989999816652">یوسفی</a>
+        </p>*@
+
                     <p class="copyright_text">
-                        © @DateTime.Now.Year - تمامی حقوق برای @(string.IsNullOrEmpty(settings.StoreNameFa) ? "سازمان یا صنف" : settings.StoreNameFa) محفوظ است.
+                        © 2026 - تمامی حقوق برای سازمان یا صنف محفوظ است.
                         <br />
-                        طراحی و تولید توسط <a href="tel:+989999816652">یوسفی</a>
+                        طراحی و تولید توسط <a href="tel:+989999999999">برنامه نویس</a>
                     </p>
+
                 </div>
             </div>
         </div>

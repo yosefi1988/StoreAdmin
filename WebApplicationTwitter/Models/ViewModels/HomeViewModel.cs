@@ -19,6 +19,8 @@ namespace WebApplicationTwitter.Models
         public List<CarItemVM> LatestCars { get; set; }
         public List<List<X_ContactMessage>> CommentsGrouped { get; set; }
 
+        public List<StoreSettingVM> Partners { get; set; }
+
     }
 
     public class StoreSettingVM
@@ -38,6 +40,7 @@ namespace WebApplicationTwitter.Models
         public string TwitterUrl { get; set; }
         public string InstagramUrl { get; set; }
         public string LinkedInUrl { get; set; }
+        public int StoreSettingId { get; internal set; }
     }
 
     public class CarItemVM

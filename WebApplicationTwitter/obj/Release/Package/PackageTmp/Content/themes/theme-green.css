@@ -1,0 +1,246 @@
+﻿/* ============================================================
+   theme-green.css — تم سبز شبدری
+   هماهنگ با رنگ برگ شبدر (#2e8b3d)
+   ============================================================ */
+
+:root {
+    /* ---- رنگ‌های پایه ---- */
+    --color-primary: #2e8b3d;
+    --color-primary-hover: #236e2f;
+    --color-danger: #dc3545;
+    --color-success: #198754;
+    --color-like: #e0245e;
+    --color-info: #17a2b8;
+    --color-warning: #ffc107;
+    /* ---- پس‌زمینه‌ها ---- */
+    --bg-body: #f4f8f4;
+    --bg-card: #ffffff;
+    --bg-soft: #f2f8f2;
+    --bg-hover: #eef6ee;
+    --bg-avatar: #e6f2e6;
+    --bg-like: #fdeef4;
+    /* ---- متن‌ها ---- */
+    --text-primary: #1f2a1f;
+    --text-secondary: #5a6b5a;
+    --text-muted: #8a9a8a;
+    --text-on-primary: #ffffff;
+    /* ---- حاشیه‌ها ---- */
+    --border-color: #d9e6d9;
+    --border-light: #eaf2ea;
+    /* ---- سایه‌ها ---- */
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, .04);
+    --shadow-md: 0 3px 12px rgba(0, 0, 0, .08);
+    --shadow-lg: 0 8px 24px rgba(0, 0, 0, .12);
+    /* ---- گردی گوشه‌ها ---- */
+    --radius-sm: 6px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    /* ---- فونت ---- */
+    --font-family: 'Vazirmatn', Tahoma, sans-serif;
+    /* ---- هدر و فوتر ---- */
+    --header-bg: #ffffff;
+    --header-text: #2e8b3d;
+    --footer-bg: #1a2a1a;
+    --footer-text: #ffffff;
+}
+
+/* ============================================================
+   اعمال فونت و پس‌زمینه کلی
+   ============================================================ */
+html, body {
+    font-family: var(--font-family) !important;
+    background-color: var(--bg-body);
+    color: var(--text-primary);
+}
+
+h1, h2, h3, h4, h5, h6, p, a, span, div,
+input, button, select, textarea, table {
+    font-family: var(--font-family) !important;
+}
+
+/* ============================================================
+   RTL Overrides
+   ============================================================ */
+body {
+    direction: rtl;
+    text-align: right;
+}
+
+.navbar-nav {
+    padding-right: 0;
+}
+
+    .navbar-nav.ml-auto {
+        margin-left: 0 !important;
+        margin-right: auto !important;
+    }
+
+.dropdown-menu-right {
+    right: auto;
+    left: 0;
+}
+
+.dropdown-menu {
+    text-align: right;
+}
+
+.navbar-brand {
+    margin-right: 0;
+    margin-left: 1rem;
+}
+
+.navbar-toggler {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+.call_taital {
+    direction: rtl;
+}
+
+.call_text .padding_left_15 {
+    padding-left: 0;
+    padding-right: 15px;
+}
+
+.footer_section {
+    direction: rtl;
+    text-align: right;
+}
+
+.location_text .padding_left_15 {
+    padding-left: 0;
+    padding-right: 15px;
+}
+
+.social_icon ul {
+    padding-right: 0;
+}
+
+.feed-wrapper {
+    direction: rtl;
+}
+
+.post-avatar {
+    margin-left: 0;
+    margin-right: 10px;
+}
+
+.post-time {
+    margin-right: 0;
+    margin-left: 5px;
+}
+
+.comment-time {
+    margin-right: 0;
+    margin-left: 6px;
+}
+
+.modal-header .close {
+    margin: -1rem auto -1rem -1rem;
+    padding: 1rem 1rem;
+}
+
+.form-control {
+    text-align: right;
+}
+
+.spinner-border {
+    margin-left: 0;
+}
+
+/* ============================================================
+   دکمه‌های Bootstrap
+   ============================================================ */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--text-on-primary);
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active {
+        background-color: var(--color-primary-hover);
+        border-color: var(--color-primary-hover);
+        color: var(--text-on-primary);
+    }
+
+.btn-outline-primary {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--color-primary);
+        color: var(--text-on-primary);
+    }
+
+/* لینک‌ها */
+a {
+    color: var(--color-primary);
+}
+
+    a:hover {
+        color: var(--color-primary-hover);
+    }
+
+/* ============================================================
+   اصلاحات ظاهری قالب اصلی (Home)
+   ============================================================ */
+.about_taital span {
+    color: var(--color-primary);
+}
+
+.read_bt a,
+.read_bt button {
+    background-color: var(--color-primary);
+    color: var(--text-on-primary);
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 10px 20px;
+    transition: background-color .15s;
+}
+
+    .read_bt a:hover,
+    .read_bt button:hover {
+        background-color: var(--color-primary-hover);
+        color: var(--text-on-primary);
+    }
+
+.select_box_main .form-control {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+}
+
+    .select_box_main .form-control:focus {
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(46, 139, 61, 0.15);
+        outline: none;
+    }
+
+/* ============================================================
+   منوی فعال (مشکی → سبز شبدری)
+   ============================================================ */
+.header_section .navbar-nav .nav-item.active > .nav-link,
+.header_section .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-item.active > .nav-link {
+    color: #2e8b3d !important;
+    font-weight: 600;
+}
+
+.header_section .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link:focus {
+    color: #2e8b3d !important;
+}
+
+/* رنگ هدر و فوتر طبق متغیرها */
+.header_section {
+    background-color: var(--footer-bg);
+}
+
+.copyright_section {
+    background-color: var(--footer-bg);
+}
