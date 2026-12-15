@@ -55,7 +55,7 @@ namespace WebApplicationTwitter.Controllers
                          {
                              StoreSettingId = s.StoreSettingId,
                              StoreNameFa = s.StoreNameFa,
-                             StoreNameEn = s.StoreNameEn,
+                             StoreNameEn = s.Code,
                              LogoUrl = s.LogoUrl
                          })
                          .ToList()                                  // ← اول به حافظه

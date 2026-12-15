@@ -6,7 +6,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\Documents\Desktop\tmp</_PublishTargetUrl>
-    <History>True|2026-12-15T06:27:03.8828139Z;True|2026-12-15T09:56:54.8988842+03:30;True|2026-12-15T08:22:17.2122683+03:30;True|2026-12-15T08:21:34.9173426+03:30;True|2026-12-14T15:45:32.9693833+03:30;True|2026-12-08T16:07:06.6935564+03:30;True|2026-12-08T07:54:44.1977017+03:30;True|2026-12-08T07:53:52.8489500+03:30;True|2026-12-06T09:02:36.0069885+03:30;True|2026-12-05T12:51:50.4072523+03:30;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
+    <History>True|2026-12-15T10:13:36.1272584Z;True|2026-12-15T13:43:13.6858550+03:30;True|2026-12-15T09:57:03.8828139+03:30;True|2026-12-15T09:56:54.8988842+03:30;True|2026-12-15T08:22:17.2122683+03:30;True|2026-12-15T08:21:34.9173426+03:30;True|2026-12-14T15:45:32.9693833+03:30;True|2026-12-08T16:07:06.6935564+03:30;True|2026-12-08T07:54:44.1977017+03:30;True|2026-12-08T07:53:52.8489500+03:30;True|2026-12-06T09:02:36.0069885+03:30;True|2026-12-05T12:51:50.4072523+03:30;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/Antlr3.Runtime.dll">
@@ -127,16 +127,19 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.dll">
-      <publishTime>12/15/2026 09:56:53</publishTime>
+      <publishTime>12/15/2026 13:43:13</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.pdb">
-      <publishTime>12/15/2026 09:56:53</publishTime>
+      <publishTime>12/15/2026 13:43:13</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Content/auth-dashboard.css">
       <publishTime>12/05/2026 09:53:30</publishTime>
+    </File>
+    <File Include="Content/images/f8246280-2991-46f3-b4ba-fecfa3fa9b1d.png">
+      <publishTime>12/15/2026 12:52:59</publishTime>
     </File>
     <File Include="Content/images/logo.png">
       <publishTime>12/15/2026 09:02:18</publishTime>
@@ -233,6 +236,54 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     </File>
     <File Include="Content/trator-1.0.0/css/style.css">
       <publishTime>12/15/2026 09:17:14</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/12.jpg">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/about-img.png">
+      <publishTime>12/15/2026 09:57:30</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/about-img0.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/banner-bg.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/banner-bg0.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/banner-img.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/client-img1.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/client-img2.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/icon-1.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/icon-2.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/icon-3.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/img-1.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/img-2.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/img-3.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/logo.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
+    </File>
+    <File Include="Content/trator-1.0.0/images/quick-icon.png">
+      <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Content/trator-1.0.0/imagesX/12.jpg">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -415,7 +466,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Scripts/login.js">
-      <publishTime>11/29/2026 12:01:50</publishTime>
+      <publishTime>12/15/2026 13:12:57</publishTime>
     </File>
     <File Include="Scripts/modernizr-2.6.2.js">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -493,7 +544,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 15:54:10</publishTime>
     </File>
     <File Include="Views/Chat/Index.cshtml">
-      <publishTime>12/15/2026 09:14:20</publishTime>
+      <publishTime>12/15/2026 11:49:55</publishTime>
     </File>
     <File Include="Views/Dashboard/Index.cshtml">
       <publishTime>12/15/2026 08:04:14</publishTime>
@@ -514,7 +565,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 15:54:10</publishTime>
     </File>
     <File Include="Views/Home/About.cshtml">
-      <publishTime>12/15/2026 09:38:16</publishTime>
+      <publishTime>12/15/2026 13:07:02</publishTime>
     </File>
     <File Include="Views/Home/Client.cshtml">
       <publishTime>11/22/2026 13:44:18</publishTime>
@@ -538,7 +589,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 13:44:18</publishTime>
     </File>
     <File Include="Views/Login/Index.cshtml">
-      <publishTime>11/22/2026 15:54:10</publishTime>
+      <publishTime>12/15/2026 13:20:58</publishTime>
     </File>
     <File Include="Views/Manage/AddPhoneNumber.cshtml">
       <publishTime>11/22/2026 13:44:18</publishTime>
@@ -589,7 +640,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>12/15/2026 09:50:34</publishTime>
+      <publishTime>12/15/2026 11:53:05</publishTime>
     </File>
     <File Include="Views/Shared/_LoginPartial.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>

@@ -160,14 +160,15 @@
             <div class="partners_grid">
                 @foreach (var p in Model.Partners)
                 {
-                    <div class="partner-item">
+                    var code = string.IsNullOrEmpty(p.StoreNameEn) ? "" : p.StoreNameEn.Trim();
+                    <a class="partner-item" href="@Url.Action("Index", "Login", new { storeCode = code })" style="text-decoration:none;">
                         <img class="partner-logo" src="@p.LogoUrl" alt="@p.StoreNameFa" />
                         <span>@p.StoreNameFa</span>
                         @if (!string.IsNullOrEmpty(p.StoreNameEn))
                         {
                             <small>@p.StoreNameEn</small>
                         }
-                    </div>
+                    </a>
                 }
             </div>
         </div>

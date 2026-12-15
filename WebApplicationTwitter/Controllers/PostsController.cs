@@ -1215,7 +1215,7 @@ namespace WebApplicationTwitter.Controllers
                                 && us.LeftAt == null);
 
                     if (!isMember)
-                        return Json(new { success = false, message = "شما عضو این سازمان یا صنف نیستید." });
+                        return Json(new { success = false, message = "شما عضو این صنف یا سازمان نیستید." });
 
                     var user = db.X_Users.FirstOrDefault(u => u.UserId == userId.Value);
                     if (user == null)

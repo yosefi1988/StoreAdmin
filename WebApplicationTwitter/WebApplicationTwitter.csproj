@@ -224,6 +224,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\auth-dashboard.css" />
+    <Content Include="Content\images\f8246280-2991-46f3-b4ba-fecfa3fa9b1d.png" />
     <Content Include="Content\Site.css" />
     <Content Include="Content\themes\theme-dark.css" />
     <Content Include="Content\themes\theme-green.css" />

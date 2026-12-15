@@ -217,6 +217,16 @@
             this.value = (this.value || '').trim();
         });
 
+
+            // پرکردن خودکار کد سازمان از QueryString
+            if (window.PrefillStoreCode) {
+                $storeCode.val(window.PrefillStoreCode);
+                if (!$password.val()) $password.focus();
+            }
+
+
+
+
         // فوکوس اولیه
         if (!$mobile.val()) {
             $mobile.focus();
@@ -228,3 +238,4 @@
     });
 
 })(jQuery);
+

@@ -507,3 +507,14 @@
         document.getElementById('msgBody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendText(); } });
     </script>
 }
+
+
+@section Styles {
+    <style>
+        @@media (max-width: 768px) {
+            .copyright_section {
+                display: none !important;
+            }
+        }
+    </style>
+}

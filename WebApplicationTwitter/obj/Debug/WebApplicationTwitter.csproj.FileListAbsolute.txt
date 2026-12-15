@@ -1,0 +1,2 @@
+C:\Users\S.yousefi\Source\Repos\StoreAdmin\WebApplicationTwitter\bin\roslyn\System.Collections.Immutable.dll
+C:\Users\S.yousefi\Source\Repos\StoreAdmin\WebApplicationTwitter\bin\roslyn\System.Reflection.Metadata.dll
