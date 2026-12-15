@@ -113,7 +113,8 @@
                 success: function (res) {
                     if (res && res.success) {
                         try { localStorage.removeItem('auth_token'); } catch (e) { }
-                        window.location.href = '@Url.Action("Index", "Home")';
+                        //window.location.href = '@Url.Action("Index", "Home")';
+                        window.location.href = '@Url.Content("~/")';
                     } else {
                         alert((res && res.message) || 'خطا در خروج از حساب.');
                     }

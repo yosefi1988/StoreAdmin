@@ -224,8 +224,10 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Content\auth-dashboard.css" />
+    <Content Include="Content\images\f8246280-2991-46f3-b4ba-fecfa3fa9b1d.png" />
     <Content Include="Content\Site.css" />
     <Content Include="Content\themes\theme-dark.css" />
+    <Content Include="Content\themes\theme-green.css" />
     <Content Include="Content\themes\theme-default.css" />
     <Content Include="Content\trator-1.0.0\css\animate.min.css" />
     <Content Include="Content\trator-1.0.0\css\bootstrap-grid.css" />
@@ -262,22 +264,22 @@
     <Content Include="Content\trator-1.0.0\js\slider-setting.js" />
     <Content Include="Content\wizard.css" />
     <Content Include="Content\images\logo.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\12.jpg" />
-    <Content Include="Content\trator-1.0.0\imagesX\about-img.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\about-img0.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\banner-bg0.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\banner-img.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\client-img1.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\client-img2.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\banner-bg.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\icon-1.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\icon-2.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\icon-3.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\img-1.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\img-2.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\img-3.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\logo.png" />
-    <Content Include="Content\trator-1.0.0\imagesX\quick-icon.png" />
+    <Content Include="Content\trator-1.0.0\images\12.jpg" />
+    <Content Include="Content\trator-1.0.0\images\about-img.png" />
+    <Content Include="Content\trator-1.0.0\images\about-img0.png" />
+    <Content Include="Content\trator-1.0.0\images\banner-bg0.png" />
+    <Content Include="Content\trator-1.0.0\images\banner-img.png" />
+    <Content Include="Content\trator-1.0.0\images\client-img1.png" />
+    <Content Include="Content\trator-1.0.0\images\client-img2.png" />
+    <Content Include="Content\trator-1.0.0\images\banner-bg.png" />
+    <Content Include="Content\trator-1.0.0\images\icon-1.png" />
+    <Content Include="Content\trator-1.0.0\images\icon-2.png" />
+    <Content Include="Content\trator-1.0.0\images\icon-3.png" />
+    <Content Include="Content\trator-1.0.0\images\img-1.png" />
+    <Content Include="Content\trator-1.0.0\images\img-2.png" />
+    <Content Include="Content\trator-1.0.0\images\img-3.png" />
+    <Content Include="Content\trator-1.0.0\images\logo.png" />
+    <Content Include="Content\trator-1.0.0\images\quick-icon.png" />
     <Content Include="favicon.PNG" />
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
@@ -343,19 +345,19 @@
     <Content Include="Views\Shared\_Layout.cshtml" />
     <Content Include="Views\Home\About.cshtml" />
     <Content Include="Views\Home\Contact.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Account\_ExternalLoginsListPartial.cshtml" />
-    <Content Include="Views\Account\ConfirmEmail.cshtml" />
-    <Content Include="Views\Account\ExternalLoginConfirmation.cshtml" />
-    <Content Include="Views\Account\ExternalLoginFailure.cshtml" />
-    <Content Include="Views\Account\ForgotPassword.cshtml" />
-    <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
-    <Content Include="Views\Account\Login.cshtml" />
-    <Content Include="Views\Account\Register.cshtml" />
-    <Content Include="Views\Account\ResetPassword.cshtml" />
-    <Content Include="Views\Account\ResetPasswordConfirmation.cshtml" />
-    <Content Include="Views\Account\SendCode.cshtml" />
-    <Content Include="Views\Account\VerifyCode.cshtml" />
+    <Content Include="Views\Home\XIndex.cshtml" />
+    <Content Include="Views\XAccount\_ExternalLoginsListPartial.cshtml" />
+    <Content Include="Views\XAccount\ConfirmEmail.cshtml" />
+    <Content Include="Views\XAccount\ExternalLoginConfirmation.cshtml" />
+    <Content Include="Views\XAccount\ExternalLoginFailure.cshtml" />
+    <Content Include="Views\XAccount\ForgotPassword.cshtml" />
+    <Content Include="Views\XAccount\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\XAccount\Login.cshtml" />
+    <Content Include="Views\XAccount\Register.cshtml" />
+    <Content Include="Views\XAccount\ResetPassword.cshtml" />
+    <Content Include="Views\XAccount\ResetPasswordConfirmation.cshtml" />
+    <Content Include="Views\XAccount\SendCode.cshtml" />
+    <Content Include="Views\XAccount\VerifyCode.cshtml" />
     <Content Include="Views\Manage\AddPhoneNumber.cshtml" />
     <Content Include="Views\Manage\ChangePassword.cshtml" />
     <Content Include="Views\Manage\Index.cshtml" />
@@ -364,12 +366,12 @@
     <Content Include="Views\Manage\VerifyPhoneNumber.cshtml" />
     <Content Include="Views\Shared\Lockout.cshtml" />
     <Content Include="Views\Shared\_LoginPartial.cshtml" />
-    <Content Include="Views\ProductWizard\Create.cshtml" />
+    <Content Include="Views\XProductWizard\Create.cshtml" />
     <Content Include="Views\Products\Index.cshtml" />
     <Content Include="Views\Products\Scroll.cshtml" />
     <Content Include="Views\Products\Details.cshtml" />
-    <Content Include="Views\Home\Client.cshtml" />
-    <Content Include="Views\Home\Services.cshtml" />
+    <Content Include="Views\Home\XClient.cshtml" />
+    <Content Include="Views\Home\XServices.cshtml" />
     <Content Include="Views\RegisterWizard\Index.cshtml" />
     <Content Include="Views\Login\Index.cshtml" />
     <Content Include="Views\Dashboard\Index.cshtml" />
@@ -380,15 +382,14 @@
     <Content Include="Views\Profile\Index.cshtml" />
     <Content Include="Views\Posts\Detail.cshtml" />
     <Content Include="Views\Posts\Feed.cshtml" />
-    <Content Include="Views\DentalServices\Index.cshtml" />
-    <Content Include="Views\DentalServices\Details.cshtml" />
+    <Content Include="Views\XDentalServices\Index.cshtml" />
+    <Content Include="Views\XDentalServices\Details.cshtml" />
     <Content Include="offline.html" />
     <Content Include="Views\Chat\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
     <Folder Include="Views\Base\" />
-    <Folder Include="Views\NewFolder1\" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="fonts\glyphicons-halflings-regular.woff" />

@@ -109,7 +109,7 @@ namespace WebApplicationTwitter.Controllers
                         && us.IsActive);
 
                     if (membership == null)
-                        return Json(new { success = false, message = "شما عضو این سازمان یا صنف نیستید." });
+                        return Json(new { success = false, message = "شما عضو این صنف یا سازمان نیستید." });
 
                     // ===== 4) صدور توکن =====
                     var lifetime = model.RememberMe
@@ -181,7 +181,7 @@ namespace WebApplicationTwitter.Controllers
                                             && us.IsActive);
 
                     if (membership == null)
-                        return Json(new { success = false, message = "شما عضو این سازمان یا صنف نیستید." });
+                        return Json(new { success = false, message = "شما عضو این صنف یا سازمان نیستید." });
 
                     var store = db.X_StoreSettings
                         .FirstOrDefault(s => s.StoreSettingId == storeSettingId && s.IsActive);

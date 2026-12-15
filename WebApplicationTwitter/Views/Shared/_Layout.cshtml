@@ -50,7 +50,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- site metas -->
-    <title>Service Development</title>
+    <title>Timeline</title>
     <meta name="keywords" content="">
     <meta name="description" content="">
     <meta name="author" content="">
@@ -76,7 +76,7 @@
     <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
 
     <!-- ========== تم سایت (برای تعویض تم فقط این خط را عوض کنید) ========== -->
-    <link href="~/Content/themes/theme-default.css" rel="stylesheet" id="themeStylesheet" />
+    <link href="~/Content/themes/theme-green.css" rel="stylesheet" id="themeStylesheet" />
 
     <!-- ========== استایل مشترک صفحات (داشبورد، لاگین، پروفایل و...) ========== -->
     <link href="~/Content/auth-dashboard.css" rel="stylesheet" />
@@ -118,65 +118,89 @@
                 </button>
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav ml-auto">
-                        @if (isLoggedIn)
-                        {
-                            <li class="nav-item dropdown">
-                                <a class="nav-link dropdown-toggle" href="#" id="userDropdown"
-                                   role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                                    <i class="fa fa-user-circle"></i>
-                                    @displayName
-                                </a>
-                                <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
-                                    <a class="dropdown-item" href="@Url.Action("Index", "Dashboard")">
-                                        <i class="fa fa-dashboard"></i> پنل کاربری
-                                    </a>
-                                    <a class="dropdown-item" href="@Url.Action("Index", "Chat")">
-                                        <i class="fa fa-comments"></i> چت
-                                    </a>
-                                    @*<a class="dropdown-item" href="@Url.Action("MyOrders", "Order")">
-            <i class="fa fa-shopping-bag"></i> سفارشات من
-        </a>*@
-                                    <a class="dropdown-item" href="@Url.Action("Index", "Profile")">
-                                        <i class="fa fa-user"></i> پروفایل
+                        @{
+                            int unreadChats = 0;
+
+                            if (isLoggedIn)
+                            {
+                                var chatController = new WebApplicationTwitter.Controllers.ChatController();
+                                unreadChats = chatController.GetTotalUnreadCount(currentUser.UserId);
+                            }
+                        }
+                            @if (isLoggedIn)
+                            {
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown"
+                                       role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <i class="fa fa-user-circle"></i>
+                                        @displayName
+                                        @if (unreadChats > 0)
+                                        {
+                                            <span class="badge badge-danger" style="background:#fe5b29;color:#fff;border-radius:10px;padding:2px 7px;font-size:11px;margin-right:5px;">
+                                                @unreadChats
+                                            </span>
+                                        }
                                     </a>
 
-                                    <div class="dropdown-divider"></div>
-                                    <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="logoutUser()">
-                                        <i class="fa fa-sign-out"></i> خروج
+
+                                    <div class="dropdown-menu dropdown-menu-right" aria-labelledby="userDropdown">
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Dashboard")">
+                                            <i class="fa fa-dashboard"></i> پنل کاربری
+                                        </a> 
+
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Chat")">
+                                            <i class="fa fa-comments"></i> چت
+                                            @if (unreadChats > 0)
+                                            {
+                                                <span class="badge badge-danger" style="background:#fe5b29;color:#fff;border-radius:10px;padding:2px 7px;font-size:11px;margin-right:5px;">
+                                                    @unreadChats
+                                                </span>
+                                            }
+                                        </a>
+                                        @*<a class="dropdown-item" href="@Url.Action("MyOrders", "Order")">
+                            <i class="fa fa-shopping-bag"></i> سفارشات من
+                        </a>*@
+                                        <a class="dropdown-item" href="@Url.Action("Index", "Profile")">
+                                            <i class="fa fa-user"></i> پروفایل
+                                        </a>
+
+                                        <div class="dropdown-divider"></div>
+                                        <a class="dropdown-item text-danger" href="javascript:void(0)" onclick="logoutUser()">
+                                            <i class="fa fa-sign-out"></i> خروج
+                                        </a>
+                                    </div>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link" href="@Url.Action("Index", "Login")">
+                                        <i class="fa fa-sign-in"></i> ورود
                                     </a>
-                                </div>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="@Url.Action("Index", "RegisterWizard")">
+                                        <i class="fa fa-user-plus"></i> ثبت‌نام
+                                    </a>
+                                </li>
+                            }
+                            @{
+                                string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                                string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+                            }
+                            <li class="nav-item @(currentController == "Home" && currentAction == "Index" ? "active" : "")">
+                                <a class="nav-link" href="@Url.Action("Feed", "Posts")">صفحه اصلی</a>
                             </li>
-                        }
-                        else
-                        {
-                            <li class="nav-item">
-                                <a class="nav-link" href="@Url.Action("Index", "Login")">
-                                    <i class="fa fa-sign-in"></i> ورود
-                                </a>
+                            <li class="nav-item @(currentController == "Home" && currentAction == "About" ? "active" : "")">
+                                <a class="nav-link" href="@Url.Action("About", "Home")">درباره ما</a>
                             </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="@Url.Action("Index", "RegisterWizard")">
-                                    <i class="fa fa-user-plus"></i> ثبت‌نام
-                                </a>
+                            @*<li class="nav-item @(currentController == "Products" ? "active" : "")">
+                <a class="nav-link" href="@Url.Action("Scroll", "Products")">لیست خودروها</a>
+            </li>*@
+                            <li class="nav-item @(currentController == "Home" && currentAction == "Contact" ? "active" : "")">
+                                <a class="nav-link" href="@Url.Action("Contact", "Home")">تماس با ما</a>
                             </li>
-                        }
-                        @{
-                            string currentController = ViewContext.RouteData.Values["controller"]?.ToString();
-                            string currentAction = ViewContext.RouteData.Values["action"]?.ToString();
-                        }
-                        <li class="nav-item @(currentController == "Home" && currentAction == "Index" ? "active" : "")">
-                            <a class="nav-link" href="@Url.Action("Feed", "Posts")">صفحه اصلی</a>
-                        </li>
-                        <li class="nav-item @(currentController == "Home" && currentAction == "About" ? "active" : "")">
-                            <a class="nav-link" href="@Url.Action("About", "Home")">درباره ما</a>
-                        </li>
-                        @*<li class="nav-item @(currentController == "Products" ? "active" : "")">
-                                <a class="nav-link" href="@Url.Action("Scroll", "Products")">لیست خودروها</a>
-                            </li>*@
-                        <li class="nav-item @(currentController == "Home" && currentAction == "Contact" ? "active" : "")">
-                            <a class="nav-link" href="@Url.Action("Contact", "Home")">تماس با ما</a>
-                        </li>
-                    </ul>
+                        </ul>
                 </div>
             </nav>
         </div>
@@ -191,11 +215,18 @@
         <div class="container">
             <div class="row">
                 <div class="col-sm-12">
+                    @*<p class="copyright_text">
+            © @DateTime.Now.Year - تمامی حقوق برای @(string.IsNullOrEmpty(settings.StoreNameFa) ? "سازمان یا صنف" : settings.StoreNameFa) محفوظ است.
+            <br />
+            طراحی و تولید توسط <a href="tel:+989999816652">یوسفی</a>
+        </p>*@
+
                     <p class="copyright_text">
-                        © @DateTime.Now.Year - تمامی حقوق برای @(string.IsNullOrEmpty(settings.StoreNameFa) ? "سازمان یا صنف" : settings.StoreNameFa) محفوظ است.
+                        © 2026 - تمامی حقوق برای سازمان یا صنف محفوظ است.
                         <br />
-                        طراحی و تولید توسط <a href="tel:+989999816652">یوسفی</a>
+                        طراحی و تولید توسط <a href="tel:+989999999999">برنامه نویس</a>
                     </p>
+
                 </div>
             </div>
         </div>
@@ -226,7 +257,8 @@
                 success: function (res) {
                     if (res && res.success) {
                         try { localStorage.removeItem('auth_token'); } catch (e) { }
-                        window.location.href = '@Url.Action("Index", "Home")';
+                        //window.location.href = '@Url.Action("Index", "Home")';
+                        window.location.href = '@Url.Content("~/")';
                     } else {
                         alert((res && res.message) || 'خطا در خروج از حساب.');
                     }

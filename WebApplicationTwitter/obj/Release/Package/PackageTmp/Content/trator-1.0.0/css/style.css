@@ -1,4 +1,4 @@
-﻿/*--------------------------------------------------------------------- File Name: style.css (Optimized) ---------------------------------------------------------------------*/
+﻿/*--------------------------------------------------------------------- File Name: style.css (Theme-Connected) ---------------------------------------------------------------------*/
 
 @import url(animate.min.css);
 @import url(normalize.css);
@@ -13,33 +13,32 @@ html {
 }
 
 body {
-    color: #666666;
+    color: var(--text-secondary);
     font-size: 14px;
-    font-family: 'Vazirmatn', 'Raleway', sans-serif; /* فونت اصلاح شد */
+    font-family: var(--font-family);
     line-height: 1.8;
     font-weight: normal;
     overflow-x: hidden;
 }
 
 a {
-    color: #1f1f1f;
+    color: var(--text-primary);
     text-decoration: none !important;
     outline: none !important;
     transition: all .3s ease-in-out;
 }
 
-a:hover {
-    color: #fe5b29;
-}
+    a:hover {
+        color: var(--color-primary);
+    }
 
 h1, h2, h3, h4, h5, h6 {
     font-weight: normal;
     line-height: normal;
-    color: #111111;
+    color: var(--text-primary);
     margin: 0;
 }
 
-/* 🔴 مشکل‌ساز بود، اصلاح شد: margin پیش‌فرض 20px حذف شد */
 p {
     margin: 0 0 15px 0;
     font-weight: 300;
@@ -66,11 +65,10 @@ button {
     outline: none;
 }
 
-button:focus {
-    outline: none;
-}
+    button:focus {
+        outline: none;
+    }
 
-/* 🔴 مشکل‌ساز بود، اصلاح شد: !important روی * حذف شد تا با فید تداخل نکند */
 *, *::after, *::before {
     box-sizing: border-box;
 }
@@ -80,7 +78,7 @@ button:focus {
    ========================================== */
 .header_section {
     width: 100%;
-    background-color: #0e0c06;
+    background-color: var(--footer-bg);
     height: auto;
     position: relative;
     z-index: 1000;
@@ -93,13 +91,18 @@ button:focus {
 .navbar-expand-lg .navbar-nav .nav-link {
     padding: 0px 20px;
     font-size: 17px;
-    color: #fefefd;
+    color: var(--footer-text);
     margin: 0px 5px;
 }
 
 .navbar-light .navbar-nav .nav-link:focus,
 .navbar-light .navbar-nav .nav-link:hover {
-    color: #fe5b29;
+    color: var(--color-primary);
+}
+
+.navbar-light .navbar-nav .nav-link.active,
+.navbar-light .navbar-nav .nav-item.active > .nav-link {
+    color: var(--color-primary) !important;
 }
 
 .navbar-brand {
@@ -112,7 +115,7 @@ button:focus {
    ========================================== */
 .copyright_section {
     width: 100%;
-    background-color: #363636;
+    background-color: var(--footer-bg);
     height: auto;
     padding: 15px 0;
     margin-top: 50px;
@@ -121,19 +124,19 @@ button:focus {
 .copyright_text {
     width: 100%;
     font-size: 14px;
-    color: #fefefd;
+    color: var(--footer-text);
     text-align: center;
     margin: 0;
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: var(--font-family);
 }
 
-.copyright_text a {
-    color: #fefefd;
-}
+    .copyright_text a {
+        color: var(--footer-text);
+    }
 
-.copyright_text a:hover {
-    color: #fe5b29;
-}
+        .copyright_text a:hover {
+            color: var(--color-primary);
+        }
 
 /* ==========================================
    Utilities (کلاس‌های کمکی)
@@ -150,6 +153,3 @@ button:focus {
 .margin_top90 {
     margin-top: 90px;
 }
-
-
-

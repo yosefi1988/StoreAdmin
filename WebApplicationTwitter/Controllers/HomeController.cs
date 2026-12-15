@@ -37,10 +37,32 @@ namespace WebApplicationTwitter.Controllers
             var model = new HomeViewModel
             {
                 Settings = GetSettings(),
-                
+                Partners = GetPartnerStores()   // ← اضافه شد
+
+
             };
 
             return View(model);
+        }
+
+        private List<StoreSettingVM> GetPartnerStores()
+        {
+            using (var db = new DataClassesDatabaseDataContextDataContext())
+            {
+                return db.X_StoreSettings
+                         .Where(s => s.IsActive)
+                         .Select(s => new StoreSettingVM
+                         {
+                             StoreSettingId = s.StoreSettingId,
+                             StoreNameFa = s.StoreNameFa,
+                             StoreNameEn = s.Code,
+                             LogoUrl = s.LogoUrl
+                         })
+                         .ToList()                                  // ← اول به حافظه
+                         .Where(s => !string.IsNullOrEmpty(s.LogoUrl)) // ← بعد فیلتر
+                         .Take(12)
+                         .ToList();
+            }
         }
 
         public ActionResult Contact()

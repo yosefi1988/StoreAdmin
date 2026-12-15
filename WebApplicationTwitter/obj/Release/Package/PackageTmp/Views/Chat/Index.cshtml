@@ -10,30 +10,31 @@
         height: 78vh;
         max-width: 1100px;
         margin: 20px auto;
-        background: #fff;
-        border: 1px solid #ddd;
-        border-radius: 12px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-lg);
         overflow: hidden;
         direction: rtl;
-        font-family: Tahoma, sans-serif;
+        font-family: var(--font-family);
     }
 
     .chat-sidebar {
         width: 300px;
-        border-left: 1px solid #ddd;
+        border-left: 1px solid var(--border-color);
         display: flex;
         flex-direction: column;
-        background: #fafafa;
+        background: var(--bg-soft);
         flex-shrink: 0;
     }
 
         .chat-sidebar h4 {
             margin: 0;
             padding: 14px;
-            border-bottom: 1px solid #ddd;
+            border-bottom: 1px solid var(--border-color);
             font-size: 15px;
             font-weight: 600;
-            background: #fff;
+            background: var(--bg-card);
+            color: var(--text-primary);
         }
 
     .chat-users {
@@ -44,9 +45,9 @@
     .chat-section-title {
         padding: 8px 14px;
         font-size: 12px;
-        color: #888;
-        background: #f5f5f5;
-        border-bottom: 1px solid #eee;
+        color: var(--text-muted);
+        background: var(--bg-hover);
+        border-bottom: 1px solid var(--border-light);
     }
 
     .chat-user {
@@ -55,27 +56,27 @@
         gap: 10px;
         padding: 10px 14px;
         cursor: pointer;
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid var(--border-light);
         transition: background .15s;
     }
 
         .chat-user:hover {
-            background: #eef;
+            background: var(--bg-hover);
         }
 
         .chat-user.active {
-            background: #e9edef;
+            background: var(--bg-avatar);
         }
 
     .chat-avatar {
         width: 42px;
         height: 42px;
         border-radius: 50%;
-        background: #ddd;
+        background: var(--bg-avatar);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: #555;
+        color: var(--text-secondary);
         font-weight: bold;
         flex-shrink: 0;
         overflow: hidden;
@@ -96,6 +97,7 @@
     .chat-user-name {
         font-weight: 600;
         font-size: 14px;
+        color: var(--text-primary);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
@@ -103,15 +105,15 @@
 
     .chat-user-last {
         font-size: 12px;
-        color: #888;
+        color: var(--text-muted);
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
     .chat-unread {
-        background: #fe5b29;
-        color: #fff;
+        background: var(--color-primary);
+        color: var(--text-on-primary);
         border-radius: 10px;
         padding: 2px 7px;
         font-size: 11px;
@@ -127,20 +129,32 @@
 
     .chat-header {
         padding: 12px 16px;
-        border-bottom: 1px solid #ddd;
+        border-bottom: 1px solid var(--border-color);
         font-weight: 600;
         display: flex;
         align-items: center;
         gap: 10px;
-        background: #fff;
+        background: var(--bg-card);
+        color: var(--text-primary);
         min-height: 52px;
+    }
+
+    .chat-back-btn {
+        display: none; /* در دسکتاپ مخفی */
+        background: none;
+        border: 0;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--color-primary);
+        padding: 0 6px;
+        line-height: 1;
     }
 
     .chat-messages {
         flex: 1;
         overflow-y: auto;
         padding: 14px;
-        background: #efeae2;
+        background: var(--bg-body);
         display: flex;
         flex-direction: column;
         gap: 6px;
@@ -155,18 +169,19 @@
     }
 
         .chat-msg.mine {
-            background: #dcf8c6;
+            background: var(--bg-avatar);
             align-self: flex-start;
         }
 
         .chat-msg.other {
-            background: #fff;
+            background: var(--bg-card);
             align-self: flex-end;
+            border: 1px solid var(--border-light);
         }
 
         .chat-msg .meta {
             font-size: 11px;
-            color: #888;
+            color: var(--text-muted);
             margin-bottom: 3px;
         }
 
@@ -174,7 +189,7 @@
             font-size: 14px;
             white-space: pre-wrap;
             line-height: 1.6;
-            color: #000;
+            color: var(--text-primary);
         }
 
         .chat-msg img.chat-img {
@@ -196,7 +211,7 @@
         align-items: center;
         justify-content: center;
         flex: 1;
-        color: #888;
+        color: var(--text-muted);
         font-size: 15px;
         text-align: center;
         padding: 20px;
@@ -206,16 +221,16 @@
         display: flex;
         gap: 8px;
         padding: 10px;
-        border-top: 1px solid #ddd;
-        background: #fff;
+        border-top: 1px solid var(--border-color);
+        background: var(--bg-card);
         align-items: center;
     }
 
         .chat-composer textarea {
             flex: 1;
             resize: none;
-            border: 1px solid #ccc;
-            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
             padding: 8px 12px;
             font-family: inherit;
             font-size: 14px;
@@ -223,29 +238,31 @@
             max-height: 120px;
             overflow-y: auto;
             line-height: 1.5;
+            background: var(--bg-soft);
+            color: var(--text-primary);
         }
 
         .chat-composer button {
             border: 0;
-            border-radius: 8px;
+            border-radius: var(--radius-md);
             padding: 10px 14px;
             cursor: pointer;
-            background: #128c7e;
-            color: #fff;
+            background: var(--color-primary);
+            color: var(--text-on-primary);
             font-size: 14px;
             flex-shrink: 0;
         }
 
             .chat-composer button.attach {
-                background: #6c757d;
+                background: var(--text-secondary);
                 padding: 10px 12px;
             }
 
     .chat-recording {
-        background: #fee;
-        color: #c00;
+        background: var(--bg-like);
+        color: var(--color-like);
         padding: 6px 12px;
-        border-radius: 8px;
+        border-radius: var(--radius-md);
         font-size: 12px;
         display: none;
         margin: 0 10px 8px 10px;
@@ -256,18 +273,38 @@
             display: block;
         }
 
+    /* ===== موبایل: شبیه واتساپ ===== */
     @@media (max-width: 768px) {
         .chat-app {
             flex-direction: column;
             height: 85vh;
             margin: 10px;
+            position: relative;
         }
 
         .chat-sidebar {
             width: 100%;
-            max-height: 180px;
+            height: 100%;
             border-left: none;
-            border-bottom: 1px solid #ddd;
+            border-bottom: none;
+        }
+
+        .chat-main {
+            display: none; /* ابتدا مخفی */
+            width: 100%;
+            height: 100%;
+        }
+        /* وقتی کاربر انتخاب شد، کلاس mobile-chat-open به chat-app اضافه می‌شود */
+        .chat-app.mobile-chat-open .chat-sidebar {
+            display: none;
+        }
+
+        .chat-app.mobile-chat-open .chat-main {
+            display: flex;
+        }
+
+        .chat-back-btn {
+            display: inline-block; /* در موبایل نمایش داده شود */
         }
 
         .chat-msg {
@@ -276,8 +313,9 @@
     }
 </style>
 
+<!-- بقیه فایل (HTML و اسکریپت) بدون تغییر -->
 <div class="chat-app" id="chatApp" data-me="@Model.CurrentUserId">
-    <aside class="chat-sidebar">
+    <aside class="chat-sidebar" id="sidebar">
         <h4>💬 گفتگوها</h4>
         <div class="chat-users" id="usersList">
             @if (Model.Conversations != null && Model.Conversations.Count > 0)
@@ -321,8 +359,11 @@
         </div>
     </aside>
 
-    <main class="chat-main">
-        <div class="chat-header" id="chatHeader">یک کاربر را انتخاب کنید</div>
+    <main class="chat-main" id="chatMain">
+        <div class="chat-header" id="chatHeader">
+            <button type="button" class="chat-back-btn" onclick="closeChatMobile()" title="بازگشت">➔</button>
+            <span id="chatHeaderTitle">یک کاربر را انتخاب کنید</span>
+        </div>
         <div class="chat-messages" id="messagesBox">
             <div class="chat-empty">برای شروع، کاربری را از سمت راست انتخاب کنید</div>
         </div>
@@ -364,12 +405,20 @@
             currentConvId = convId;
             lastMessageId = 0;
             document.getElementById('messagesBox').innerHTML = '';
-            document.getElementById('chatHeader').textContent = 'چت با ' + otherName;
+            document.getElementById('chatHeaderTitle').textContent = 'چت با ' + otherName;
             document.getElementById('composer').style.display = 'flex';
+
+            // در موبایل، صفحه چت را باز کن
+            document.getElementById('chatApp').classList.add('mobile-chat-open');
 
             if (pollTimer) clearInterval(pollTimer);
             await poll();
             pollTimer = setInterval(poll, 1500);
+        }
+
+        // فقط در موبایل: بازگشت به لیست
+        function closeChatMobile() {
+            document.getElementById('chatApp').classList.remove('mobile-chat-open');
         }
 
         async function poll() {
@@ -380,12 +429,16 @@
 
             const box = document.getElementById('messagesBox');
             for (const m of data.messages) {
-                if (m.messageId <= lastMessageId) continue; // جلوگیری از تکرار
+                if (m.messageId <= lastMessageId) continue;
                 lastMessageId = m.messageId;
                 appendMessage(m);
             }
-            box.scrollTop = box.scrollHeight;
+
+            const nearBottom = (box.scrollHeight - box.scrollTop - box.clientHeight) < 80;
+            // ... بعد از اضافه کردن پیام‌ها:
+            if (nearBottom) box.scrollTop = box.scrollHeight;
         }
+
 
         function appendMessage(m) {
             const box = document.getElementById('messagesBox');
@@ -453,4 +506,15 @@
         function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
         document.getElementById('msgBody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendText(); } });
     </script>
+}
+
+
+@section Styles {
+    <style>
+        @@media (max-width: 768px) {
+            .copyright_section {
+                display: none !important;
+            }
+        }
+    </style>
 }
