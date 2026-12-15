@@ -6,7 +6,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <_PublishTargetUrl>D:\Documents\Desktop\tmp</_PublishTargetUrl>
-    <History>True|2026-12-08T12:37:06.6935564Z;True|2026-12-08T07:54:44.1977017+03:30;True|2026-12-08T07:53:52.8489500+03:30;True|2026-12-06T09:02:36.0069885+03:30;True|2026-12-05T12:51:50.4072523+03:30;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
+    <History>True|2026-12-14T12:15:32.9693833Z;True|2026-12-08T16:07:06.6935564+03:30;True|2026-12-08T07:54:44.1977017+03:30;True|2026-12-08T07:53:52.8489500+03:30;True|2026-12-06T09:02:36.0069885+03:30;True|2026-12-05T12:51:50.4072523+03:30;True|2026-12-05T12:11:08.3577296+03:30;True|2026-12-05T11:08:04.9568641+03:30;True|2026-12-05T11:07:05.6776308+03:30;True|2026-12-05T10:08:20.1605463+03:30;True|2026-12-05T10:08:05.6974531+03:30;True|2026-12-05T09:01:45.0352071+03:30;True|2026-12-05T08:59:58.0029400+03:30;True|2026-12-05T08:59:45.0152426+03:30;True|2026-12-05T08:30:27.1590589+03:30;True|2026-12-05T08:15:11.8942687+03:30;True|2026-12-02T09:06:09.6317570+03:30;</History>
   </PropertyGroup>
   <ItemGroup>
     <File Include="bin/Antlr3.Runtime.dll">
@@ -127,10 +127,10 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:38</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.dll">
-      <publishTime>12/08/2026 16:07:05</publishTime>
+      <publishTime>12/14/2026 15:45:32</publishTime>
     </File>
     <File Include="bin/WebApplicationTwitter.pdb">
-      <publishTime>12/08/2026 16:07:05</publishTime>
+      <publishTime>12/14/2026 15:45:32</publishTime>
     </File>
     <File Include="bin/WebGrease.dll">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -489,6 +489,9 @@ by editing this MSBuild file. In order to learn more about this please visit htt
     <File Include="Views/ChangePassword/Index.cshtml">
       <publishTime>11/22/2026 15:54:10</publishTime>
     </File>
+    <File Include="Views/Chat/Index.cshtml">
+      <publishTime>12/14/2026 15:42:31</publishTime>
+    </File>
     <File Include="Views/Dashboard/Index.cshtml">
       <publishTime>11/23/2026 07:28:15</publishTime>
     </File>
@@ -574,7 +577,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Views/Shared/_Layout.cshtml">
-      <publishTime>12/08/2026 08:19:26</publishTime>
+      <publishTime>12/14/2026 15:16:51</publishTime>
     </File>
     <File Include="Views/Shared/_LoginPartial.cshtml">
       <publishTime>11/22/2026 12:34:39</publishTime>
@@ -586,7 +589,7 @@ by editing this MSBuild file. In order to learn more about this please visit htt
       <publishTime>11/22/2026 12:34:39</publishTime>
     </File>
     <File Include="Web.config">
-      <publishTime>12/05/2026 08:59:44</publishTime>
+      <publishTime>12/14/2026 15:45:32</publishTime>
     </File>
   </ItemGroup>
 </Project>

@@ -1,0 +1,456 @@
+﻿@model WebApplicationTwitter.Models.ChatIndexVM
+@{
+    ViewBag.Title = "چت";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .chat-app {
+        display: flex;
+        height: 78vh;
+        max-width: 1100px;
+        margin: 20px auto;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 12px;
+        overflow: hidden;
+        direction: rtl;
+        font-family: Tahoma, sans-serif;
+    }
+
+    .chat-sidebar {
+        width: 300px;
+        border-left: 1px solid #ddd;
+        display: flex;
+        flex-direction: column;
+        background: #fafafa;
+        flex-shrink: 0;
+    }
+
+        .chat-sidebar h4 {
+            margin: 0;
+            padding: 14px;
+            border-bottom: 1px solid #ddd;
+            font-size: 15px;
+            font-weight: 600;
+            background: #fff;
+        }
+
+    .chat-users {
+        flex: 1;
+        overflow-y: auto;
+    }
+
+    .chat-section-title {
+        padding: 8px 14px;
+        font-size: 12px;
+        color: #888;
+        background: #f5f5f5;
+        border-bottom: 1px solid #eee;
+    }
+
+    .chat-user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        cursor: pointer;
+        border-bottom: 1px solid #f0f0f0;
+        transition: background .15s;
+    }
+
+        .chat-user:hover {
+            background: #eef;
+        }
+
+        .chat-user.active {
+            background: #e9edef;
+        }
+
+    .chat-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background: #ddd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #555;
+        font-weight: bold;
+        flex-shrink: 0;
+        overflow: hidden;
+        font-size: 16px;
+    }
+
+        .chat-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+    .chat-user-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .chat-user-name {
+        font-weight: 600;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .chat-user-last {
+        font-size: 12px;
+        color: #888;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .chat-unread {
+        background: #fe5b29;
+        color: #fff;
+        border-radius: 10px;
+        padding: 2px 7px;
+        font-size: 11px;
+        flex-shrink: 0;
+    }
+
+    .chat-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+    }
+
+    .chat-header {
+        padding: 12px 16px;
+        border-bottom: 1px solid #ddd;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: #fff;
+        min-height: 52px;
+    }
+
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        background: #efeae2;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .chat-msg {
+        max-width: 72%;
+        padding: 8px 12px;
+        border-radius: 12px;
+        word-wrap: break-word;
+        position: relative;
+    }
+
+        .chat-msg.mine {
+            background: #dcf8c6;
+            align-self: flex-start;
+        }
+
+        .chat-msg.other {
+            background: #fff;
+            align-self: flex-end;
+        }
+
+        .chat-msg .meta {
+            font-size: 11px;
+            color: #888;
+            margin-bottom: 3px;
+        }
+
+        .chat-msg .body {
+            font-size: 14px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+            color: #000;
+        }
+
+        .chat-msg img.chat-img {
+            max-width: 100%;
+            max-height: 250px;
+            border-radius: 8px;
+            cursor: zoom-in;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .chat-msg audio {
+            max-width: 240px;
+            margin-top: 4px;
+        }
+
+    .chat-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        color: #888;
+        font-size: 15px;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .chat-composer {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-top: 1px solid #ddd;
+        background: #fff;
+        align-items: center;
+    }
+
+        .chat-composer textarea {
+            flex: 1;
+            resize: none;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-family: inherit;
+            font-size: 14px;
+            height: 42px;
+            max-height: 120px;
+            overflow-y: auto;
+            line-height: 1.5;
+        }
+
+        .chat-composer button {
+            border: 0;
+            border-radius: 8px;
+            padding: 10px 14px;
+            cursor: pointer;
+            background: #128c7e;
+            color: #fff;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+            .chat-composer button.attach {
+                background: #6c757d;
+                padding: 10px 12px;
+            }
+
+    .chat-recording {
+        background: #fee;
+        color: #c00;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 12px;
+        display: none;
+        margin: 0 10px 8px 10px;
+        text-align: center;
+    }
+
+        .chat-recording.show {
+            display: block;
+        }
+
+    @@media (max-width: 768px) {
+        .chat-app {
+            flex-direction: column;
+            height: 85vh;
+            margin: 10px;
+        }
+
+        .chat-sidebar {
+            width: 100%;
+            max-height: 180px;
+            border-left: none;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .chat-msg {
+            max-width: 85%;
+        }
+    }
+</style>
+
+<div class="chat-app" id="chatApp" data-me="@Model.CurrentUserId">
+    <aside class="chat-sidebar">
+        <h4>💬 گفتگوها</h4>
+        <div class="chat-users" id="usersList">
+            @if (Model.Conversations != null && Model.Conversations.Count > 0)
+            {
+                <div class="chat-section-title">گفتگوهای اخیر</div>
+                foreach (var c in Model.Conversations)
+                {
+                    <div class="chat-user" data-uid="@c.OtherUserId" data-name="@c.OtherName" data-conv="@c.ConversationId">
+                        <div class="chat-avatar">
+                            @if (!string.IsNullOrEmpty(c.OtherImageUrl))
+                            {<img src="@c.OtherImageUrl" /> }
+                            else
+                            { @c.OtherInitial}
+                        </div>
+                        <div class="chat-user-info">
+                            <div class="chat-user-name">@c.OtherName</div>
+                            <div class="chat-user-last">@(c.LastMessage ?? "بدون پیام")</div>
+                        </div>
+                        @if (c.UnreadCount > 0)
+                        {<span class="chat-unread">@c.UnreadCount</span>}
+                    </div>
+                }
+            }
+
+            <div class="chat-section-title">شروع چت جدید</div>
+            @foreach (var u in Model.Users)
+            {
+                <div class="chat-user" data-uid="@u.UserId" data-name="@u.DisplayName">
+                    <div class="chat-avatar">
+                        @if (!string.IsNullOrEmpty(u.ProfileImageUrl))
+                        {<img src="@u.ProfileImageUrl" /> }
+                        else
+                        { @u.Initial}
+                    </div>
+                    <div class="chat-user-info">
+                        <div class="chat-user-name">@u.DisplayName</div>
+                        <div class="chat-user-last">@u.UserName</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </aside>
+
+    <main class="chat-main">
+        <div class="chat-header" id="chatHeader">یک کاربر را انتخاب کنید</div>
+        <div class="chat-messages" id="messagesBox">
+            <div class="chat-empty">برای شروع، کاربری را از سمت راست انتخاب کنید</div>
+        </div>
+        <div class="chat-recording" id="recordingLabel">● در حال ضبط... دوباره بزنید تا ارسال شود</div>
+        <div class="chat-composer" id="composer" style="display:none">
+            <input type="file" id="fileImage" accept="image/*" style="display:none" />
+            <button type="button" class="attach" onclick="document.getElementById('fileImage').click()">📷</button>
+            <button type="button" class="attach" id="voiceBtn">🎤</button>
+            <textarea id="msgBody" placeholder="پیام خود را بنویسید..." rows="1"></textarea>
+            <button type="button" onclick="sendText()">ارسال</button>
+        </div>
+    </main>
+</div>
+
+@section Scripts {
+    <script>
+        const ME = Number(document.getElementById('chatApp').dataset.me);
+        let currentConvId = null, lastMessageId = 0, pollTimer = null;
+
+        document.querySelectorAll('.chat-user').forEach(el => {
+            el.addEventListener('click', () => {
+                openChat(Number(el.dataset.uid), el.dataset.name, el.dataset.conv ? Number(el.dataset.conv) : null);
+            });
+        });
+
+        async function openChat(otherId, otherName, existingConvId) {
+            document.querySelectorAll('.chat-user').forEach(e => e.classList.remove('active'));
+            document.querySelector(`.chat-user[data-uid="${otherId}"]`)?.classList.add('active');
+
+            let convId = existingConvId;
+            if (!convId) {
+                const fd = new FormData(); fd.append('otherUserId', otherId);
+                const res = await fetch('/Chat/StartConversation', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (!data.success) return alert(data.message);
+                convId = data.conversationId;
+            }
+
+            currentConvId = convId;
+            lastMessageId = 0;
+            document.getElementById('messagesBox').innerHTML = '';
+            document.getElementById('chatHeader').textContent = 'چت با ' + otherName;
+            document.getElementById('composer').style.display = 'flex';
+
+            if (pollTimer) clearInterval(pollTimer);
+            await poll();
+            pollTimer = setInterval(poll, 1500);
+        }
+
+        async function poll() {
+            if (!currentConvId) return;
+            const res = await fetch(`/Chat/GetMessages?conversationId=${currentConvId}&afterId=${lastMessageId}`);
+            const data = await res.json();
+            if (!data.success) return;
+
+            const box = document.getElementById('messagesBox');
+            for (const m of data.messages) {
+                if (m.messageId <= lastMessageId) continue; // جلوگیری از تکرار
+                lastMessageId = m.messageId;
+                appendMessage(m);
+            }
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function appendMessage(m) {
+            const box = document.getElementById('messagesBox');
+            box.querySelector('.chat-empty')?.remove();
+
+            const div = document.createElement('div');
+            div.className = 'chat-msg ' + (m.isMine ? 'mine' : 'other');
+            div.dataset.msgId = m.messageId;
+
+            const time = new Date(m.sentAt).toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' });
+            let inner = `<div class="meta">${m.isMine ? 'شما' : escapeHtml(m.senderName)} · ${time}</div>`;
+
+            if (m.messageType === 'Text') {
+                inner += `<div class="body">${escapeHtml(m.body || '')}</div>`;
+            } else if (m.messageType === 'Image') {
+                inner += `<img class="chat-img" src="${escapeHtml(m.attachmentUrl)}" onclick="window.open(this.src)" />`;
+            } else if (m.messageType === 'Voice') {
+                inner += `<audio controls src="${escapeHtml(m.attachmentUrl)}"></audio>`;
+            }
+            div.innerHTML = inner;
+            box.appendChild(div);
+        }
+
+        async function sendText() {
+            const ta = document.getElementById('msgBody'), body = ta.value.trim();
+            if (!body || !currentConvId) return;
+            ta.value = ''; ta.style.height = '42px';
+            const fd = new FormData(); fd.append('conversationId', currentConvId); fd.append('body', body);
+            await fetch('/Chat/SendText', { method: 'POST', body: fd });
+            await poll();
+        }
+
+        document.getElementById('fileImage').addEventListener('change', async e => {
+            const file = e.target.files[0]; if (!file || !currentConvId) return;
+            const fd = new FormData(); fd.append('conversationId', currentConvId); fd.append('file', file);
+            await fetch('/Chat/SendImage', { method: 'POST', body: fd });
+            e.target.value = ''; await poll();
+        });
+
+        // ضبط ویس
+        let mediaRecorder, audioChunks = [], recordStart, recording = false;
+        document.getElementById('voiceBtn').addEventListener('click', async () => {
+            if (!recording) {
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                    mediaRecorder = new MediaRecorder(stream); audioChunks = [];
+                    mediaRecorder.ondataavailable = e => audioChunks.push(e.data);
+                    mediaRecorder.onstop = async () => {
+                        stream.getTracks().forEach(t => t.stop());
+                        const blob = new Blob(audioChunks, { type: 'audio/webm' });
+                        const fd = new FormData(); fd.append('conversationId', currentConvId); fd.append('file', blob, 'voice.webm');
+                        fd.append('duration', Math.round((Date.now() - recordStart) / 1000));
+                        await fetch('/Chat/SendVoice', { method: 'POST', body: fd });
+                        await poll();
+                    };
+                    mediaRecorder.start(); recordStart = Date.now(); recording = true;
+                    document.getElementById('recordingLabel').classList.add('show');
+                } catch { alert('دسترسی به میکروفون داده نشد'); }
+            } else {
+                mediaRecorder.stop(); recording = false;
+                document.getElementById('recordingLabel').classList.remove('show');
+            }
+        });
+
+        function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+        document.getElementById('msgBody').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendText(); } });
+    </script>
+}
