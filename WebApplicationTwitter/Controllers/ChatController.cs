@@ -360,5 +360,22 @@ namespace WebApplicationTwitter.Controllers
                 return u.MobileNumber;
             }
         }
+
+        public int GetTotalUnreadCount(int userId)
+        {
+            using (var conn = new SqlConnection(_conn))
+            {
+                conn.Open();
+                var cmd = new SqlCommand(@"
+            SELECT COUNT(*) 
+            FROM X_Messages m
+            JOIN X_Conversations c ON c.ConversationId = m.FK_ConversationId
+            WHERE (c.FK_UserId1 = @u OR c.FK_UserId2 = @u)
+              AND m.FK_SenderId <> @u
+              AND m.IsRead = 0", conn);
+                cmd.Parameters.AddWithValue("@u", userId);
+                return (int)cmd.ExecuteScalar();
+            }
+        }
     }
 }

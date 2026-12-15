@@ -130,8 +130,23 @@
                                     <a class="dropdown-item" href="@Url.Action("Index", "Dashboard")">
                                         <i class="fa fa-dashboard"></i> پنل کاربری
                                     </a>
+                                    @{
+                                        int unreadChats = 0;
+                                        if (isLoggedIn)
+                                        {
+                                            var chatController = new WebApplicationTwitter.Controllers.ChatController();
+                                            unreadChats = chatController.GetTotalUnreadCount(currentUser.UserId);
+                                        }
+                                    }
+
                                     <a class="dropdown-item" href="@Url.Action("Index", "Chat")">
                                         <i class="fa fa-comments"></i> چت
+                                        @if (unreadChats > 0)
+                                        {
+                                            <span class="badge badge-danger" style="background:#fe5b29;color:#fff;border-radius:10px;padding:2px 7px;font-size:11px;margin-right:5px;">
+                                                @unreadChats
+                                            </span>
+                                        }
                                     </a>
                                     @*<a class="dropdown-item" href="@Url.Action("MyOrders", "Order")">
             <i class="fa fa-shopping-bag"></i> سفارشات من
@@ -226,7 +241,8 @@
                 success: function (res) {
                     if (res && res.success) {
                         try { localStorage.removeItem('auth_token'); } catch (e) { }
-                        window.location.href = '@Url.Action("Index", "Home")';
+                        //window.location.href = '@Url.Action("Index", "Home")';
+                        window.location.href = '@Url.Content("~/")';
                     } else {
                         alert((res && res.message) || 'خطا در خروج از حساب.');
                     }
