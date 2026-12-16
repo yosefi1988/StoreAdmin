@@ -17,7 +17,8 @@
             ورود به حساب کاربری
         </a>
     </div>
-</div> }
+</div> 
+}
 else
 {
 <!--
@@ -34,7 +35,22 @@ else
                         margin-top: 0;
                         margin-bottom: 12px;
                     }
+                    @@media (max-width: 768px) {
+                        .store-switcher .card-header {
+                            display: none !important;
+                        }
+
+                        .store-switcher {
+                            border-radius: 8px !important;
+                        }
+
+                        #storeSwitcherBody {
+                            padding: 8px 10px !important;
+                            border-radius: 8px !important;
+                        }
+                    }
                 </style>
+
 
                                 <div class="feed-wrapper dashboard-wide">
 
@@ -48,22 +64,16 @@ else
                                                 </div>
 
                                                 <div id="storeSwitcherBody" class="card-body" style="padding: 15px;">
-
                                                     <div id="storeLoading" class="text-center py-2" style="display: none;">
                                                         <div class="spinner-border spinner-border-sm text-primary"></div>
                                                     </div>
 
-                                                    <!-- باکس سازمان یا صنف فعلی -->
-                                                    <div id="storeCurrent" class="mb-3"></div>
-
-                                                    <!-- دراپ‌داون انتخاب سازمان یا صنف -->
-                                                    <select id="storeSelect" class="form-control" style="height: 42px !important; border-radius: 6px !important; border: 1px solid #ced4da !important; padding: 0 10px !important; font-size: 14px !important; color: #333 !important; background-color: #fff !important; cursor: pointer; width: 100%; display: none;">
+                                                    <select id="storeSelect" class="form-control"
+                                                            style="height: 42px !important; border-radius: 6px !important; border: 1px solid #ced4da !important; padding: 0 10px !important; font-size: 14px !important; color: #333 !important; background-color: #fff !important; cursor: pointer; width: 100%;">
                                                         <!-- گزینه‌ها توسط جاوااسکریپت پر می‌شوند -->
                                                     </select>
 
-                                                    <!-- 🔴 باکس خطا: کاملاً مخفی شد تا باکس قرمز خالی نمایش داده نشود -->
                                                     <div id="storeError" class="text-danger small mt-2" style="display: none !important;"></div>
-
                                                 </div>
                                             </div>
                                         </aside>

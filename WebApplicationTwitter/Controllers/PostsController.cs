@@ -897,6 +897,9 @@ namespace WebApplicationTwitter.Controllers
         // ============================================================
         // GET: صفحه جزئیات پست (با چک سازمان یا صنف)
         // ============================================================
+        // ============================================================
+        // GET: صفحه جزئیات پست (با چک سازمان یا صنف)
+        // ============================================================
         [HttpGet]
         public ActionResult Detail(int id)
         {
@@ -904,7 +907,7 @@ namespace WebApplicationTwitter.Controllers
 
             // خزنده‌ها کوکی/Session ندارند → storeId ممکن است null باشد
             if (!storeId.HasValue)
-                storeId = 8;
+                storeId = 1;
 
             using (var db = new DataClassesDatabaseDataContextDataContext())
             {
@@ -926,7 +929,7 @@ namespace WebApplicationTwitter.Controllers
                     .Select(r => new
                     {
                         r.LogoUrl,
-                        r.AbouteUs 
+                        r.AbouteUs
                     })
                     .FirstOrDefault();
 
@@ -935,24 +938,47 @@ namespace WebApplicationTwitter.Controllers
 
                 ViewBag.ResourceId = id;
 
-                // --- مقادیر OG (باید absolute باشند) ---
-                var baseUrl = "https://guild.srvd.ir";
+                // --- مقادیر OG (باید absolute و https باشند) ---
+                var baseUrl = "https://timeline.srvd.ir";
 
-                //ViewBag.OgTitle = !string.IsNullOrWhiteSpace(post.NameFa)
-                //    ? post.NameFa
-                //    : "پست";
-                ViewBag.OgTitle = store.AbouteUs;
+                ViewBag.OgTitle = !string.IsNullOrWhiteSpace(post.NameFa)
+                    ? post.NameFa
+                    : "پست";
 
                 ViewBag.OgDescription = !string.IsNullOrWhiteSpace(post.Description)
                     ? post.Description
                     : "";
 
-                //ViewBag.OgImage = !string.IsNullOrWhiteSpace(post.ImageUrl)
-                //    ? (post.ImageUrl.StartsWith("http")
-                //        ? post.ImageUrl
-                //        : baseUrl + "/" + post.ImageUrl.TrimStart('/'))
-                //    : baseUrl + "/Content/images/default-og.jpg";
-                ViewBag.OgImage = store.LogoUrl;
+                if (!string.IsNullOrWhiteSpace(post.ImageUrl))
+                {
+                    var imageUrl = post.ImageUrl.StartsWith("http")
+                        ? post.ImageUrl
+                        : baseUrl + "/" + post.ImageUrl.TrimStart('/');
+
+                    if (imageUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+                        imageUrl = "https://" + imageUrl.Substring("http://".Length);
+
+                    ViewBag.OgImage = imageUrl;
+                }
+                else if (store != null && !string.IsNullOrWhiteSpace(store.LogoUrl))
+                {
+                    var logoUrl = store.LogoUrl.StartsWith("http")
+                        ? store.LogoUrl
+                        : baseUrl + "/" + store.LogoUrl.TrimStart('/');
+
+                    if (logoUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase))
+                        logoUrl = "https://" + logoUrl.Substring("http://".Length);
+
+                    ViewBag.OgImage = logoUrl;
+                }
+                else
+                {
+                    var baseHttps = baseUrl.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                        ? "https://" + baseUrl.Substring("http://".Length)
+                        : baseUrl;
+
+                    ViewBag.OgImage = baseHttps + "/Content/images/logo.png";
+                }
 
                 ViewBag.OgUrl = $"{baseUrl}/Posts/Detail/{id}";
 
