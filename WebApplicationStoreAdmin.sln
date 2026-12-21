@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.23107.0
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.31313.79
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplicationStoreAdmin", "WebApplicationStoreAdmin.csproj", "{42E79666-B593-46CC-84F7-2EC4B40F92D2}"
 EndProject
@@ -12,6 +12,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplicationCar", "WebApplicationCar\WebApplicationCar.csproj", "{157DC7E3-49C0-40AF-B15B-7F2FB2F57A17}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplicationTwitter", "WebApplicationTwitter\WebApplicationTwitter.csproj", "{47B428A3-25CA-418F-9FB4-96EF157C59E1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WebApplicationBlocker", "..\WebApplicationBlocker\WebApplicationBlocker.csproj", "{0A65B220-CCDF-43EC-8355-5D73C860B477}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,8 +41,15 @@ Global
 		{47B428A3-25CA-418F-9FB4-96EF157C59E1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{47B428A3-25CA-418F-9FB4-96EF157C59E1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{47B428A3-25CA-418F-9FB4-96EF157C59E1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0A65B220-CCDF-43EC-8355-5D73C860B477}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0A65B220-CCDF-43EC-8355-5D73C860B477}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0A65B220-CCDF-43EC-8355-5D73C860B477}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0A65B220-CCDF-43EC-8355-5D73C860B477}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {49B9E58D-CE92-4795-A8C0-80C230491F99}
 	EndGlobalSection
 EndGlobal
