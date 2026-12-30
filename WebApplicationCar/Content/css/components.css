@@ -1,0 +1,299 @@
+﻿/* ============================================================
+   COMPONENTS.CSS - دکمه‌ها، پنل‌ها، فرم‌ها، جدول‌ها، Alert، Pagination
+   ============================================================ */
+
+/* ---------- Buttons ---------- */
+.btn {
+    display: inline-block;
+    padding: 8px 16px;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    cursor: pointer;
+    transition: all 0.2s;
+    text-decoration: none;
+    line-height: 1.4;
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--text-on-primary);
+}
+
+    .btn-primary:hover {
+        background-color: var(--color-primary-dark);
+        color: var(--text-on-primary);
+    }
+
+.btn-success {
+    background-color: var(--color-success);
+    color: var(--text-on-primary);
+}
+
+    .btn-success:hover {
+        background-color: #4cae4c;
+        color: var(--text-on-primary);
+    }
+
+.btn-info {
+    background-color: var(--color-info);
+    color: var(--text-on-primary);
+}
+
+    .btn-info:hover {
+        background-color: #31b0d5;
+        color: var(--text-on-primary);
+    }
+
+.btn-warning {
+    background-color: var(--color-warning);
+    color: var(--text-on-primary);
+}
+
+    .btn-warning:hover {
+        background-color: #ec971f;
+        color: var(--text-on-primary);
+    }
+
+.btn-danger {
+    background-color: var(--color-danger);
+    color: var(--text-on-primary);
+}
+
+    .btn-danger:hover {
+        background-color: #c9302c;
+        color: var(--text-on-primary);
+    }
+
+.btn-default {
+    background-color: var(--bg-card);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+}
+
+    .btn-default:hover {
+        background-color: var(--bg-hover);
+        color: var(--text-primary);
+    }
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: var(--font-size-sm);
+}
+
+.btn-xs {
+    padding: 3px 8px;
+    font-size: 11px;
+}
+
+.btn-lg {
+    padding: 12px 24px;
+    font-size: var(--font-size-lg);
+}
+
+/* ---------- Panels / Cards ---------- */
+.panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    margin-bottom: var(--spacing-lg);
+    overflow: hidden;
+}
+
+.panel-heading {
+    padding: var(--spacing-md) var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-section);
+}
+
+.panel-primary .panel-heading {
+    background-color: var(--color-primary);
+    color: var(--text-on-primary);
+}
+
+.panel-primary .panel-title {
+    color: var(--text-on-primary);
+}
+
+.panel-title {
+    margin: 0;
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+}
+
+.panel-body {
+    padding: var(--spacing-lg);
+}
+
+/* ---------- Forms ---------- */
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: var(--spacing-xs);
+        font-weight: bold;
+        color: var(--text-primary);
+    }
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(254, 91, 41, 0.2);
+    }
+
+    .form-control::placeholder {
+        color: var(--text-muted);
+    }
+
+/* ---------- Tables ---------- */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--bg-card);
+    margin-bottom: var(--spacing-lg);
+}
+
+    .table th, .table td {
+        padding: var(--spacing-sm) var(--spacing-md);
+        border: 1px solid var(--border-color);
+        text-align: right;
+        color: var(--text-primary);
+    }
+
+    .table th {
+        background-color: var(--bg-section);
+        font-weight: bold;
+    }
+
+.table-striped tbody tr:nth-child(odd) {
+    background-color: var(--bg-hover);
+}
+
+/* ---------- Labels / Badges ---------- */
+.label {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: bold;
+}
+
+.label-success {
+    background-color: var(--color-success);
+    color: var(--text-on-primary);
+}
+
+.label-info {
+    background-color: var(--color-info);
+    color: var(--text-on-primary);
+}
+
+.label-warning {
+    background-color: var(--color-warning);
+    color: var(--text-on-primary);
+}
+
+.label-danger {
+    background-color: var(--color-danger);
+    color: var(--text-on-primary);
+}
+
+.label-default {
+    background-color: var(--text-muted);
+    color: var(--text-on-primary);
+}
+
+.label-primary {
+    background-color: var(--color-primary);
+    color: var(--text-on-primary);
+}
+
+/* ---------- Alerts ---------- */
+.alert {
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid transparent;
+    color: var(--text-primary);
+}
+
+.alert-danger {
+    background-color: rgba(217, 83, 79, 0.15);
+    color: #f5b5b3;
+    border-color: rgba(217, 83, 79, 0.4);
+}
+
+.alert-info {
+    background-color: rgba(91, 192, 222, 0.15);
+    color: #b6e2ef;
+    border-color: rgba(91, 192, 222, 0.4);
+}
+
+/* ---------- Pagination ---------- */
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: var(--spacing-lg) 0;
+}
+
+    .pagination li {
+        margin: 0 2px;
+    }
+
+        .pagination li a {
+            display: block;
+            padding: 6px 12px;
+            border: 1px solid var(--border-color);
+            background-color: var(--bg-card);
+            color: var(--text-primary);
+            border-radius: var(--radius-sm);
+        }
+
+            .pagination li a:hover {
+                background-color: var(--bg-hover);
+            }
+
+        .pagination li.active a {
+            background-color: var(--color-primary);
+            color: var(--text-on-primary);
+            border-color: var(--color-primary);
+        }
+
+/* ---------- Spinner ---------- */
+.spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 3px solid var(--border-color);
+    border-top-color: var(--color-primary);
+    border-radius: 50%;
+    animation: spinner 0.8s linear infinite;
+}
+
+@keyframes spinner {
+    to {
+        transform: rotate(360deg);
+    }
+}

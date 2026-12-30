@@ -11,6 +11,7 @@
 </p>
 <table class="table">
     <tr>
+        <th>@Html.DisplayNameFor(model => model.Code) (کد)</th>
         <th>@Html.DisplayNameFor(model => model.StoreNameFa) (نام فروشگاه فارسی)</th>
         <th>@Html.DisplayNameFor(model => model.StoreNameEn) (نام فروشگاه انگلیسی)</th>
         <th>@Html.DisplayNameFor(model => model.LegalName) (نام حقوقی)</th>
@@ -48,6 +49,7 @@
     @foreach (var item in Model)
     {
         <tr>
+            <td>@Html.DisplayFor(modelItem => item.Code)</td>
             <td>@Html.DisplayFor(modelItem => item.StoreNameFa)</td>
             <td>@Html.DisplayFor(modelItem => item.StoreNameEn)</td>
             <td>@Html.DisplayFor(modelItem => item.LegalName)</td>
@@ -59,16 +61,9 @@
             <td>@Html.DisplayFor(modelItem => item.FaxNumber)</td>
             <td>@Html.DisplayFor(modelItem => item.Email)</td>
             <td>@Html.DisplayFor(modelItem => item.Website)</td>
-
-            <!-- کشور -->
             <td>@(item.X_Country != null ? item.X_Country.NameFa : "-")</td>
-
-            <!-- استان -->
             <td>@(item.X_Province != null ? item.X_Province.NameFa : "-")</td>
-
-            <!-- شهر -->
             <td>@(item.X_City != null ? item.X_City.NameFa : "-")</td>
-
             <td>@Html.DisplayFor(modelItem => item.Address)</td>
             <td>@Html.DisplayFor(modelItem => item.PostalCode)</td>
             <td>@Html.DisplayFor(modelItem => item.Latitude)</td>
@@ -93,5 +88,4 @@
             </td>
         </tr>
     }
-
 </table>

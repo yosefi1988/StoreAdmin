@@ -1,0 +1,346 @@
+﻿/* ============================================================
+   SITE.CSS - استایل‌های پایه سایت
+   ============================================================ */
+
+/* ---------- Reset & Base ---------- */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    color: var(--text-primary);
+    background-color: var(--bg-body);
+    line-height: 1.6;
+    direction: rtl;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+    a:hover {
+        color: var(--color-primary-dark);
+    }
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- Sections ---------- */
+.layout_padding {
+    padding: var(--spacing-xl) 0;
+}
+
+.about_section,
+.choose_section,
+.gallery_section,
+.client_section,
+.contact_section {
+    background-color: var(--bg-section);
+}
+
+/* ---------- Headings ---------- */
+.about_taital,
+.gallery_taital,
+.choose_taital,
+.client_taital,
+.contact_taital,
+.search_taital {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+    .about_taital span {
+        color: var(--color-primary);
+    }
+
+/* ---------- About Section ---------- */
+.about_section .about_img {
+    width: 100%;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+.about_section .about_text {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    line-height: 1.8;
+    margin: var(--spacing-md) 0;
+}
+
+.readmore_btn a {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--color-primary);
+    color: var(--text-on-primary);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+
+    .readmore_btn a:hover {
+        background-color: var(--color-primary-dark);
+        color: var(--text-on-primary);
+    }
+
+/* ---------- Search Section ---------- */
+.search_section {
+    padding: var(--spacing-xl) 0;
+    background-color: var(--bg-body);
+}
+
+.search_text {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-lg);
+}
+
+.select_box_main {
+    background-color: var(--bg-card);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ---------- Gallery / Product Cards ---------- */
+.gallery_box {
+    background-color: var(--bg-card);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    margin-bottom: var(--spacing-lg);
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+    .gallery_box:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-lg);
+    }
+
+.gallery_img {
+    overflow: hidden;
+    height: 200px;
+    background-color: var(--bg-hover);
+}
+
+    .gallery_img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s;
+    }
+
+    .gallery_img:hover img {
+        transform: scale(1.05);
+    }
+
+.types_text {
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    color: var(--text-primary);
+    padding: var(--spacing-sm) var(--spacing-md);
+    margin: 0;
+}
+
+.looking_text {
+    color: var(--color-primary);
+    font-weight: bold;
+    padding: 0 var(--spacing-md) var(--spacing-sm);
+    margin: 0;
+}
+
+/* ---------- Choose Section ---------- */
+.choose_section .icon_1 {
+    text-align: center;
+    margin-bottom: var(--spacing-md);
+}
+
+    .choose_section .icon_1 img {
+        height: 70px;
+        width: auto;
+    }
+
+.safety_text {
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    color: var(--text-primary);
+    text-align: center;
+}
+
+.ipsum_text {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: var(--font-size-base);
+}
+
+/* ---------- Client / Testimonials ---------- */
+.client_taital_box {
+    background-color: var(--bg-card);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    position: relative;
+}
+
+.client_img {
+    text-align: center;
+    margin-bottom: var(--spacing-sm);
+}
+
+    .client_img img {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--color-primary);
+    }
+
+.moark_text {
+    font-size: var(--font-size-lg);
+    font-weight: bold;
+    color: var(--text-primary);
+    text-align: center;
+    margin: var(--spacing-sm) 0;
+}
+
+.client_text {
+    color: var(--text-secondary);
+    text-align: center;
+    font-style: italic;
+}
+
+.quick_icon {
+    text-align: center;
+    margin-top: var(--spacing-sm);
+}
+
+    .quick_icon img {
+        width: 40px;
+    }
+
+/* ---------- Contact Section ---------- */
+.contact_section_2 {
+    background-color: var(--bg-card);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.mail_text,
+.massage-bt {
+    width: 100%;
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    margin-bottom: var(--spacing-md);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .mail_text:focus,
+    .massage-bt:focus {
+        outline: none;
+        border-color: var(--color-primary);
+        box-shadow: 0 0 0 3px rgba(254, 91, 41, 0.1);
+    }
+
+.massage-bt {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.send_bt a {
+    display: inline-block;
+    padding: 10px 30px;
+    background-color: var(--color-primary);
+    color: var(--text-on-primary);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+    .send_bt a:hover {
+        background-color: var(--color-primary-dark);
+        color: var(--text-on-primary);
+    }
+
+/* ---------- Banner Section ---------- */
+.banner_section {
+    padding: var(--spacing-xl) 0;
+    background: linear-gradient(135deg, var(--bg-section) 0%, var(--bg-body) 100%);
+}
+
+.banner_taital {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.banner_text {
+    color: var(--text-secondary);
+    font-size: var(--font-size-lg);
+    margin: var(--spacing-md) 0;
+}
+
+.btn_main {
+    margin-top: var(--spacing-lg);
+}
+
+.contact_bt a {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--color-secondary);
+    color: var(--text-on-primary);
+    border-radius: var(--radius-sm);
+    margin-left: var(--spacing-sm);
+    transition: background 0.2s;
+}
+
+    .contact_bt a:hover {
+        background-color: var(--color-secondary-light);
+        color: var(--text-on-primary);
+    }
+
+.contact_bt.active a {
+    background-color: var(--color-primary);
+}
+
+    .contact_bt.active a:hover {
+        background-color: var(--color-primary-dark);
+    }
+
+/* ---------- Carousel ---------- */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-primary);
+    border-radius: 50%;
+    opacity: 0.8;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+    .carousel-control-prev:hover,
+    .carousel-control-next:hover {
+        opacity: 1;
+    }
+
+    .carousel-control-prev i,
+    .carousel-control-next i {
+        color: var(--text-on-primary);
+        font-size: 18px;
+        line-height: 40px;
+    }

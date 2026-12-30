@@ -1,0 +1,28 @@
+﻿/* ============================================================
+   THEME GREEN - تم سبز
+   فقط این فایل را جایگزین theme-default.css کنید
+   ============================================================ */
+
+:root {
+    --color-primary: #2e7d32;
+    --color-primary-dark: #1b5e20;
+    --color-primary-light: #66bb6a;
+    --color-secondary: #212121;
+    --color-secondary-light: #424242;
+    --color-accent: #ff6f00;
+    --color-success: #2e7d32;
+    --color-info: #0288d1;
+    --color-warning: #f9a825;
+    --color-danger: #c62828;
+    --text-primary: #263238;
+    --text-secondary: #546e7a;
+    --text-muted: #90a4ae;
+    --text-on-primary: #ffffff;
+    --bg-body: #fafafa;
+    --bg-section: #f1f8e9;
+    --bg-card: #ffffff;
+    --bg-hover: #e8f5e9;
+    --bg-input: #ffffff;
+    --border-color: #c8e6c9;
+    --border-color-light: #e8f5e9;
+}

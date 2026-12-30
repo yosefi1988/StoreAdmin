@@ -1,0 +1,320 @@
+﻿/* ============================================================
+   BASE.CSS - ریست + گرید + یوتیلیتی
+   ============================================================ */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    color: var(--text-primary);
+    font-size: var(--font-size-base);
+    font-family: var(--font-family);
+    line-height: 1.7;
+    font-weight: normal;
+    overflow-x: hidden;
+    margin: 0;
+    background-color: var(--bg-body);
+    direction: rtl;
+}
+
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+    a:hover {
+        color: var(--color-primary-dark);
+    }
+
+h1, h2, h3, h4, h5, h6 {
+    margin: 0;
+    padding: 0;
+    color: var(--text-primary);
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+h1 {
+    font-size: 24px;
+}
+
+h2 {
+    font-size: 22px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+h4 {
+    font-size: 16px;
+}
+
+h5 {
+    font-size: 14px;
+}
+
+h6 {
+    font-size: 13px;
+}
+
+ul, li, ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+p {
+    margin: 10px 0;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+button {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+    button:focus, :focus {
+        outline: 0;
+    }
+
+/* ---------- Container & Row ---------- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+    width: 100%;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 -15px;
+    align-items: stretch;
+}
+
+[class*="col-"], .col {
+    padding: 0 15px;
+    width: 100%;
+}
+
+.row > .col {
+    flex: 1 1 0%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.col-md-1 {
+    flex: 0 0 8.333%;
+    max-width: 8.333%;
+}
+
+.col-md-2 {
+    flex: 0 0 16.666%;
+    max-width: 16.666%;
+}
+
+.col-md-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+.col-md-4 {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+}
+
+.col-md-5 {
+    flex: 0 0 41.666%;
+    max-width: 41.666%;
+}
+
+.col-md-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-md-7 {
+    flex: 0 0 58.333%;
+    max-width: 58.333%;
+}
+
+.col-md-8 {
+    flex: 0 0 66.666%;
+    max-width: 66.666%;
+}
+
+.col-md-9 {
+    flex: 0 0 75%;
+    max-width: 75%;
+}
+
+.col-md-10 {
+    flex: 0 0 83.333%;
+    max-width: 83.333%;
+}
+
+.col-md-11 {
+    flex: 0 0 91.666%;
+    max-width: 91.666%;
+}
+
+.col-md-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.col-sm-1 {
+    flex: 0 0 8.333%;
+    max-width: 8.333%;
+}
+
+.col-sm-2 {
+    flex: 0 0 16.666%;
+    max-width: 16.666%;
+}
+
+.col-sm-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+.col-sm-4 {
+    flex: 0 0 33.333%;
+    max-width: 33.333%;
+}
+
+.col-sm-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-sm-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+.col-xs-3 {
+    flex: 0 0 25%;
+    max-width: 25%;
+}
+
+.col-xs-6 {
+    flex: 0 0 50%;
+    max-width: 50%;
+}
+
+.col-xs-12 {
+    flex: 0 0 100%;
+    max-width: 100%;
+}
+
+@media (max-width: 991px) {
+    .row > .col {
+        flex: 0 0 50%;
+        max-width: 50%;
+    }
+}
+
+@media (max-width: 768px) {
+    .col-md-3, .col-md-4, .col-md-6, .col-md-8,
+    .col-md-2, .col-md-5, .col-md-7, .col-md-9, .col-md-10,
+    .col-sm-4, .col-sm-6, .col-sm-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    .row > .col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* ---------- Utilities ---------- */
+.text-center {
+    text-align: center;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-danger {
+    color: var(--color-danger);
+}
+
+.text-primary {
+    color: var(--color-primary);
+}
+
+.ml-auto {
+    margin-left: auto;
+}
+
+.mr-auto {
+    margin-right: auto;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.d-none {
+    display: none;
+}
+
+.d-block {
+    display: block;
+}
+
+/* ---------- Bootstrap 4 helpers ---------- */
+.dropdown-menu {
+    display: none;
+}
+
+    .dropdown-menu.show {
+        display: block;
+    }
+
+.collapse:not(.show) {
+    display: none;
+}
+
+.collapsing {
+    position: relative;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease;
+}
+
+/* ---------- Font Awesome fallback ---------- */
+.fa {
+    display: inline-block;
+    font: normal normal normal 14px/1 FontAwesome;
+    font-size: inherit;
+    text-rendering: auto;
+}

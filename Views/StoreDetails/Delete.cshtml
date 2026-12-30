@@ -11,6 +11,9 @@
     <h4>Store Setting</h4>
     <hr />
     <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.Code) (کد فروشگاه)</dt>
+        <dd>@Html.DisplayFor(model => model.Code)</dd>
+
         <dt>@Html.DisplayNameFor(model => model.StoreNameFa) (نام فروشگاه فارسی)</dt>
         <dd>@Html.DisplayFor(model => model.StoreNameFa)</dd>
 
@@ -44,15 +47,12 @@
         <dt>@Html.DisplayNameFor(model => model.Website) (وب‌سایت)</dt>
         <dd>@Html.DisplayFor(model => model.Website)</dd>
 
-        <!-- کشور -->
         <dt>@Html.DisplayNameFor(model => model.FK_CountryId) (کشور)</dt>
         <dd>@(Model.X_Country != null ? Model.X_Country.NameFa : "-")</dd>
 
-        <!-- استان -->
         <dt>@Html.DisplayNameFor(model => model.FK_ProvinceId) (استان)</dt>
         <dd>@(Model.X_Province != null ? Model.X_Province.NameFa : "-")</dd>
 
-        <!-- شهر -->
         <dt>@Html.DisplayNameFor(model => model.FK_CityId) (شهر)</dt>
         <dd>@(Model.X_City != null ? Model.X_City.NameFa : "-")</dd>
 
@@ -77,8 +77,32 @@
         <dt>@Html.DisplayNameFor(model => model.Description) (توضیحات)</dt>
         <dd>@Html.DisplayFor(model => model.Description)</dd>
 
+        <dt>@Html.DisplayNameFor(model => model.AbouteUs) (درباره ما)</dt>
+        <dd>@Html.DisplayFor(model => model.AbouteUs)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Help) (راهنما)</dt>
+        <dd>@Html.DisplayFor(model => model.Help)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Copyright) (کپی‌رایت)</dt>
+        <dd>@Html.DisplayFor(model => model.Copyright)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Security) (امنیت)</dt>
+        <dd>@Html.DisplayFor(model => model.Security)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Services) (خدمات)</dt>
+        <dd>@Html.DisplayFor(model => model.Services)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Information) (اطلاعات)</dt>
+        <dd>@Html.DisplayFor(model => model.Information)</dd>
+
         <dt>@Html.DisplayNameFor(model => model.InstagramUrl) (اینستاگرام)</dt>
         <dd>@Html.DisplayFor(model => model.InstagramUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.TwitterUrl) (توییتر)</dt>
+        <dd>@Html.DisplayFor(model => model.TwitterUrl)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.FacebookUrl) (فیسبوک)</dt>
+        <dd>@Html.DisplayFor(model => model.FacebookUrl)</dd>
 
         <dt>@Html.DisplayNameFor(model => model.TelegramUrl) (تلگرام)</dt>
         <dd>@Html.DisplayFor(model => model.TelegramUrl)</dd>

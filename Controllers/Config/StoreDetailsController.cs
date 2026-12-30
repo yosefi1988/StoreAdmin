@@ -20,7 +20,6 @@ namespace WebApplicationStoreAdmin.Controllers
             return View(model);
         }
 
-
         public ActionResult Details(int id)
         {
             var db = new DataClassesDatabaseDataContext();
@@ -30,7 +29,6 @@ namespace WebApplicationStoreAdmin.Controllers
         }
 
         #region Create
-
 
         public ActionResult Create()
         {
@@ -83,10 +81,9 @@ namespace WebApplicationStoreAdmin.Controllers
             return Json(cities, JsonRequestBehavior.AllowGet);
         }
 
-
         #endregion
 
-        #region delete
+        #region Delete
 
         public ActionResult Delete(int id)
         {
@@ -108,11 +105,10 @@ namespace WebApplicationStoreAdmin.Controllers
             db.SubmitChanges();
             return RedirectToAction("Index");
         }
+
         #endregion
 
-
-
-        #region edit
+        #region Edit
 
         public ActionResult Edit(int id)
         {
@@ -148,6 +144,7 @@ namespace WebApplicationStoreAdmin.Controllers
                 var item = db.X_StoreSettings.FirstOrDefault(x => x.StoreSettingId == model.StoreSettingId);
                 if (item == null) return HttpNotFound();
 
+                item.Code = model.Code;
                 item.StoreNameFa = model.StoreNameFa;
                 item.StoreNameEn = model.StoreNameEn;
                 item.LegalName = model.LegalName;
@@ -159,6 +156,12 @@ namespace WebApplicationStoreAdmin.Controllers
                 item.FaxNumber = model.FaxNumber;
                 item.Email = model.Email;
                 item.Website = model.Website;
+                item.Help = model.Help;
+                item.Copyright = model.Copyright;
+                item.Security = model.Security;
+                item.Services = model.Services;
+                item.Information = model.Information;
+                item.AbouteUs = model.AbouteUs;
                 item.FK_CountryId = model.FK_CountryId;
                 item.FK_ProvinceId = model.FK_ProvinceId;
                 item.FK_CityId = model.FK_CityId;
@@ -170,6 +173,8 @@ namespace WebApplicationStoreAdmin.Controllers
                 item.FaviconUrl = model.FaviconUrl;
                 item.Description = model.Description;
                 item.InstagramUrl = model.InstagramUrl;
+                item.TwitterUrl = model.TwitterUrl;
+                item.FacebookUrl = model.FacebookUrl;
                 item.TelegramUrl = model.TelegramUrl;
                 item.WhatsAppNumber = model.WhatsAppNumber;
                 item.LinkedInUrl = model.LinkedInUrl;
@@ -191,13 +196,10 @@ namespace WebApplicationStoreAdmin.Controllers
             return View(model);
         }
 
-
         #endregion
-
 
         #region Store Members Management
 
-        // صفحه اصلی: لیست فروشگاه‌ها + تعداد اعضا
         public ActionResult MembersIndex()
         {
             var db = new DataClassesDatabaseDataContext();
@@ -221,7 +223,6 @@ namespace WebApplicationStoreAdmin.Controllers
             return View(model);
         }
 
-        // صفحه لیست اعضای یک فروشگاه (با جستجو)
         public ActionResult StoreMembers(int id, string q = "")
         {
             var db = new DataClassesDatabaseDataContext();
@@ -268,7 +269,6 @@ namespace WebApplicationStoreAdmin.Controllers
             return View(members);
         }
 
-        // خارج کردن کاربر از فروشگاه (AJAX یا POST)
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult RemoveMember(int id)
@@ -278,7 +278,6 @@ namespace WebApplicationStoreAdmin.Controllers
             if (membership == null)
                 return Json(new { success = false, message = "عضویت یافت نشد." });
 
-            // Soft delete: فقط IsActive = false و LeftAt = now
             membership.IsActive = false;
             membership.LeftAt = DateTime.Now;
             db.SubmitChanges();
@@ -286,14 +285,12 @@ namespace WebApplicationStoreAdmin.Controllers
             return Json(new { success = true, message = "کاربر با موفقیت از فروشگاه خارج شد." });
         }
 
-        // صفحه افزودن اعضا به فروشگاه
         public ActionResult AddMembers(int id, string q = "")
         {
             var db = new DataClassesDatabaseDataContext();
             var store = db.X_StoreSettings.FirstOrDefault(s => s.StoreSettingId == id);
             if (store == null) return HttpNotFound();
 
-            // کاربرانی که هنوز عضو این فروشگاه نیستند
             var existingUserIds = db.X_UserStoreSettings
                 .Where(us => us.FK_StoreSettingId == id && us.IsActive)
                 .Select(us => us.FK_UserId)
@@ -334,7 +331,6 @@ namespace WebApplicationStoreAdmin.Controllers
             return View(candidates);
         }
 
-        // افزودن یک یا چند کاربر به فروشگاه
         [HttpPost]
         [ValidateAntiForgeryToken]
         public ActionResult AddMembers(int id, int[] userIds, string roleInStore = "Member", bool isPrimary = false)
